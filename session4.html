@@ -2417,6 +2417,19 @@ html.r169 #K17k .k17lg p{font-size:84px}
 .s.cur:is(#K17k[data-step="1"],#K17k[data-step="2"]) .k17tg{visibility:visible;animation:k17sh 4s ease-in-out 2.9s infinite}
 .s.cur#K17k[data-step="2"] .k17tg{translate:0 calc(var(--tf)*-.42);animation-delay:1.2s}
 @media (prefers-reduced-motion:reduce){#K17k .k17tg{animation:none!important;visibility:hidden!important}}
+/* 11/29 K21 처음엔 가운데 큰 제목만 머묾 → 키(다음 단계) 입력 후 제목이 위로 가며 판 · 카드 · 선이 모임(기존 순서, 1.45초 당김) */
+.s.cur#K21[data-step="0"] .k21t{animation:k21T0 .6s ease both}
+@keyframes k21T0{from{opacity:0;transform:translateY(560px) scale(1.55)}to{opacity:1;transform:translateY(560px) scale(1.55)}}
+.s.cur#K21[data-step="1"] .k21t{animation:k21T1 .75s cubic-bezier(.6,0,.2,1) both}
+@keyframes k21T1{from{opacity:1;transform:translateY(560px) scale(1.55)}to{opacity:1;transform:none}}
+.s.cur#K21[data-step="0"] :is(.gp,.cd,.k21inf){animation:none!important;opacity:0}
+.s.cur#K21[data-step="0"] svg.k21l{visibility:hidden}
+.s.cur#K21[data-step="0"] svg.k21l :is(.b,.m){animation:none!important}
+.s.cur#K21[data-step="1"] .gp{animation-delay:.3s}
+.s.cur#K21[data-step="1"] .cd{animation-delay:calc(var(--d) - 1.45s)}
+.s.cur#K21[data-step="1"] .k21inf{animation-delay:1.55s}
+.s.cur#K21[data-step="1"] svg.k21l .b{animation-delay:calc(var(--d) - 1.45s)}
+.s.cur#K21[data-step="1"] svg.k21l .m{animation-delay:calc(var(--d) - .55s),calc(var(--d) - .55s)}
 /* ═════ 16:9 버전 (?a=16x9, 11/27) ═════
    ※ 빔프로젝터(led.html?a=16x9) M7-7이 이 모드를 씀. 장을 고치면 ?a=16x9로도 확인하고, 21:8 원본 위치를 바꾸면 아래 html.r169 #Kxx 규칙도 같이 맞출 것.
       R169Z(묶음 축소) 장은 내용 범위를 자동으로 재서 배치하므로 대부분 따라감.
@@ -2788,7 +2801,7 @@ html.r169 #K28p .k28bg{top:800px}
 </section>
 
 <!-- ═════════ 5. A to Z ═════════ -->
-<section class="s" id="K21" data-t="A to Z 구성도" data-dim=".16">
+<section class="s" id="K21" data-t="A to Z 구성도" data-dim=".16" data-steps="1">
  <div class="k21bg"></div>
  <h2 class="k21t"><span>전자주주총회의 준비부터 운영까지, <em>A to Z</em></span></h2>
  <div class="gp ga" style="left:240px;top:320px;width:1640px;height:1180px"><p>상장기업</p></div>
