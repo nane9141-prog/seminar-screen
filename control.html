@@ -824,7 +824,7 @@ SCHED.onSrc(drawSrc);
  const draw=()=>{const o=SCHED.getOwner(),el=$$('owner'),box=$$('scrbox');const me=o&&o.id===ID,other=o&&o.id&&!me;
   el.classList.toggle('me',!!me);el.classList.toggle('other',!!other);box.classList.toggle('locked',!!other);window.CTL_LOCKED=!!other;
   $$('ownname').textContent=!o||!o.id?'조작 기기: 제한 없음':me?'조작 기기: 이 기기 ('+o.name+')':'조작 기기: '+o.name;
-  $$('ownsub').textContent=!o||!o.id?'어느 운영 입력 화면에서든 메인을 넘길 수 있습니다.':me?'이 기기에서만 메인을 넘길 수 있습니다. ← → Space · 클리커 사용 가능':'이 기기에서는 화면을 넘길 수 없습니다(보기 전용). 넘기려면 「이 기기로 지정」';
+  $$('ownsub').textContent=!o||!o.id?'어느 운영 입력 화면에서든 메인을 넘길 수 있습니다.':me?'이 기기에서 켜져 있는 모든 메인 스크린을 함께 넘깁니다. ← → Space · 클리커 사용 가능':'이 기기에서는 화면을 넘길 수 없습니다(보기 전용). 넘기려면 「이 기기로 지정」';
   $$('ownset').hidden=!!me;$$('ownclr').hidden=!o||!o.id;};
  $$('ownset').onclick=()=>{const o=SCHED.getOwner();if(o&&o.id&&o.id!==ID&&!confirm('지금 조작 기기는 「'+o.name+'」입니다.\n이 기기로 바꿀까요? 그 기기에서는 더 이상 넘길 수 없습니다.'))return;
   const n=prompt('이 기기 이름 (다른 화면에 표시됩니다)',name());if(n===null)return;const nm=(n.trim()||defName()).slice(0,30);localStorage.setItem('ctl-dev-name',nm);SCHED.saveOwner({id:ID,name:nm,t:Date.now()});draw();};
