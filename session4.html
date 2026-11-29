@@ -2354,6 +2354,33 @@ html.r169 #K28e .gcol{top:620px!important}
 #K02 .bc.ph .k2live{left:278px!important;top:612px!important}
 /* 11/29 K29 박스 위 그라데이션 선 삭제, 트래픽: AWS 로고 → 「클라우드」 칩, 설명 「서비스 및 데이터센터」 */
 #K29 .tile::before{display:none!important}
+
+/* 11/29 K17k 신규(K17 다음) — KOSMOS 이름의 뜻: 왼쪽 로고 + 약어 풀이(KO · S · M · O · S 파랑), 오른쪽 κόσμος · ‘질서 있는 우주’ · 설명, 뒤에 천천히 도는 궤도(질서 있는 우주) */
+#K17k .k17orb{position:absolute;left:3560px;top:800px;width:0;height:0;pointer-events:none}
+#K17k .k17orb i{position:absolute;left:calc(var(--r)*-1);top:calc(var(--r)*-1);width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;border:2px solid rgba(143,182,255,.10);rotate:var(--o,0deg)}
+#K17k .k17orb i::after{content:"";position:absolute;left:50%;top:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#4fa0ff;box-shadow:0 0 24px 6px rgba(79,160,255,.55)}
+.s.cur#K17k .k17orb i{animation:k17o var(--t) linear infinite}
+@keyframes k17o{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+#K17k .k17orb b{position:absolute;left:-70px;top:-70px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(79,160,255,.55),rgba(79,160,255,0) 70%)}
+#K17k .k17l{position:absolute;left:300px;top:0;bottom:0;width:1700px;display:flex;flex-direction:column;justify-content:center;padding-bottom:40px}
+#K17k .k17l .eb{margin:0 0 56px}
+#K17k .k17l .lg{height:150px;width:auto;align-self:flex-start}
+#K17k .k17l .ac{margin:72px 0 0;font:300 76px/1.3 "Pretendard Variable";color:#c9cfd9;letter-spacing:-.01em;white-space:nowrap}
+#K17k .k17l .ac em{font-style:normal;font-weight:700;color:#4fa0ff}
+#K17k .k17r{position:absolute;left:2280px;right:300px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:40px}
+#K17k .k17r .gk{margin:0;font:300 190px/1 "Pretendard Variable";color:#F2F5FA;letter-spacing:.02em}
+#K17k .k17r h2{margin:40px 0 0;font:700 104px/1.2 "Pretendard Variable";color:#F2F5FA;letter-spacing:-.02em}
+#K17k .k17r .ds{margin:48px 0 0;font:400 46px/1.6 "Pretendard Variable";color:#aab3c2;letter-spacing:-.01em}
+html.r169 #K17k .k17orb{left:2500px;top:1250px}
+html.r169 #K17k .k17l{left:220px;width:2760px;top:230px;bottom:auto;justify-content:flex-start}
+html.r169 #K17k .k17l .lg{height:130px}
+html.r169 #K17k .k17l .ac{margin-top:56px;font-size:70px}
+html.r169 #K17k .k17r{left:220px;right:220px;top:900px;bottom:auto;justify-content:flex-start}
+html.r169 #K17k .k17r .gk{font-size:150px}
+html.r169 #K17k .k17r h2{margin-top:24px;font-size:92px}
+html.r169 #K17k .k17r .ds{margin-top:36px;font-size:44px}
+/* 11/29 K24b 비콘 사진 340 → 260px */
+#K24b .k24fl .bk .bcd{width:260px!important}
 /* ═════ 16:9 버전 (?a=16x9, 11/27) ═════
    ※ 빔프로젝터(led.html?a=16x9) M7-7이 이 모드를 씀. 장을 고치면 ?a=16x9로도 확인하고, 21:8 원본 위치를 바꾸면 아래 html.r169 #Kxx 규칙도 같이 맞출 것.
       R169Z(묶음 축소) 장은 내용 범위를 자동으로 재서 배치하므로 대부분 따라감.
@@ -2612,6 +2639,20 @@ html.r169 #K28p .k28bg{top:800px}
  <div class="node fu" id="n2" style="--i:3;left:1600px"><span class="k">기업용</span><img src="assets/s4/kosmos-admin-white.svg" style="height:96px" alt="KOSMOS admin"><span class="ko">관리자 시스템</span></div>
  <div class="node fu" id="n3" style="--i:4;left:2900px"><span class="k">주주용</span><img src="assets/s4/kosmos-white.png" style="height:150px" alt="KOSMOS"><span class="ko">전자주주총회 서비스</span></div>
  <div class="plus fu" style="--i:5"><p><b>+</b><em>(포함)</em>전자투표 · 전자위임장</p><p><b>+</b><em>(별도)</em>의결권 대리행사 권유, 주총 현장 제작물 및 셋팅 지원</p></div>
+</section>
+
+<section class="s" id="K17k" data-t="KOSMOS 이름의 뜻" data-dim=".1">
+ <div class="k17orb" aria-hidden="true"><i style="--r:300px;--t:40s"></i><i style="--r:470px;--t:60s;--o:120deg"></i><i style="--r:640px;--t:84s;--o:240deg"></i><i style="--r:810px;--t:110s;--o:60deg"></i><b></b></div>
+ <div class="k17l">
+  <p class="eb q fu" style="--i:0">주주용 서비스 이름</p>
+  <img class="lg fu" style="--i:1" src="assets/s4/kosmos-white.png" alt="KOSMOS">
+  <p class="ac fu" style="--i:2"><em>KO</em>rea <em>S</em>hareholders’ <em>M</em>eeting <em>O</em>nline <em>S</em>ervice</p>
+ </div>
+ <div class="k17r">
+  <p class="gk fu" style="--i:3">κόσμος</p>
+  <h2 class="fu" style="--i:4">‘질서 있는 우주’</h2>
+  <p class="ds fu" style="--i:5">그리스어로 ‘질서’를 뜻하는 말입니다.<br>고대 그리스인들은 만물이 조화롭고 질서 있게 어울리는 상태를<br>우주로 여겼고, 이 단어는 곧 우주를 가리키게 되었습니다.</p>
+ </div>
 </section>
 
 <section class="s brand sp2" id="K18a" data-t="KISM 한국주주총회연구소" data-dim=".12" data-ox=".25">
@@ -3187,7 +3228,7 @@ const S4LOGO=[];
 document.querySelectorAll('#K30 .lg').forEach(e=>{if(S4LOGO.includes(e.dataset.c)){const n=e.querySelector('i').textContent.replace(/\n/g,'');e.innerHTML=`<img src="assets/s4/logos/${e.dataset.c}.png" alt="${n}">`;}});
 const R169=document.documentElement.classList.contains('r169'),SW=R169?3200:4200,SH=R169?1800:1600;
 /* 16:9 재배치를 마친 장 */
-const R169OK='K00 K01 K03 K12 K16 K21b K20 K27 K04 K09 K05 K06 K07 K08 K13 K14 K09b K10 K11 K28e K17 K18a K18c K18b K19 K23 K23b K25 K25b K28b K24a K24b K24c K26 K28c K15 K19c K21 K22s K28p K29 K28d K28a K02'.split(' ');if(R169)R169OK.forEach(k=>{const e=document.getElementById(k);if(e)e.dataset.r=1;});
+const R169OK='K17k K00 K01 K03 K12 K16 K21b K20 K27 K04 K09 K05 K06 K07 K08 K13 K14 K09b K10 K11 K28e K17 K18a K18c K18b K19 K23 K23b K25 K25b K28b K24a K24b K24c K26 K28c K15 K19c K21 K22s K28p K29 K28d K28a K02'.split(' ');if(R169)R169OK.forEach(k=>{const e=document.getElementById(k);if(e)e.dataset.r=1;});
 /* 16:9: 큰 도식 장은 제목(.top) 외 요소를 한 묶음(.zr)으로 감싸 폭 2760에 맞게 줄이고 제목 아래 세로 공간을 씀. [배율, 원본 내용 왼쪽, 원본 내용 위, 16:9 내용 위, 제외 선택자] */
 window.R169Z={K02:[.9,'.top'],K24a:[.82,'.ab,.k24map',1480,3120],K24b:[.82,'.k24bt,.k24bi',1480,3120],K19b:[.767,'.top,.k19i'],K19c:[.767,'.top'],K21:[.767,'.k21t,.k21bg'],K22s:[.767,'.top'],K28p:[.767,'.ab:first-child,.k28bg'],K29:[.767,'.top'],K28d:[.767,'.top'],K28a:[.767,'.top'],K28c:[.767,'.top,.k28ph',null,null,-290],K24c:[.767,'.top',null,null,-80],K26:[.767,'.top'],K15:[.767,'.top']};
 /* 묶음을 줄인 뒤 실제 내용 범위를 재서 제목 아래 남는 공간의 가운데(가로는 화면 가운데)에 놓음 */
