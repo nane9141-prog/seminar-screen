@@ -2597,6 +2597,12 @@ html.r169 #K17 #n2 .sub{width:1140px}html.r169 #K17 #n2 .pl p{font-size:38px}
 #K19k .kcf{top:1330px!important}
 /* 11/29 18:12 K17 기업용 바깥 박스 테두리 · 바탕 삭제(안쪽 KOSMOS admin · KOSMOS Club 박스만) */
 html body #K17 #n2{border-color:transparent!important;background:none!important;box-shadow:none!important}
+/* 11/29 18:15 K13b 3인 괄호 라인 삭제 → 노드 위 한 줄 문구(3인 공통 · 정확한 이해 + 필요 시 법무담당자(로펌)) */
+html body #K13b .k13cm{top:584px;height:auto;border:0;border-radius:0;display:flex;align-items:center;gap:40px}
+html body #K13b .k13cm::before,html body #K13b .k13cm::after{display:none}
+html body #K13b .k13cm p{position:static;transform:none;padding:0;background:none;font:600 42px/1 "Pretendard Variable";color:#8fd0f5}
+html body #K13b .k13cm p.lg{font-weight:500;color:#AEB7C4}
+html body #K13b .k13cm p.lg b{font:300 50px/1 "Pretendard Variable";color:var(--sess);margin-right:14px}
 /* ═════ 16:9 버전 (?a=16x9, 11/27) ═════
    ※ 빔프로젝터(led.html?a=16x9) M7-7이 이 모드를 씀. 장을 고치면 ?a=16x9로도 확인하고, 21:8 원본 위치를 바꾸면 아래 html.r169 #Kxx 규칙도 같이 맞출 것.
       R169Z(묶음 축소) 장은 내용 범위를 자동으로 재서 배치하므로 대부분 따라감.
@@ -2796,7 +2802,7 @@ html.r169 #K28p .k28bg{top:800px}
  <div class="k13c k13R">
   <div class="gsrc fu" style="--i:1"><span>운영 조직</span><b>효율적인 전자주총 운영을 위한 조직체계(안)</b></div>
  </div>
- <div class="k13cm fu" style="--i:2"><p>3인 공통 · 전자주총 진행에 대한 정확한 이해</p></div>
+ <div class="k13cm fu" style="--i:2"><p>3인 공통 · 전자주총 진행에 대한 정확한 이해</p><p class="lg"><b>+</b>필요 시 법무담당자(로펌)</p></div>
  <div class="k13nd fu" style="--i:3;left:1900px;width:480px">사회자</div>
  <div class="k13nd fu" style="--i:3;left:2410px;width:480px">의장</div>
  <div class="k13nd ch fu" style="--i:4;left:2920px;width:980px"><b>전자주총 총괄책임자</b></div>
