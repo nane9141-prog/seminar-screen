@@ -2455,6 +2455,9 @@ html body #K17k .k17lg p{background:linear-gradient(100deg,#aab3c2 0%,#aab3c2 42
 #K18b .k18web{filter:blur(1.5px) brightness(.8)}
 /* 11/29 K26 휴대폰 묶음 왼쪽 위 기준으로 조금 축소 */
 #K26 .k26r{scale:.93;transform-origin:left top}
+/* 11/29 K17k 모인 KOSMOS 더 굵게(외곽선 .05em → .085em) */
+:is(#K17k[data-step="1"],#K17k[data-step="2"],#K17k[data-step="3"],#K17k[data-step="4"]) .k17en .c.k{-webkit-text-stroke-width:.085em}
+html body #K17k .k17tg{-webkit-text-stroke-width:.085em}
 /* ═════ 16:9 버전 (?a=16x9, 11/27) ═════
    ※ 빔프로젝터(led.html?a=16x9) M7-7이 이 모드를 씀. 장을 고치면 ?a=16x9로도 확인하고, 21:8 원본 위치를 바꾸면 아래 html.r169 #Kxx 규칙도 같이 맞출 것.
       R169Z(묶음 축소) 장은 내용 범위를 자동으로 재서 배치하므로 대부분 따라감.
