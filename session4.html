@@ -2405,6 +2405,13 @@ html.r169 #K17k .k17lg img{height:200px}
 :is(#K17k[data-step="1"],#K17k[data-step="2"],#K17k[data-step="3"],#K17k[data-step="4"]) .k17en .c.k{-webkit-text-stroke:.05em currentColor;paint-order:stroke fill}
 #K17k .k17lg p{color:#c9cfd9;letter-spacing:-.02em}
 html.r169 #K17k .k17lg p{font-size:84px}
+/* 11/29 K17k ① 영문명이 왼쪽부터 블러가 풀리며 나타남, ⑤ 「주주총회의 새로운 질서」 샤이니(빛이 왼쪽→오른쪽으로 지나감) */
+.s.cur#K17k[data-step="0"] .k17en .c{animation:k17b .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.35s + var(--n)*45ms)}
+@keyframes k17b{from{opacity:0;filter:blur(18px);translate:-24px 0}to{opacity:1;filter:none;translate:0 0}}
+#K17k .k17lg p{background:linear-gradient(100deg,#aab3c2 0%,#aab3c2 38%,#fff 47%,#fff 53%,#aab3c2 62%,#aab3c2 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.s.cur#K17k[data-step="4"] .k17lg p{animation:k17sh 4.2s ease-in-out 3s infinite}
+@keyframes k17sh{0%{background-position:100% 0}55%,100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){#K17k .k17en .c,#K17k .k17lg p{animation:none!important}}
 /* ═════ 16:9 버전 (?a=16x9, 11/27) ═════
    ※ 빔프로젝터(led.html?a=16x9) M7-7이 이 모드를 씀. 장을 고치면 ?a=16x9로도 확인하고, 21:8 원본 위치를 바꾸면 아래 html.r169 #Kxx 규칙도 같이 맞출 것.
       R169Z(묶음 축소) 장은 내용 범위를 자동으로 재서 배치하므로 대부분 따라감.
@@ -2658,7 +2665,7 @@ html.r169 #K28p .k28bg{top:800px}
 
 <section class="s" id="K17k" data-t="KOSMOS 이름의 뜻" data-dim="0" data-steps="4">
  <canvas class="k17cv" aria-hidden="true"></canvas>
- <div class="k17en fu" style="--i:0"><span class="w"><i class="c k">K</i><i class="c k">O</i><i class="c">R</i><i class="c">E</i><i class="c">A</i></span> <span class="w"><i class="c k">S</i><i class="c">H</i><i class="c">A</i><i class="c">R</i><i class="c">E</i><i class="c">H</i><i class="c">O</i><i class="c">L</i><i class="c">D</i><i class="c">E</i><i class="c">R</i><i class="c">S</i><i class="c">’</i></span> <span class="w"><i class="c k">M</i><i class="c">E</i><i class="c">E</i><i class="c">T</i><i class="c">I</i><i class="c">N</i><i class="c">G</i></span> <span class="w"><i class="c k">O</i><i class="c">N</i><i class="c">L</i><i class="c">I</i><i class="c">N</i><i class="c">E</i></span> <span class="w"><i class="c k">S</i><i class="c">E</i><i class="c">R</i><i class="c">V</i><i class="c">I</i><i class="c">C</i><i class="c">E</i></span></div>
+ <div class="k17en"><span class="w"><i class="c k">K</i><i class="c k">O</i><i class="c">R</i><i class="c">E</i><i class="c">A</i></span> <span class="w"><i class="c k">S</i><i class="c">H</i><i class="c">A</i><i class="c">R</i><i class="c">E</i><i class="c">H</i><i class="c">O</i><i class="c">L</i><i class="c">D</i><i class="c">E</i><i class="c">R</i><i class="c">S</i><i class="c">’</i></span> <span class="w"><i class="c k">M</i><i class="c">E</i><i class="c">E</i><i class="c">T</i><i class="c">I</i><i class="c">N</i><i class="c">G</i></span> <span class="w"><i class="c k">O</i><i class="c">N</i><i class="c">L</i><i class="c">I</i><i class="c">N</i><i class="c">E</i></span> <span class="w"><i class="c k">S</i><i class="c">E</i><i class="c">R</i><i class="c">V</i><i class="c">I</i><i class="c">C</i><i class="c">E</i></span></div>
  <div class="k17tg" aria-hidden="true"><i>K</i><i>O</i><i>S</i><i>M</i><i>O</i><i>S</i></div>
  <p class="k17mn">질서 있는 우주</p>
  <p class="k17ds">주주의 참여를 연결하고,<br>법 · 제도에 따른 권리 행사를 서비스로 지원합니다.</p>
@@ -3536,7 +3543,7 @@ if(document.documentElement.classList.contains('r169'))r169wrap();
   L.forEach(l=>{l.setAttribute('x1',x1);l.setAttribute('x2',x2);l.setAttribute('y1',y);l.setAttribute('y2',y);});S.querySelector('.k14ln').style.setProperty('--L',Math.max(1,x2-x1));}
  new MutationObserver(()=>{if(S.classList.contains('cur'))requestAnimationFrame(f);}).observe(S,{attributes:true,attributeFilter:['class']});addEventListener('resize',f);setTimeout(f,500);})();
 /* 11/29 K17k: 영문명 글자 → KOSMOS 위치 계산, 배경 빛(단계 3부터 선으로 연결) */
-(function(){const S=document.getElementById('K17k');if(!S)return;const en=S.querySelector('.k17en'),tg=S.querySelector('.k17tg'),ks=[...en.querySelectorAll('.c.k')],ts=[...tg.querySelectorAll('i')];
+(function(){const S=document.getElementById('K17k');if(!S)return;const en=S.querySelector('.k17en'),tg=S.querySelector('.k17tg'),ks=[...en.querySelectorAll('.c.k')],ts=[...tg.querySelectorAll('i')];en.querySelectorAll('.c').forEach((c,i)=>c.style.setProperty('--n',i));
  function lay(){const ef=parseFloat(getComputedStyle(en).fontSize),tf=parseFloat(getComputedStyle(tg).fontSize);ks.forEach((k,i)=>{const t=ts[i];let x=0,y=0,e=k;while(e&&e!==S){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent;}let X=0,Y=0;e=t;while(e&&e!==S){X+=e.offsetLeft;Y+=e.offsetTop;e=e.offsetParent;}k.style.setProperty('--dx',(X-x)+'px');k.style.setProperty('--dy',(Y-y)+'px');k.style.setProperty('--sc',tf/ef);});}
  const cv=S.querySelector('.k17cv'),g=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let P=[],W=0,H=0,raf=0,L=0;
  function init(){W=S.clientWidth;H=S.clientHeight;cv.width=W;cv.height=H;P=[];for(let i=0;i<150;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1.5+Math.random()*2.5,p:Math.random()*6.28});}
