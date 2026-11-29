@@ -247,8 +247,8 @@ const Q=new URLSearchParams(location.search),EMB=Q.has('embed')&&parent!==window
 const up=m=>{if(EMB)parent.postMessage(m,'*');};
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`;}
 addEventListener('resize',fit);fit();
-let step=0;const steps=s=>s.querySelectorAll('[data-b]').length?1:0;
-function apply(){slides[idx].querySelectorAll('[data-b]').forEach(e=>e.classList.toggle('on',+e.dataset.b<=step));}
+let step=0;const steps=s=>0;/* 11/29 단계 전환 없이 한 번에 표시 */
+function apply(){slides[idx].querySelectorAll('[data-b]').forEach(e=>e.classList.add('on'));}
 function go(n,st=0){n=Math.max(0,Math.min(slides.length-1,n));if(idx>=0)slides[idx].classList.remove('cur');idx=n;slides[n].classList.add('cur');step=st;apply();
  document.getElementById('prog').style.width=(n/(slides.length-1)*100)+'%';if(!EMB)history.replaceState(null,'','#'+(n+1));up({s4:'pos',label:(n+1)+'/'+slides.length});}
 function next(){if(step<steps(slides[idx])){step++;apply();}else if(idx<slides.length-1)go(idx+1);else up({s4:'edge',d:1});}
