@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="11291735">
+<meta name="build" content="11291738">
 <title>전자주주총회 플랫폼 시연 설명회 — 스크린</title>
 <style>
 @font-face{font-family:"Pretendard Variable";src:url(assets/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-display:block}
@@ -775,6 +775,25 @@ h1[data-shine] .w{background:linear-gradient(100deg,currentColor 0%,currentColor
 #m9_4 .m4tb [data-stagger]>.m4r:nth-last-child(2){border-bottom:0!important}
 #m9_4 .m4r.t{height:88px!important;border-bottom:0!important;border-top:3px solid #3A4E6E!important;font-size:50px}
 #m9_4 .m4r.t>span:first-child{color:#fff}
+/* 11/29 17:40 M9-4 표 재구성: 그룹명을 묶음 세로 가운데 + 막대 색 왼쪽 바, 행은 5열, 의결권 제한 열을 남는 폭 가운데로 */
+#m9_4 .m4tb{--c:300px 340px 560px 270px 260px minmax(0,1fr);font-size:48px}
+#m9_4 .m4h,#m9_4 .m4tot{display:grid;grid-template-columns:var(--c);column-gap:28px;align-items:center;padding:0 28px}
+#m9_4 .m4h{height:68px;font-size:40px;color:#8D99AB;border-bottom:3px solid #3A4E6E}
+#m9_4 .m4h>span:nth-child(4),#m9_4 .m4h>span:nth-child(5),#m9_4 .m4x>span:nth-child(3),#m9_4 .m4x>span:nth-child(4),#m9_4 .m4tot>span:nth-child(4),#m9_4 .m4tot>span:nth-child(5){text-align:right;font-variant-numeric:tabular-nums}
+#m9_4 .m4h>span:nth-child(6){text-align:center}
+#m9_4 .m4grp{display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:28px;padding-left:28px;position:relative;border-bottom:3px solid #2A3B57}
+#m9_4 .m4grp::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:6px;border-radius:3px;background:var(--gc)}
+#m9_4 .m4grp.g0{--gc:#0081cc;background:rgba(0,129,204,.07)}
+#m9_4 .m4grp.g1{--gc:#2f6ea3}
+#m9_4 .m4grp.g2{--gc:#4a5668;background:rgba(141,153,171,.05)}
+#m9_4 .m4gl{align-self:center;font-weight:600}
+#m9_4 .m4grp.g0 .m4gl{color:#5bade1}#m9_4 .m4grp.g1 .m4gl{color:#8fb6d8}#m9_4 .m4grp.g2 .m4gl{color:#A9B4C4}
+#m9_4 .m4x{display:grid;grid-template-columns:340px 560px 270px 260px minmax(0,1fr);column-gap:28px;align-items:center;height:80px;padding-right:28px;color:#E3E8EF;border-bottom:1.5px solid rgba(42,59,87,.55)}
+#m9_4 .m4x:last-child{border-bottom:0}
+#m9_4 .m4x>span:first-child{color:#A9B4C4}
+#m9_4 .m4x>span:nth-child(5){display:flex;justify-content:center}
+#m9_4 .m4x .mx-tag{min-width:300px;text-align:center;font-size:38px;padding:11px 18px}
+#m9_4 .m4tot{height:88px;font-size:50px;font-weight:700;color:#fff}
 </style></head>
 <body>
 <div class="stage" id="scr" data-foot="full">
@@ -970,8 +989,8 @@ h1[data-shine] .w{background:linear-gradient(100deg,currentColor 0%,currentColor
 <div class="m4l">
 <h2 class="head fu" style="--i:0">주주 구성</h2>
 <div class="m4tb">
-<div class="m4r th"><span>그룹</span><span>구분</span><span>성명</span><span>주식수</span><span>지분율</span><span>의결권 제한</span></div>
-<div data-stagger style="--i:1"><div class="m4r g0 gs"><span class="m4g">최대주주 등</span><span>최대주주</span><span>나최대</span><span>18,423</span><span>15.50%</span><span><span class="mx-tag">3호 · 합산 3%</span></span></div><div class="m4r g0"><span class="m4g"></span><span>특수관계인</span><span>나삼촌</span><span>3,913</span><span>3.29%</span><span><span class="mx-tag">3호 · 합산 3%</span></span></div><div class="m4r g0"><span class="m4g"></span><span>특수관계인</span><span>나이모</span><span>3,800</span><span>3.19%</span><span><span class="mx-tag">3호 · 합산 3%</span></span></div><div class="m4r g1 gs"><span class="m4g">최대주주 외</span><span>외국인</span><span>Riley Brown 등</span><span>12,124</span><span>10.24%</span><span></span></div><div class="m4r g1"><span class="m4g"></span><span>기관</span><span>K자산운용 등</span><span>16,402</span><span>13.80%</span><span><span class="mx-tag">3호 · 개별 3%</span></span></div><div class="m4r g1"><span class="m4g"></span><span>개인</span><span>김개인 등</span><span>48,186</span><span>40.54%</span><span></span></div><div class="m4r g2 gs"><span class="m4g">기타</span><span>자사주</span><span>아이알큐더스</span><span>4,300</span><span>3.61%</span><span><span class="mx-tag all">전체 의안</span></span></div><div class="m4r g2"><span class="m4g"></span><span>상호주</span><span>K-Holdings</span><span>3,850</span><span>3.23%</span><span><span class="mx-tag all">전체 의안</span></span></div><div class="m4r g2"><span class="m4g"></span><span>무효주</span><span>나제한</span><span>3,750</span><span>3.15%</span><span><span class="mx-tag all">전체 의안</span></span></div><div class="m4r g2"><span class="m4g"></span><span>ADR</span><span>아이알큐더스(ADR)</span><span>4,110</span><span>3.45%</span><span></span></div><div class="m4r t"><span>합계</span><span></span><span></span><span>118,858</span><span>100%</span><span></span></div></div>
+<div class="m4h"><span>그룹</span><span>구분</span><span>성명</span><span>주식수</span><span>지분율</span><span>의결권 제한</span></div>
+<div data-stagger style="--i:1"><div class="m4grp g0"><div class="m4gl">최대주주 등</div><div class="m4rs"><div class="m4x"><span>최대주주</span><span>나최대</span><span>18,423</span><span>15.50%</span><span><span class="mx-tag">3호 · 합산 3%</span></span></div><div class="m4x"><span>특수관계인</span><span>나삼촌</span><span>3,913</span><span>3.29%</span><span><span class="mx-tag">3호 · 합산 3%</span></span></div><div class="m4x"><span>특수관계인</span><span>나이모</span><span>3,800</span><span>3.19%</span><span><span class="mx-tag">3호 · 합산 3%</span></span></div></div></div><div class="m4grp g1"><div class="m4gl">최대주주 외</div><div class="m4rs"><div class="m4x"><span>외국인</span><span>Riley Brown 등</span><span>12,124</span><span>10.24%</span><span></span></div><div class="m4x"><span>기관</span><span>K자산운용 등</span><span>16,402</span><span>13.80%</span><span><span class="mx-tag">3호 · 개별 3%</span></span></div><div class="m4x"><span>개인</span><span>김개인 등</span><span>48,186</span><span>40.54%</span><span></span></div></div></div><div class="m4grp g2"><div class="m4gl">기타</div><div class="m4rs"><div class="m4x"><span>자사주</span><span>아이알큐더스</span><span>4,300</span><span>3.61%</span><span><span class="mx-tag all">전체 의안</span></span></div><div class="m4x"><span>상호주</span><span>K-Holdings</span><span>3,850</span><span>3.23%</span><span><span class="mx-tag all">전체 의안</span></span></div><div class="m4x"><span>무효주</span><span>나제한</span><span>3,750</span><span>3.15%</span><span><span class="mx-tag all">전체 의안</span></span></div><div class="m4x"><span>ADR</span><span>아이알큐더스(ADR)</span><span>4,110</span><span>3.45%</span><span></span></div></div></div><div class="m4tot"><span>합계</span><span></span><span></span><span>118,858</span><span>100%</span><span></span></div></div>
 </div>
 </div>
 <div class="m4b">
