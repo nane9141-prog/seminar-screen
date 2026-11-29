@@ -2576,6 +2576,10 @@ html.r169 #K24a .k24map{top:170px!important;height:1266px!important}
 html.r169 body #K17 .node{top:520px!important;height:900px!important;width:640px!important}
 html.r169 body #K17 #n1{left:220px!important}html.r169 body #K17 #n2{left:980px!important;width:1240px!important}html.r169 body #K17 #n3{left:2340px!important}
 html.r169 #K17 #n2 .sub{width:1140px}html.r169 #K17 #n2 .pl p{font-size:38px}
+/* 11/29 18:10 K17k KOSMOS만 남을 때 나머지 글자를 완전히 지우지 않고 흐리게 남겨 천천히 흐르게, 흐려지는 전환은 글자마다 조금씩 늦게 · 길게(자연스럽게) */
+@keyframes k17fl{0%{translate:-.22em .03em}50%{translate:.04em -.06em}100%{translate:.24em .03em}}
+:is(#K17k[data-step="1"],#K17k[data-step="2"]) .k17en .c:not(.k){opacity:.14;filter:blur(5px);transition:opacity 1.8s cubic-bezier(.4,0,.2,1) calc(.25s + var(--n)*28ms),filter 1.8s cubic-bezier(.4,0,.2,1) calc(.25s + var(--n)*28ms),color .6s;animation:k17fl 9s ease-in-out calc(var(--n)*-.41s) infinite alternate}
+@media (prefers-reduced-motion:reduce){:is(#K17k[data-step="1"],#K17k[data-step="2"]) .k17en .c:not(.k){animation:none}}
 /* ═════ 16:9 버전 (?a=16x9, 11/27) ═════
    ※ 빔프로젝터(led.html?a=16x9) M7-7이 이 모드를 씀. 장을 고치면 ?a=16x9로도 확인하고, 21:8 원본 위치를 바꾸면 아래 html.r169 #Kxx 규칙도 같이 맞출 것.
       R169Z(묶음 축소) 장은 내용 범위를 자동으로 재서 배치하므로 대부분 따라감.
