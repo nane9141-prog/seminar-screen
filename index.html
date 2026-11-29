@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="11291408">
+<meta name="build" content="11291453">
 <title>전자주주총회 플랫폼 시연 설명회 — 스크린</title>
 <style>
 @font-face{font-family:"Pretendard Variable";src:url(assets/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-display:block}
@@ -1202,17 +1202,17 @@ function S3(s,on){if(!s||!s.dataset.s3)return;(s._t3||[]).forEach(clearTimeout);
 /* 효과음 S3~S7 (세미나_효과음_계획.md 2-1, 모두 오픈버스 · Freesound CC0). 화면에 → 로 들어올 때만 정해진 시점(ms)에 한 번. ← 로 돌아오면 무음.
    M 음소거를 따르고, 운영 입력 「효과음」 스위치(또는 Shift+M)로 효과음만 끔. 배경음이 흐르면 효과음 동안 절반으로 낮춤. 다음 화면 소리를 미리 불러 둠 */
 var SFX={vol:.7,a:{},T:[],off:localStorage.getItem('scr-sfx-off')==='1',
- F:{s3:'sfx-s3-part.mp3',s4:'sfx-s4-reveal.mp3',s5:'sfx-s5-proxymity.mp3',s6:'sfx-s6-chime.mp3',s7:'sfx-s7-close.mp3',k1:'sfx-k-chapter.mp3',k6:'sfx-k-close.mp3'},
+ F:{s3:'sfx-s3-part.mp3',s4:'sfx-s4-reveal.mp3',s5:'sfx-s5-proxymity.mp3',s6:'sfx-s6-chime.mp3',s7:'sfx-s7-close.mp3',k1:'sfx-k-chapter.mp3',k6:'sfx-k-close.mp3',k7:'sfx-k-ready.mp3'},
  /* 세션 4 키노트(M7-7) 안 효과음 — 장 표지 6장 · K30. session4.html이 → 로 그 장에 들어갈 때 알려 옴. 메인 효과음보다 작게(0.45) */
- S4:{K30:['k6',3300],'K17k#1':['s5',2350]}  /* 11/29 KP: 장 표지(간지) 효과음 삭제, K30만 */,S4VOL:.45,
+ S4:{K30:[['k7',560],['k6',3300]],'K17k#1':['s5',2350]}  /* 11/29 KP: 장 표지(간지) 효과음 삭제, K30만 */,S4VOL:.45,
  MAP:{'M4-1':['s3',100],'M5-1':['s3',100],'M7-1':['s3',100],'M9-1':['s3',100],  /* 파트 첫 장: 11/27 KP 지정 koiroylers light transition — Blue Bloom과 함께 차올라 약 1.5초 정점 */
   'M4-4':['s4',50],      /* 출범식: 11/27 KP 지정 alex_kizenkov panned reverbed hit — 로고가 뜬 뒤 약 1.2초 타격 */
   'M7-4':['s5',13900],    /* Proxymity: 로고가 모이는 13.1~14.3초, 14.3초에 타격(파일 0.4초) */
   'M6-S1':['s6',550],'M8-S1':['s6',550],  /* 휴식 끝 안내: 제목이 뜨는 0.6초에 첫 음(파일 0.05초) */
   'M11-1':['s7',200]},    /* 폐회: 11/27 KP 지정 grumpynora progressing — 약 2초에 본 소리, 14초 */
  el(k){if(!this.a[k]){const x=new Audio('assets/sound/'+this.F[k]+'?v=11272200');x.preload='auto';x._t=null;this.a[k]=x;}return this.a[k];},
- load(s){const m=s&&this.MAP[s.dataset.no];if(m)this.el(m[0]);if(s&&s.dataset.no==='M7-7'){this.el('k6');this.el('s5');}},
- s4(id){const m=this.S4[id];if(!m)return;this.el(m[0]);this.T.push(setTimeout(()=>{if(String(KN.pos||'').split(' ')[0]===id.split('#')[0]&&slides[idx]&&slides[idx].dataset.no==='M7-7')this.play(m[0],this.S4VOL);},m[1]));},
+ load(s){const m=s&&this.MAP[s.dataset.no];if(m)this.el(m[0]);if(s&&s.dataset.no==='M7-7'){this.el('k6');this.el('k7');this.el('s5');}},
+ s4(id){const M=this.S4[id];if(!M)return;(Array.isArray(M[0])?M:[M]).forEach(m=>{this.el(m[0]);this.T.push(setTimeout(()=>{if(String(KN.pos||'').split(' ')[0]===id.split('#')[0]&&slides[idx]&&slides[idx].dataset.no==='M7-7')this.play(m[0],this.S4VOL);},m[1]));});},
  clear(){this.T.forEach(clearTimeout);this.T=[];Object.values(this.a).forEach(x=>{if(!x.paused)BGM.ramp(x,0,300,()=>x.pause());});},
  duck(ms){if(!BGM.cur||BGM.muted)return;const t=BGM.T[BGM.cur];(t.a||[]).forEach(x=>{if(!x.paused&&x.volume>0)BGM.ramp(x,BGM.vol*.5,200);});clearTimeout(this.dk);this.dk=setTimeout(()=>{if(!BGM.cur||BGM.muted)return;(BGM.T[BGM.cur].a||[]).forEach(x=>{if(!x.paused&&x.volume>0)BGM.ramp(x,BGM.vol,900);});},ms);},
  play(k,v){if(this.off||(typeof BGM!=='undefined'&&BGM.muted)||window.VIEW_MODE)return;const x=this.el(k);clearInterval(x._t);x.volume=v==null?this.vol:v;try{x.currentTime=0;}catch(e){}const p=x.play();if(p)p.catch(e=>AUD.fail(e));this.duck(((x.duration||3)*1000)-200);},
