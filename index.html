@@ -1193,14 +1193,14 @@ function S3(s,on){if(!s||!s.dataset.s3)return;(s._t3||[]).forEach(clearTimeout);
 var SFX={vol:.7,a:{},T:[],off:localStorage.getItem('scr-sfx-off')==='1',
  F:{s3:'sfx-s3-part.mp3',s4:'sfx-s4-reveal.mp3',s5:'sfx-s5-proxymity.mp3',s6:'sfx-s6-chime.mp3',s7:'sfx-s7-close.mp3',k1:'sfx-k-chapter.mp3',k6:'sfx-k-close.mp3'},
  /* 세션 4 키노트(M7-7) 안 효과음 — 장 표지 6장 · K30. session4.html이 → 로 그 장에 들어갈 때 알려 옴. 메인 효과음보다 작게(0.45) */
- S4:{K01:['k1',200],K03:['k1',200],K12:['k1',200],K16:['k1',200],K21b:['k1',200],K27:['k1',200],K30:['k6',3300]},S4VOL:.45,
+ S4:{K30:['k6',3300]}  /* 11/29 KP: 장 표지(간지) 효과음 삭제, K30만 */,S4VOL:.45,
  MAP:{'M4-1':['s3',100],'M5-1':['s3',100],'M7-1':['s3',100],'M9-1':['s3',100],  /* 파트 첫 장: 11/27 KP 지정 koiroylers light transition — Blue Bloom과 함께 차올라 약 1.5초 정점 */
   'M4-4':['s4',50],      /* 출범식: 11/27 KP 지정 alex_kizenkov panned reverbed hit — 로고가 뜬 뒤 약 1.2초 타격 */
   'M7-4':['s5',13900],    /* Proxymity: 로고가 모이는 13.1~14.3초, 14.3초에 타격(파일 0.4초) */
   'M6-S1':['s6',550],'M8-S1':['s6',550],  /* 휴식 끝 안내: 제목이 뜨는 0.6초에 첫 음(파일 0.05초) */
   'M11-1':['s7',200]},    /* 폐회: 11/27 KP 지정 grumpynora progressing — 약 2초에 본 소리, 14초 */
  el(k){if(!this.a[k]){const x=new Audio('assets/sound/'+this.F[k]+'?v=11272200');x.preload='auto';x._t=null;this.a[k]=x;}return this.a[k];},
- load(s){const m=s&&this.MAP[s.dataset.no];if(m)this.el(m[0]);if(s&&s.dataset.no==='M7-7'){this.el('k1');this.el('k6');}},
+ load(s){const m=s&&this.MAP[s.dataset.no];if(m)this.el(m[0]);if(s&&s.dataset.no==='M7-7'){this.el('k6');}},
  s4(id){const m=this.S4[id];if(!m)return;this.el(m[0]);this.T.push(setTimeout(()=>{if(String(KN.pos||'').split(' ')[0]===id&&slides[idx]&&slides[idx].dataset.no==='M7-7')this.play(m[0],this.S4VOL);},m[1]));},
  clear(){this.T.forEach(clearTimeout);this.T=[];Object.values(this.a).forEach(x=>{if(!x.paused)BGM.ramp(x,0,300,()=>x.pause());});},
  duck(ms){if(!BGM.cur||BGM.muted)return;const t=BGM.T[BGM.cur];(t.a||[]).forEach(x=>{if(!x.paused&&x.volume>0)BGM.ramp(x,BGM.vol*.5,200);});clearTimeout(this.dk);this.dk=setTimeout(()=>{if(!BGM.cur||BGM.muted)return;(BGM.T[BGM.cur].a||[]).forEach(x=>{if(!x.paused&&x.volume>0)BGM.ramp(x,BGM.vol,900);});},ms);},

@@ -3405,7 +3405,7 @@ function go(n,st=0){n=Math.max(0,Math.min(slides.length-1,n));const a=slides[idx
  history.replaceState(null,'','#'+b.id);ov();}
 /* 11/27 효과음: → 로 다음 장에 들어갈 때만 메인에 알림(장 표지 · K30에서 메인이 소리 냄). 뒤로 · 건너뛰기 · 단독 링크는 무음 */
 /* 11/29 단독 링크에서 효과음 확인: session4.html?sfx=1 — 메인(M7-7)과 같은 장 · 같은 지연 · 볼륨 0.45. 메인 안에서는 메인이 냄 */
-const LSFX=!EMB&&/[?&]sfx=1/.test(location.search),LSF={K01:['k-chapter',200],K03:['k-chapter',200],K12:['k-chapter',200],K16:['k-chapter',200],K21b:['k-chapter',200],K27:['k-chapter',200],K30:['k-close',3300]},LSA={};
+const LSFX=!EMB&&/[?&]sfx=1/.test(location.search),LSF={K30:['k-close',3300]},LSA={};
 function lsfx(id){const m=LSFX&&LSF[id];if(!m)return;const x=LSA[m[0]]||(LSA[m[0]]=new Audio('assets/sound/sfx-'+m[0]+'.mp3?v=11272200'));setTimeout(()=>{if(slides[idx].id===id){x.volume=.45;try{x.currentTime=0;}catch(e){}x.play().catch(()=>{});}},m[1]);}
 function next(){const s=slides[idx];if(step<steps(s)){step++;apply(s,1);pos();}else if(idx<slides.length-1){go(idx+1);up({s4:'sfx',id:slides[idx].id});lsfx(slides[idx].id);}else up({s4:'edge',d:1});}
 function prev(){const s=slides[idx];if(step>0){step--;apply(s);pos();}else if(idx>0){const p=slides[idx-1];go(idx-1,steps(p));}else up({s4:'edge',d:-1});}
