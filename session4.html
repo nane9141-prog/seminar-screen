@@ -2485,6 +2485,17 @@ html body #K17k .k17tg{-webkit-text-stroke-width:.085em}
 #K24a .k24map{top:40px!important;height:1516px!important;border-radius:56px 0 0 56px!important}
 #K24a .k24map video{border-radius:36px 0 0 36px!important;object-fit:cover}
 html.r169 #K24a .k24map{top:170px!important;height:1266px!important}
+/* 11/29 17:45 K13b 덩어리 구분: 법적 요건 · 운영 조직을 각각 옅은 패널로 묶고, 구역 이름은 파랑 칩으로 */
+#K13b .zp{position:absolute;top:420px;height:1040px;border-radius:44px;background:linear-gradient(180deg,rgba(143,184,255,.055),rgba(143,184,255,.02));border:2px solid rgba(143,184,255,.14)}
+#K13b .zl{top:466px}
+#K13b .zl span{display:inline-block;font:600 46px/1 "Pretendard Variable";color:#bfe6ff;background:rgba(0,129,204,.28);box-shadow:inset 0 0 0 2px rgba(92,200,255,.45);padding:14px 28px;border-radius:16px;margin-right:30px;vertical-align:2px}
+/* 11/29 17:48 K13b 총괄책임자 → 5개 역할 연결을 시스템 구성도(K22s) 선 스타일로 — 직각 분기, 옅은 선이 그어진 뒤 점선이 아래로 흐름 */
+#K13b svg.ln{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+#K13b svg.ln path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#K13b svg.ln .b{stroke:rgba(143,198,238,.45);stroke-width:3.5;stroke-dasharray:1;stroke-dashoffset:1}
+#K13b svg.ln .m{stroke:#8fc6ee;stroke-width:5;stroke-dasharray:6 34;opacity:0}
+.s.cur#K13b svg.ln .b{animation:k22D .9s cubic-bezier(.4,0,.2,1) var(--d) both}
+.s.cur#K13b svg.ln .m{animation:k22F .4s ease calc(var(--d) + .9s) both,k22M 1.6s linear calc(var(--d) + .9s) infinite}
 /* ═════ 16:9 버전 (?a=16x9, 11/27) ═════
    ※ 빔프로젝터(led.html?a=16x9) M7-7이 이 모드를 씀. 장을 고치면 ?a=16x9로도 확인하고, 21:8 원본 위치를 바꾸면 아래 html.r169 #Kxx 규칙도 같이 맞출 것.
       R169Z(묶음 축소) 장은 내용 범위를 자동으로 재서 배치하므로 대부분 따라감.
@@ -2671,7 +2682,8 @@ html.r169 #K28p .k28bg{top:800px}
 
 <section class="s" id="K13b" data-t="기준과 조직 정비" data-dim=".16">
  <div class="top"><p class="eb fu q" style="--i:0">01 운영규정 수립</p><h2 class="h hm fu" style="--i:1">기준과 조직 정비</h2></div>
- <canvas class="viz" data-viz="flow" data-links="o1>o3,o2>o3,o3^o4" style="left:0;top:0;width:4200px;height:1600px" width="4200" height="1600"></canvas>
+ <div class="zp fu" style="--i:0;left:230px;width:1530px"></div><div class="zp fu" style="--i:0;left:1890px;width:2080px"></div>
+ <canvas class="viz" data-viz="flow" data-links="o1>o3,o2>o3" style="left:0;top:0;width:4200px;height:1600px" width="4200" height="1600"></canvas>
  <p class="zl fu" style="--i:1;left:300px"><span>법적 요건</span>상법 시행령 제42조의3 <em>전자주주총회의 개최요건</em></p>
  <div class="rw fu" style="--i:2;top:600px"><i>1</i>전자주주총회 기준과 절차</div><div class="rw fu" style="--i:3;top:800px"><i>2</i>개최 및 운영에 필요한 인력</div><div class="rw last fu" style="--i:4;top:1000px"><i>3</i>전산설비 · 물적설비</div>
  <p class="tg fu" style="--i:5;top:700px">이사회 결의 등</p>
@@ -2680,7 +2692,7 @@ html.r169 #K28p .k28bg{top:800px}
  <div class="nd fu" id="o1" style="--i:2;left:1960px;top:600px;width:620px;height:150px">사회자</div>
  <div class="nd fu" id="o2" style="--i:3;left:1960px;top:790px;width:620px;height:150px">의장</div>
  <div class="nd ch fu" id="o3" style="--i:4;left:2840px;top:600px;width:1060px;height:340px"><b>전자주총 총괄책임자</b><span class="ko">전자주총 진행에 대한 정확한 이해</span><span class="ad"><em>+</em>필요 시 법무담당자 · 로펌</span></div>
- <div id="o4" style="position:absolute;left:3320px;top:1060px;width:100px;height:10px"></div>
+ <svg class="ln" viewBox="0 0 4200 1600" width="4200" height="1600"><path class="b" pathLength="1" d="M3370 940 V1010 H2144 V1080" style="--d:1.30s"/><path class="b" pathLength="1" d="M3370 940 V1010 H2537 V1080" style="--d:1.38s"/><path class="b" pathLength="1" d="M3370 940 V1010 H2930 V1080" style="--d:1.46s"/><path class="b" pathLength="1" d="M3370 940 V1010 H3323 V1080" style="--d:1.54s"/><path class="b" pathLength="1" d="M3370 940 V1010 H3716 V1080" style="--d:1.62s"/><path class="m" d="M3370 940 V1010 H2144 V1080" style="--d:1.30s"/><path class="m" d="M3370 940 V1010 H2537 V1080" style="--d:1.38s"/><path class="m" d="M3370 940 V1010 H2930 V1080" style="--d:1.46s"/><path class="m" d="M3370 940 V1010 H3323 V1080" style="--d:1.54s"/><path class="m" d="M3370 940 V1010 H3716 V1080" style="--d:1.62s"/></svg>
  <div class="rl fu" style="--i:5"><p>출석관리</p><p>질의 · 발언 ·<br>동의관리</p><p>표결관리</p><p>집계검증</p><p>소집지<br>기술지원</p></div>
  <div class="rn fu" style="--i:6"><p class="a">회사 상황에 맞춰 인력 배분</p><p class="b">네트워크 ·<br>전력 · 음향 등</p></div>
 </section>
