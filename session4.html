@@ -2430,6 +2430,8 @@ html.r169 #K17k .k17lg p{font-size:84px}
 .s.cur#K21[data-step="1"] .k21inf{animation-delay:1.55s}
 .s.cur#K21[data-step="1"] svg.k21l .b{animation-delay:calc(var(--d) - 1.45s)}
 .s.cur#K21[data-step="1"] svg.k21l .m{animation-delay:calc(var(--d) - .55s),calc(var(--d) - .55s)}
+/* 11/29 메인 스크린 안에서 장면이 위로 밀려 위가 잘리고 아래 여백이 생기던 현상: 문서 · 무대가 스크롤되지 않게 고정 */
+html,body,.stage{overflow:clip!important}
 /* ═════ 16:9 버전 (?a=16x9, 11/27) ═════
    ※ 빔프로젝터(led.html?a=16x9) M7-7이 이 모드를 씀. 장을 고치면 ?a=16x9로도 확인하고, 21:8 원본 위치를 바꾸면 아래 html.r169 #Kxx 규칙도 같이 맞출 것.
       R169Z(묶음 축소) 장은 내용 범위를 자동으로 재서 배치하므로 대부분 따라감.
@@ -3574,5 +3576,9 @@ if(document.documentElement.classList.contains('r169'))r169wrap();
  new MutationObserver(on).observe(S,{attributes:true,attributeFilter:['class','data-step']});
  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{init();lay();});addEventListener('resize',lay);
 })();
+
+/* 11/29 스크롤 고정 — 포커스 · 키 입력 등으로 문서 · 무대 · 장면이 스크롤되면 즉시 0으로(썸네일 격자는 제외) */
+(function(){const st=document.getElementById('stage');const fix=t=>{if(t.scrollTop)t.scrollTop=0;if(t.scrollLeft)t.scrollLeft=0;};
+ addEventListener('scroll',e=>{const t=e.target;if(t===document||t===document.documentElement||t===document.body){if(scrollX||scrollY)scrollTo(0,0);fix(document.documentElement);fix(document.body);}else if(t===st||(t.classList&&t.classList.contains('s'))||(st&&st.contains(t)&&!t.closest('#sg')))fix(t);},true);})();
 </script>
 </body></html>
