@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="11291403">
+<meta name="build" content="11291408">
 <title>전자주주총회 플랫폼 시연 설명회 — 스크린</title>
 <style>
 @font-face{font-family:"Pretendard Variable";src:url(assets/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-display:block}
@@ -1452,12 +1452,13 @@ document.addEventListener('offline-state',()=>CtrlPanel.draw());
 if(window.VIEW_MODE){(function(){auto=false;
  Element.prototype.scrollIntoView=function(){};const mp=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){this.muted=true;return mp.call(this);};
  document.documentElement.classList.add('viewmode');
- const fol=st=>{if(!st||!st.cur)return;const n=byNo(st.cur);let moved=false;if(n>=0&&n!==idx){go(n);moved=true;}
+ const PT=()=>{try{return parent!==window&&parent.__mainTgt?parent.__mainTgt():'';}catch(e){return '';}};  /* 11/29 control 안 미리보기: control이 따르는 메인만 따라 그림(다른 기기 메인 무시) */
+ const fol=st=>{if(!st||!st.cur)return;{const t=PT();if(t&&st.sid!==t)return;}const n=byNo(st.cur);let moved=false;if(n>=0&&n!==idx){go(n);moved=true;}
   const bk=document.getElementById('black');if(bk)bk.classList.toggle('on',!!st.black);
   if(window.CtrlPanel&&CtrlPanel.mirror)CtrlPanel.mirror(st.cp);   /* 컨트롤 패널(P): 실제 화면에 떠 있을 때만, 같은 자리 · 같은 비율로 */
   if(st.pdk!=null){const dk=slides[idx]&&slides[idx].querySelector('.pdk');if(dk&&+dk.dataset.i!==st.pdk)PDK(dk,st.pdk);}
   if(st.pos){const f=KN.of(slides[idx]);if(f){const send=()=>KN.post(f,{s4:'goto',label:st.pos});if(moved||!f._r)setTimeout(send,1200);else send();}}};
- SCHED.onState(fol);setTimeout(()=>fol(SCHED.getState()),300);})();}
+ SCHED.onState(fol);setTimeout(()=>{let g=null;try{g=parent!==window&&parent.SCHED?parent.SCHED.getState():null;}catch(e){}fol(g||SCHED.getState());},300);})();}
 window.SCR={go,initBG,byNo,boot,count:slides.length};
 })();
 </script>
