@@ -73,11 +73,14 @@ function draw(st){
   $('oqcur').innerHTML=c?lab(c)+' · '+esc(c.body)+'<div class="w">'+esc(c.company)+' '+esc(c.name)+' · '+SL[c.session]+(c.who?' · 답변 '+esc(c.who):'')+(st&&st.updated_by?' · 송출 '+esc(String(st.updated_by).replace(DOMAIN,''))+' '+tm(st.updated_at):'')+'</div>':'화면에 표시 중인 질문이 없습니다. 선택 목록에서 송출하거나 다음 ▶을 누르세요.';
   const allm=tab!=='pick';let list=allm?(stf?K.filter(x=>x.status===stf):K):P;
   if(ses)list=list.filter(x=>x.session===ses||(ses==='s4'&&x.session==='demo'));
+  /* 11/29 송출 순서가 눈에 보이게: 전체 · 사전 · 현장 탭에서도 선택한 질문을 송출 순서대로 위에, 나머지는 접수 순 */
+  if(allm){const po=new Map(P.map((x,k)=>[x.id,k]));list=list.slice().sort((a,b)=>{const pa=po.has(a.id),pb=po.has(b.id);if(pa&&pb)return po.get(a.id)-po.get(b.id);if(pa!==pb)return pa?-1:1;return 0;});}
+  const VP=list.filter(x=>x.status==='picked').map(x=>x.id);window.__oqVP=VP;
   const act=q=>(allm?q.status==='picked':true)
-    ?'<button data-a="show" class="'+(q.id===cur?'pri':'')+'">송출</button><button data-a="up">↑</button><button data-a="down">↓</button><button data-a="who">연사</button><button data-a="edit">수정</button><button data-a="unpick">빼기</button>'+(isMan(q)?'<button data-a="del" class="warn">삭제</button>':'')
+    ?'<button data-a="show" class="'+(q.id===cur?'pri':'')+'">송출</button><button data-a="top" title="맨 위로">⤒</button><button data-a="up" title="위로">↑</button><button data-a="down" title="아래로">↓</button><button data-a="who">연사</button><button data-a="edit">수정</button><button data-a="unpick">빼기</button>'+(isMan(q)?'<button data-a="del" class="warn">삭제</button>':'')
     :q.status==='new'?'<button data-a="pick" class="pri">선택</button><button data-a="edit">수정</button><button data-a="hide">숨김</button>'+(isMan(q)?'<button data-a="del" class="warn">삭제</button>':'')
     :'<button data-a="unhide">되돌리기</button><button data-a="del" class="warn">삭제</button>';
-  $('oql').innerHTML=list.length?list.map(q=>'<div class="q'+(q.id===cur?' cur':'')+'" data-id="'+q.id+'"><div class="tag '+q.kind+'">'+lab(q)+'<div class="w">'+SL[q.session]+'</div></div>'+
+  $('oql').innerHTML=list.length?list.map(q=>'<div class="q'+(q.id===cur?' cur':'')+(q.status==='picked'?' pk':'')+'" data-id="'+q.id+'"><div class="tag '+q.kind+'">'+(q.status==='picked'?'<b class="ordn">'+(P.findIndex(x=>x.id===q.id)+1)+'</b>':'')+lab(q)+'<div class="w">'+SL[q.session]+'</div></div>'+
     '<div><div class="t">'+(isMan(q)?'<span class="st man">직접 추가</span>':'')+(allm?'<span class="st '+q.status+'">'+({new:'접수',picked:'선택',hidden:'숨김'})[q.status]+'</span>':'')+esc(q.body)+'</div><div class="w">'+esc(q.company)+' '+esc(q.name)+(q.email?' · <a href="mailto:'+esc(q.email)+'" style="color:#8FB8FF">'+esc(q.email)+'</a>':'')+' · '+tm(q.created_at)+(q.who?' · 답변 '+esc(q.who):'')+(q.picked_by&&q.status==='picked'?' · 선택 '+esc(q.picked_by):'')+(q.shown_at?' · <span style="color:#FFB84D">송출됨 '+tm(q.shown_at)+'</span>':'')+'</div></div>'+
     '<div class="act">'+act(q)+'</div></div>').join(''):'<p class="mut empty">'+(kind==='pre'&&!K.length?'사전 질의가 없습니다. 사전 신청 때 받은 질문이 있으면 "사전 질문 가져오기"로 불러옵니다.':tab==='pick'?'선택한 질문이 없습니다. 전체 · 사전 · 현장 탭에서 "선택"을 누르세요.':stf?'해당 상태의 질문이 없습니다.':tab==='live'?'현장 질의가 없습니다.':'질문이 없습니다.')+'</p>';
 }
@@ -91,8 +94,14 @@ $('oql').addEventListener('click',async e=>{const b=e.target.closest('button[dat
   if(a==='unhide')return upd(id,{status:'new'});
   if(a==='del'){if(!confirm((isMan(q)?'직접 추가한 질문을':'이 질문을')+' 완전히 삭제할까요?\n\n'+q.body.slice(0,60)))return;if(cur===id)await show(null);const {error}=await sb.from('live_questions').delete().eq('id',id);if(error)msg(error.message,true);sig='';return poll();}
   if(a==='edit'||a==='who')return dlgOpen(q,a==='who'?'oqfwho':'oqfbody');
-  if(a==='up'||a==='down'){const P=picked(),i=P.findIndex(x=>x.id===id),j=a==='up'?i-1:i+1;if(j<0||j>=P.length)return;
-    const o1=P[i].ord||i+1,o2=P[j].ord||j+1;await sb.from('live_questions').update({ord:o2}).eq('id',P[i].id);return upd(P[j].id,{ord:o1});}
+  if(a==='up'||a==='down'||a==='top'){
+    /* 11/29 지금 보이는 목록(현장 탭 등) 기준으로 옮기고, 선택 목록 전체를 1 · 2 · 3 …으로 다시 번호 매김(같은 번호 · 빈 번호 때문에 안 움직이던 문제) */
+    const P=picked().map(x=>x.id),VP=(window.__oqVP||P).filter(v=>P.includes(v)),vi=VP.indexOf(id);if(vi<0)return;
+    let tgt=a==='top'?VP[0]:a==='up'?VP[vi-1]:VP[vi+1];if(tgt==null||tgt===id)return;
+    const from=P.indexOf(id);P.splice(from,1);let to=P.indexOf(tgt);if(a==='down')to++;P.splice(to,0,id);
+    const ch=P.map((v,k)=>[v,k+1]).filter(([v,o])=>{const q=L.find(x=>x.id===v);return q&&q.ord!==o;});
+    ch.forEach(([v,o])=>{const q=L.find(x=>x.id===v);if(q)q.ord=o;});draw(null);
+    await Promise.all(ch.map(([v,o])=>sb.from('live_questions').update({ord:o}).eq('id',v)));sig='';return poll();}
 });
 function step(d){const P=picked();if(!P.length)return msg('선택한 질문이 없습니다',true);let i=P.findIndex(x=>x.id===cur);
   if(i<0){const k=P.findIndex(x=>!x.shown_at);i=d>0?(k<0?0:k):P.length-1;}else i=Math.max(0,Math.min(P.length-1,i+d));

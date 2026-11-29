@@ -405,6 +405,17 @@ body.kflash #pvslot,body.kflash #pvbox{box-shadow:0 0 0 2px #2f6bff}
 .pvl .pvopt{justify-content:flex-start}
 .pvl .hint{flex-basis:100%}
 .facebox .frow select{min-width:0;flex:1 1 200px}
+/* 11/29 질의 관리 목록: 글자 · 칸 간격 크게(내용 파악 쉽게), 선택 질문 송출 순서 번호 */
+.oq-list .ql .q{grid-template-columns:118px 1fr auto;gap:18px;padding:16px 12px}
+.oq-list .ql .t{font-size:17px;line-height:1.6}
+.oq-list .ql .w{font-size:13.5px;line-height:1.55;margin-top:4px}
+.oq-list .ql .tag{font-size:14px}
+.oq-list .ql .st{font-size:12px;padding:2px 8px;margin-right:6px}
+.oq-list .ql .act{gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:330px}
+.oq-list .ql .act button{min-height:36px;font-size:13.5px;padding:0 11px}
+.oq-list .ql .act button[data-a=top],.oq-list .ql .act button[data-a=up],.oq-list .ql .act button[data-a=down]{min-width:38px;padding:0 8px;background:#2a2a2a;color:var(--fg);font-size:15px}
+.oq-list .ql .q.pk{background:rgba(143,184,255,.04)}
+.ql .ordn{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-right:6px;border-radius:12px;background:var(--blue-2);color:#fff;font-size:12.5px;font-weight:700;vertical-align:1px}
 </style></head>
 <body>
 <header class="top"><h1>운영 입력<small id="hint">메인 스크린(index.html)과 같은 PC · 같은 브라우저에서 열어 주세요. 입력 즉시 반영됩니다.</small></h1><div class="me"><span id="offst" class="mut"></span><span id="clock">--:--</span></div></header>
@@ -713,7 +724,7 @@ function drawSrc(){const v=SCHED.getSrc();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(!b)return;if(b.dataset.src==='local'&&!confirm('오프라인 직접 입력 모드로 바꿀까요? 이 PC의 메인 스크린이 직접 입력 목록을 표시합니다.'))return;SCHED.saveSrc(b.dataset.src);drawSrc();});
 SCHED.onSrc(drawSrc);
 </script>
-<script src="assets/qa-online.js"></script>
+<script src="assets/qa-online.js?v=11291726"></script>
 <script src="assets/attendees.js"></script>
 <script src="assets/seatmap.js"></script>
 <script>drawSrc();if(document.body.dataset.m==="att")Attendees.show();/* 11/26 화면 전환: 미리보기(메인 화면을 index.html?view=1 로 따라 그림) · 키보드/클리커 · PIP */
