@@ -2481,6 +2481,10 @@ html body #K17k .k17tg{-webkit-text-stroke-width:.085em}
 #K13b .rn .b{border-top-color:var(--line)}
 /* 11/29 K17 박스 테두리 더 잘 보이게 */
 #K17 .node{border-color:rgba(242,245,250,.32)}
+/* 11/29 K24a 뒤 브라우저 창: 영상(16:10) 아래까지 다 보이게 높이 맞춤 + 왼쪽 아래 둥근 모서리(화면 밖으로 잘린 느낌 없게) */
+#K24a .k24map{top:40px!important;height:1516px!important;border-radius:56px 0 0 56px!important}
+#K24a .k24map video{border-radius:36px 0 0 36px!important;object-fit:cover}
+html.r169 #K24a .k24map{top:170px!important;height:1266px!important}
 /* ═════ 16:9 버전 (?a=16x9, 11/27) ═════
    ※ 빔프로젝터(led.html?a=16x9) M7-7이 이 모드를 씀. 장을 고치면 ?a=16x9로도 확인하고, 21:8 원본 위치를 바꾸면 아래 html.r169 #Kxx 규칙도 같이 맞출 것.
       R169Z(묶음 축소) 장은 내용 범위를 자동으로 재서 배치하므로 대부분 따라감.
