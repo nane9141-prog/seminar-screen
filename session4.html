@@ -2679,6 +2679,14 @@ html body #K02 .bw .bc,html body #K02 .bw .bc.co,html body #K02 .bw .bc.im,html 
 html body #K13b .k13cm p{font-size:46px}
 /* 11/29 19:15 K24b 비콘 파동이 왼쪽 경계에서 일자로 잘리던 것 — 왼쪽 · 위아래는 잘리지 않게(오른쪽은 화면 끝) */
 #K24b .k24fl{overflow:visible!important;clip-path:none}
+/* 11/29 19:20 K27 왼쪽 아래 Trusted Partner 심볼(원형 씰: 바깥 글자 천천히 회전 + 방패 체크), 클릭 전환 뒤 나타남 */
+#K27 .k27seal{position:absolute;left:300px;bottom:150px;width:300px;height:300px;z-index:6;opacity:0;transform:scale(.9);transition:opacity .9s ease .9s,transform .9s cubic-bezier(.2,.7,.2,1) .9s;filter:drop-shadow(0 10px 40px rgba(0,0,0,.5))}
+#K27 .k27seal svg{width:100%;height:100%;display:block}
+#K27 .k27seal .rt{transform-origin:160px 160px;animation:k27rt 40s linear infinite}
+@keyframes k27rt{to{transform:rotate(360deg)}}
+.s.cur#K27[data-step="1"] .k27seal{opacity:1;transform:none}
+html.r169 #K27 .k27seal{left:220px;bottom:170px;width:260px;height:260px}
+@media (prefers-reduced-motion:reduce){#K27 .k27seal .rt{animation:none}}
 /* ═════ 16:9 버전 (?a=16x9, 11/27) ═════
    ※ 빔프로젝터(led.html?a=16x9) M7-7이 이 모드를 씀. 장을 고치면 ?a=16x9로도 확인하고, 21:8 원본 위치를 바꾸면 아래 html.r169 #Kxx 규칙도 같이 맞출 것.
       R169Z(묶음 축소) 장은 내용 범위를 자동으로 재서 배치하므로 대부분 따라감.
@@ -3262,6 +3270,7 @@ html.r169 #K28p .k28bg{top:800px}
 <section class="s ch sec fl" id="K27" data-t="장 표지 · 운영지원" data-dim="0" data-steps="1">
  <div class="photo"></div><div class="shade"></div><div class="au"></div>
  <div class="k27i"><h2>운영지원</h2><p>온보딩부터 사전모의주총, 전날 리허설, 당일 현장, 장애대응까지</p></div><div class="sec-c"><p class="k27e">언제나 내 곁에</p><h2 class="sec-h">운영지원</h2><p class="k27s">온보딩부터 사전모의주총, 전날 리허설,<br>당일 현장, 장애대응까지</p></div>
+<div class="k27seal" aria-label="Trusted Partner"><svg viewBox="0 0 320 320"><defs><path id="k27c" d="M160,160 m-118,0 a118,118 0 1,1 236,0 a118,118 0 1,1 -236,0"/><linearGradient id="k27g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5cc8ff"/><stop offset="1" stop-color="#00ada9"/></linearGradient></defs><circle cx="160" cy="160" r="152" fill="rgba(5,10,16,.55)" stroke="url(#k27g)" stroke-width="3"/><circle cx="160" cy="160" r="96" fill="none" stroke="rgba(242,245,250,.25)" stroke-width="2"/><g class="rt"><text font-family="Pretendard Variable" font-weight="600" font-size="24" fill="#E6EBF2"><textPath href="#k27c" textLength="736" lengthAdjust="spacing">TRUSTED PARTNER · IR KUDOS · TRUSTED PARTNER · IR KUDOS ·</textPath></text></g><path d="M160 104 l44 17 v33 c0 30 -19 52 -44 62 c-25 -10 -44 -32 -44 -62 v-33 z" fill="none" stroke="url(#k27g)" stroke-width="6" stroke-linejoin="round"/><path d="M139 158 l15 15 l29 -31" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 </section>
 
 <section class="s" id="K28a" data-t="운영지원 1 · 온보딩" data-dim=".1">
