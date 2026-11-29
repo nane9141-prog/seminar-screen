@@ -2577,8 +2577,8 @@ html.r169 body #K17 .node{top:520px!important;height:900px!important;width:640px
 html.r169 body #K17 #n1{left:220px!important}html.r169 body #K17 #n2{left:980px!important;width:1240px!important}html.r169 body #K17 #n3{left:2340px!important}
 html.r169 #K17 #n2 .sub{width:1140px}html.r169 #K17 #n2 .pl p{font-size:38px}
 /* 11/29 18:10 K17k KOSMOS만 남을 때 나머지 글자를 완전히 지우지 않고 흐리게 남겨 천천히 흐르게, 흐려지는 전환은 글자마다 조금씩 늦게 · 길게(자연스럽게) */
-@keyframes k17fl{0%{translate:-.22em .03em}50%{translate:.04em -.06em}100%{translate:.24em .03em}}
-:is(#K17k[data-step="1"]) .k17en .c:not(.k){transition:none;animation:k17gh 4.6s cubic-bezier(.4,0,.2,1) calc(var(--n)*20ms) both,k17fl 9s ease-in-out calc(var(--n)*-.41s) infinite alternate}
+@keyframes k17fl{0%{translate:0 0}50%{translate:-.18em -.04em}100%{translate:.2em .03em}}
+:is(#K17k[data-step="1"]) .k17en .c:not(.k){transition:none;animation:k17gh 4.6s cubic-bezier(.4,0,.2,1) calc(var(--n)*20ms) both,k17fl 6s ease-in-out 1.25s infinite alternate}
 /* 11/29 18:50 KOSMOS로 합쳐진 뒤(약 3초) 흐린 풀 명칭도 사라짐 */
 @keyframes k17gh{0%{opacity:1;filter:blur(0)}28%{opacity:.14;filter:blur(5px)}62%{opacity:.14;filter:blur(5px)}100%{opacity:0;filter:blur(12px)}}
 @media (prefers-reduced-motion:reduce){#K17k[data-step="1"] .k17en .c:not(.k){animation:none;opacity:0}}
