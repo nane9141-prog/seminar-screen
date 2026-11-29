@@ -2432,6 +2432,8 @@ html.r169 #K17k .k17lg p{font-size:84px}
 .s.cur#K21[data-step="1"] svg.k21l .m{animation-delay:calc(var(--d) - .55s),calc(var(--d) - .55s)}
 /* 11/29 메인 스크린 안에서 장면이 위로 밀려 위가 잘리고 아래 여백이 생기던 현상: 문서 · 무대가 스크롤되지 않게 고정 */
 html,body,.stage{overflow:clip!important}
+/* 11/29 K02 전자출석 완료 아이콘(체크) 원 정가운데 — 공통 svg 아래 여백이 글리프를 위로 밀던 것 제거 */
+#K02 .bc.ph .u1 .ck svg{margin:0!important;display:block}
 /* ═════ 16:9 버전 (?a=16x9, 11/27) ═════
    ※ 빔프로젝터(led.html?a=16x9) M7-7이 이 모드를 씀. 장을 고치면 ?a=16x9로도 확인하고, 21:8 원본 위치를 바꾸면 아래 html.r169 #Kxx 규칙도 같이 맞출 것.
       R169Z(묶음 축소) 장은 내용 범위를 자동으로 재서 배치하므로 대부분 따라감.

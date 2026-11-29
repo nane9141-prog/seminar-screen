@@ -199,7 +199,7 @@ function show(k,force){if(k===CUR&&!force)return;CUR=k;const ph=$('ph');ph.class
 const DK={cur:null,label:null,ready:false,f:$('dkf'),p:$('dkp'),b:$('dkb'),
  of(v){const no=String(v.cur||'').toUpperCase(),pos=String(v.pos||'');
   if(no==='M4-5'&&/^발표/.test(pos))return {k:'kism',src:'kism_16x9.html?embed=1',w:1920,h:1080,label:pos.replace(/^발표\s*/,'')};
-  /* M5-3 세션 1 — 자료 받으면 여기 추가 */
+  if(no==='M5-3')return {k:'s1',src:'session1.html?embed=1',w:1920,h:1080,label:pos};  /* 11/29 세션 1 발표자료(session1.html 38장) */
   if(no==='M5-5')return {k:'s2',src:'session2.html?embed=1',w:1920,h:1080,label:pos};
   if(no==='M7-5')return {k:'s3',pdf:23,w:2844,h:1600,i:+(v.pdk||0)};
   if(no==='M7-7')return WIDE?{k:'s4',src:'session4.html?embed=1&a=16x9',w:3200,h:1800,label:pos}:null;  /* 11/27 20:47 세션 4: 빔(16:9)은 session4 16:9 버전, LED(4:3)는 기본 화면 */
