@@ -2695,6 +2695,15 @@ html body #K30 .gr-t{background:linear-gradient(100deg,#D9DFE8 0%,#D9DFE8 38%,#f
 html body .s.cur#K30.p2 .gr-t{filter:drop-shadow(0 0 28px rgba(150,210,255,.35));animation:k30sh 3.6s cubic-bezier(.45,0,.2,1) 2.4s infinite}
 @keyframes k30sh{0%{background-position:100% 0}55%,100%{background-position:0% 0}}
 @media (prefers-reduced-motion:reduce){html body .s.cur#K30.p2 .gr-t{animation:none}}
+/* 11/29 19:50 K19k 재정리: 눈썹 「전자주총 고객사를 위한」 · 로고 · KISM 설명을 가운데 정렬 묶음으로, 오른쪽 부제 · 하단 문구 삭제, 강조 카드 없음(6장 같은 얇은 선), 카드 · 타임라인 세로 재배치 */
+html body #K19k .top{text-align:center;top:150px}
+html body #K19k .top .eb{margin:0}
+html body #K19k .top .k19lg{display:flex;justify-content:center;margin-top:30px}
+html body #K19k .kcs{position:static;text-align:center;margin-top:30px}
+html body #K19k .kcs .b{margin:0;font:400 52px/1.35 "KakaoSmall";color:var(--mut)}
+html body #K19k .kcg{top:580px!important}
+html body #K19k .kct{top:1310px!important}
+html body #K19k .cd::before{display:none!important}
 /* ═════ 16:9 버전 (?a=16x9, 11/27) ═════
    ※ 빔프로젝터(led.html?a=16x9) M7-7이 이 모드를 씀. 장을 고치면 ?a=16x9로도 확인하고, 21:8 원본 위치를 바꾸면 아래 html.r169 #Kxx 규칙도 같이 맞출 것.
       R169Z(묶음 축소) 장은 내용 범위를 자동으로 재서 배치하므로 대부분 따라감.
@@ -3112,11 +3121,11 @@ html.r169 #K28p .k28bg{top:800px}
 </section>
 
 <section class="s" id="K19k" data-t="KOSMOS Club" data-dim=".14" data-steps="2">
- <div class="top"><p class="eb fu q" style="--i:0">IR KUDOS · PREMIUM CLIENT SERVICE</p><h2 class="h hm fu k19lg" style="--i:1"><img src="assets/s4/kosmos-club-white.svg" alt="KOSMOS Club"></h2>
-  <div class="kcs fu" style="--i:2"><p class="a">전자주총 계약 고객사를 위한 프리미엄 멤버십</p><p class="b">KISM의 전문 연구와 IR큐더스의 운영 노하우를 결합한 연중 고객 서비스</p></div></div>
- <div class="kcg"><div class="cd" style="--k:0"><div class="hd"><b>전용 뉴스레터</b><em>KOSMOS Club Exclusive Newsletter</em></div><ul><li>상법 · 주주총회 제도 변화</li><li>전자주총 · 의결권 행사 동향</li><li>주요 이슈 분석 및 실무 시사점</li></ul></div><div class="cd key" style="--k:1"><div class="hd"><b>KISM 전문 연구</b><em>KISM Research</em></div><ul><li>KISM 기반 주주총회 전문 연구과제 수행</li><li>고객사 공통 관심 연구주제 발굴</li><li>연구보고서 및 주요 연구 결과 공유</li></ul></div><div class="cd" style="--k:2"><div class="hd"><b>프리미엄 인사이트</b><em>Premium Insights</em></div><ul><li>주주총회 운영 경험 기반 분석</li><li>의안 · 주주 참여 · 의결권 행사 동향</li><li>익명 · 집계 통계 기반 시장 인사이트</li></ul></div><div class="cd" style="--k:3"><div class="hd"><b>실무자료 ·<br>매뉴얼</b><em>Practical Resources</em></div><ul><li>운영규정 및 소집통지 참고자료</li><li>준비 일정표 · 점검표 · 운영 양식</li><li>최신 주주총회 실무 매뉴얼</li></ul></div><div class="cd" style="--k:4"><div class="hd"><b>전용 교육 ·<br>세미나</b><em>Exclusive Education & Seminars</em></div><ul><li>전자주총 전문 실무교육</li><li>KISM 연구진 및 외부 전문가 강연</li><li>고객 전용 세미나 · 설명회</li></ul></div><div class="cd key" style="--k:5"><div class="hd"><b>고객 우대 ·<br>가격 할인</b><em>Client Privileges & Discounts</em></div><ul><li>IR큐더스 관련 서비스 특별 할인 혜택</li><li>신규 서비스 우대 조건 및 체험 기회</li><li>고객 전용 프로그램 · 행사 우선 안내</li></ul></div></div>
+ <div class="top"><p class="eb fu q" style="--i:0">전자주총 고객사를 위한</p><h2 class="h hm fu k19lg" style="--i:1"><img src="assets/s4/kosmos-club-white.svg" alt="KOSMOS Club"></h2>
+  <div class="kcs fu" style="--i:2"><p class="b">KISM의 전문 연구와 IR큐더스의 운영 노하우를 결합한 연중 고객 서비스</p></div></div>
+ <div class="kcg"><div class="cd" style="--k:0"><div class="hd"><b>전용 뉴스레터</b><em>KOSMOS Club Exclusive Newsletter</em></div><ul><li>상법 · 주주총회 제도 변화</li><li>전자주총 · 의결권 행사 동향</li><li>주요 이슈 분석 및 실무 시사점</li></ul></div><div class="cd" style="--k:1"><div class="hd"><b>KISM 전문 연구</b><em>KISM Research</em></div><ul><li>KISM 기반 주주총회 전문 연구과제 수행</li><li>고객사 공통 관심 연구주제 발굴</li><li>연구보고서 및 주요 연구 결과 공유</li></ul></div><div class="cd" style="--k:2"><div class="hd"><b>프리미엄 인사이트</b><em>Premium Insights</em></div><ul><li>주주총회 운영 경험 기반 분석</li><li>의안 · 주주 참여 · 의결권 행사 동향</li><li>익명 · 집계 통계 기반 시장 인사이트</li></ul></div><div class="cd" style="--k:3"><div class="hd"><b>실무자료 ·<br>매뉴얼</b><em>Practical Resources</em></div><ul><li>운영규정 및 소집통지 참고자료</li><li>준비 일정표 · 점검표 · 운영 양식</li><li>최신 주주총회 실무 매뉴얼</li></ul></div><div class="cd" style="--k:4"><div class="hd"><b>전용 교육 ·<br>세미나</b><em>Exclusive Education & Seminars</em></div><ul><li>전자주총 전문 실무교육</li><li>KISM 연구진 및 외부 전문가 강연</li><li>고객 전용 세미나 · 설명회</li></ul></div><div class="cd" style="--k:5"><div class="hd"><b>고객 우대 ·<br>가격 할인</b><em>Client Privileges & Discounts</em></div><ul><li>IR큐더스 관련 서비스 특별 할인 혜택</li><li>신규 서비스 우대 조건 및 체험 기회</li><li>고객 전용 프로그램 · 행사 우선 안내</li></ul></div></div>
  <div class="kct"><svg class="tl" viewBox="0 0 3600 40" width="3600" height="40" preserveAspectRatio="none"><path class="b" pathLength="1" d="M360 20 H3240"/><path class="m" d="M360 20 H3240"/></svg><div class="tp" style="--k:0"><i></i><span class="bd"><span class="m">12월</span><span class="p">주총 준비자료 · 실무 양식 제공</span></span></div><div class="tp" style="--k:1"><i></i><span class="bd"><span class="m">1월</span><span class="p">전자주총 실무교육</span></span></div><div class="tp" style="--k:2"><i></i><span class="bd"><span class="m">4~5월</span><span class="p">주총 운영리뷰 · 사례 분석</span></span></div><div class="tp" style="--k:3"><i></i><span class="bd"><span class="m">9월</span><span class="p">차년도 준비 · KISM 연구</span></span></div><div class="tp" style="--k:4"><i></i><span class="bd"><span class="m">11월</span><span class="p">연례 세미나 · 연구 성과 공유</span></span></div></div>
- <div class="kcf"><p>연중 제공: 전용 뉴스레터 · 연구보고서 · 실무자료 업데이트 · 고객 우대 프로그램</p><p class="r">KOSMOS Club 운영계획(안) · 할인율 · 대상 · 적용 조건은 확정 후 별도 안내</p></div>
+ 
 </section>
 
 
