@@ -2690,6 +2690,11 @@ html.r169 #K27 .k27seal{left:220px;bottom:170px;width:260px;height:260px}
 /* 11/29 19:30 K02 카드 바탕 #111418, 사진 카드(실시간 중계 · 관리기관 · 장애 대응) 왼쪽 그라데이션 페더도 같은 색 */
 html body #K02 .bw:is(.d,.f,.g) .bc.im::after{background:linear-gradient(90deg,rgba(17,20,24,.96) 0%,rgba(17,20,24,.78) 30%,rgba(17,20,24,.25) 62%,rgba(17,20,24,0) 85%)!important}
 html body #K02 .av span{border-color:#111418}
+/* 11/29 19:40 K30 마지막 Get Ready. — 그라데이션 색 대신 흰 글자 + 빛이 지나가는 샤인 · 은은한 글로우 */
+html body #K30 .gr-t{background:linear-gradient(100deg,#D9DFE8 0%,#D9DFE8 38%,#ffffff 45%,#9fe0ff 50%,#ffffff 55%,#D9DFE8 62%,#D9DFE8 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+html body .s.cur#K30.p2 .gr-t{filter:drop-shadow(0 0 28px rgba(150,210,255,.35));animation:k30sh 3.6s cubic-bezier(.45,0,.2,1) 2.4s infinite}
+@keyframes k30sh{0%{background-position:100% 0}55%,100%{background-position:0% 0}}
+@media (prefers-reduced-motion:reduce){html body .s.cur#K30.p2 .gr-t{animation:none}}
 /* ═════ 16:9 버전 (?a=16x9, 11/27) ═════
    ※ 빔프로젝터(led.html?a=16x9) M7-7이 이 모드를 씀. 장을 고치면 ?a=16x9로도 확인하고, 21:8 원본 위치를 바꾸면 아래 html.r169 #Kxx 규칙도 같이 맞출 것.
       R169Z(묶음 축소) 장은 내용 범위를 자동으로 재서 배치하므로 대부분 따라감.
