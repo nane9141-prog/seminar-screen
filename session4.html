@@ -3240,9 +3240,10 @@ html.r169 #K28p .k28bg{top:800px}
   <div class="k26c fu" style="--i:4"><p class="k26h">멀티알림</p><div class="k26p"><div class="sc"><video src="assets/s4/ks-notify.mp4" poster="assets/s4/ks-notify.webp" muted loop playsinline preload="auto"></video></div></div></div>
   
   <div class="k26c fu" style="--i:5"><p class="k26h">질의 · 발언 · 동의</p><div class="k26p"><div class="sc"><video src="assets/s4/ks-qna.mp4" poster="assets/s4/ks-qna.webp" muted loop playsinline preload="auto"></video></div></div></div>
-  <div class="k26c fu" style="--i:6"><p class="k26h">투표</p><div class="k26p"><div class="sc"><video src="assets/s4/ks-vote.mp4" poster="assets/s4/ks-vote.webp" muted loop playsinline preload="auto"></video></div></div></div>
+  <div class="k26c fu" style="--i:6"><p class="k26h">투표</p><div class="k26p" id="k26v"><div class="sc"><video src="assets/s4/ks-vote.mp4" poster="assets/s4/ks-vote.webp" muted loop playsinline preload="auto"></video></div></div></div>
  </div>
- <div class="k26s fu" style="--i:7"><i></i><b>주주용<br>고객센터</b><small>이용문의 · 본인확인 · 장애접수</small></div>
+ <canvas class="viz" data-keep data-rect data-viz="flow" data-links="k26v>k26s" style="left:0;top:0;width:4200px;height:1600px" width="4200" height="1600"></canvas>
+ <div class="k26s fu" id="k26s" style="--i:7"><i></i><b>주주용<br>고객센터</b><small>이용문의 · 본인확인 · 장애접수</small></div>
 </section>
 
 <section class="s" id="K28b" data-t="운영지원 2 · 테스트 모드" data-dim=".1" data-ox=".2">
@@ -3350,7 +3351,7 @@ html.r169 #K28p .k28bg{top:800px}
  <div class="k30a">
  <canvas class="viz" data-viz="text" data-text="Get Ready." data-font="400 560px 'Pretendard Variable'" data-th="40" data-x="0" data-w="4200" style="left:0;top:180px;width:4200px;height:1100px" width="4200" height="1100"></canvas>
  <p class="ab fu" style="--i:0;left:0;right:0;top:250px;text-align:center;font:300 110px 'Pretendard Variable';color:var(--sess)">New mandate,</p>
- <p class="ab fu" style="--i:3;left:0;right:0;top:1270px;text-align:center" ><span class="sub">212개 의무화 기업의 첫 전자주주총회, IR큐더스가 함께 준비합니다.</span></p>
+ <p class="ab fu" style="--i:3;left:0;right:0;top:1200px;text-align:center" ><span class="sub">212개 의무화 기업의 첫 전자주주총회, IR큐더스가 함께 준비합니다.</span></p>
  </div>
  <div class="lgw" style="--w:211.6px;--h:118.3px">
 <div class="lg" style="left:90px;top:90px;--o:.62;--d:0ms" data-c="A024110"><i>기업은행</i></div>
@@ -3702,7 +3703,7 @@ VIZ.stars=(cv)=>{const g=cv.getContext('2d'),W=cv.width,H=cv.height,rnd=(a=>()=>
  return{enter(){t0=performance.now();},draw(t){g.clearRect(0,0,W,H);const k=Math.min(1,(t-t0)/2000);g.lineWidth=2;L.forEach(([i,j],n)=>{const q=Math.min(1,Math.max(0,k*1.6-n/L.length));g.strokeStyle=`rgba(0,129,204,${.22*q})`;g.beginPath();g.moveTo(S[i].x,S[i].y);g.lineTo(S[i].x+(S[j].x-S[i].x)*q,S[i].y+(S[j].y-S[i].y)*q);g.stroke();});
   S.forEach(s=>{g.fillStyle=`rgba(242,245,250,${(.4+.6*Math.abs(Math.sin(t/1400+s.p)))*k})`;g.beginPath();g.arc(s.x,s.y,s.r,0,7);g.fill();});}};};
 VIZ.flow=(cv,s)=>{const g=cv.getContext('2d');let E=[],P=[];
- const box=el=>{let x=0,y=0,e=el;while(e&&e!==s&&!(e.classList&&e.classList.contains('zr'))){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent;}if(e&&e!==s&&e.classList.contains('zr')&&cv.parentElement!==e){/* 11/29 16:9 묶음 축소(zr) 안 요소 → 캔버스 좌표로 환산 */const c=cv.getBoundingClientRect(),r=e.getBoundingClientRect(),K=cv.width/c.width,z=r.width/e.offsetWidth;return{x:(r.left-c.left)*K+x*z*K,y:(r.top-c.top)*K+y*z*K,w:el.offsetWidth*z*K,h:el.offsetHeight*z*K};}return{x,y,w:el.offsetWidth,h:el.offsetHeight};};
+ const box=el=>{if(cv.hasAttribute('data-rect')){/* 11/29 변형(축소)된 요소는 화면 위치 기준 */const c=cv.getBoundingClientRect(),r=el.getBoundingClientRect(),K=cv.width/c.width;return{x:(r.left-c.left)*K,y:(r.top-c.top)*K,w:r.width*K,h:r.height*K};}let x=0,y=0,e=el;while(e&&e!==s&&!(e.classList&&e.classList.contains('zr'))){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent;}if(e&&e!==s&&e.classList.contains('zr')&&cv.parentElement!==e){/* 11/29 16:9 묶음 축소(zr) 안 요소 → 캔버스 좌표로 환산 */const c=cv.getBoundingClientRect(),r=e.getBoundingClientRect(),K=cv.width/c.width,z=r.width/e.offsetWidth;return{x:(r.left-c.left)*K+x*z*K,y:(r.top-c.top)*K+y*z*K,w:el.offsetWidth*z*K,h:el.offsetHeight*z*K};}return{x,y,w:el.offsetWidth,h:el.offsetHeight};};
  return{enter(){E=cv.dataset.links.split(',').map(L=>{const[l,dx]=L.split(':');const r=(l=>{if(l.includes('^')){const[a,b]=l.split('^').map(id=>box(s.querySelector('#'+id)));return[a.x+a.w/2,a.y+a.h-20,b.x+b.w/2,b.y+20,1];}if(l.includes('<')){/* 11/29 a<b = 오른쪽→왼쪽 흐름 */const[a,b]=l.split('<').map(id=>box(s.querySelector('#'+id)));return[b.x,b.y+b.h/2,a.x+a.w,a.y+a.h/2,0,1];}const[a,b]=l.split('>').map(id=>box(s.querySelector('#'+id)));return[a.x+a.w,a.y+a.h/2,b.x,b.y+b.h/2];})(l);if(dx){r[0]+=+dx;r[2]+=+dx;}return r;});/* 11/29 a>b:dx = 라인 좌우 이동 */  /* 11/29 a^b = 위→아래 연결 */P=[];E.forEach((e,i)=>{for(let k=0;k<26;k++)P.push({e:i,p:Math.random(),s:.002+Math.random()*.003,o:(Math.random()-.5)*60});});},
  draw(t){g.clearRect(0,0,cv.width,cv.height);g.lineWidth=3;E.forEach(([x1,y1,x2,y2,v])=>{g.strokeStyle='rgba(0,129,204,.3)';g.setLineDash([10,14]);g.beginPath();if(v){g.moveTo(x1,y1+20);g.lineTo(x2,y2-20);}else{const d=x2>x1?20:-20;g.moveTo(x1+d,y1);g.lineTo(x2-d,y2);}g.stroke();});g.setLineDash([]);
   P.forEach(q=>{q.p=(q.p+q.s)%1;const[x1,y1,x2,y2,v]=E[q.e];const r=E[q.e][5],x=v?x1+(x2-x1)*q.p+q.o*Math.sin(q.p*Math.PI):r?x1-20-(x1-x2-40)*q.p:x1+20+(x2-x1-40)*q.p,y=v?y1+20+(y2-y1-40)*q.p:y1+(y2-y1)*q.p+q.o*Math.sin(q.p*Math.PI);g.fillStyle=mix(q.p);g.globalAlpha=Math.sin(q.p*Math.PI);g.beginPath();g.arc(x,y,7,0,7);g.fill();});g.globalAlpha=1;}};};
