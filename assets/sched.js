@@ -61,7 +61,7 @@ window.SCHED={DEF,toM,fmt,nowSec,nowMin,load,save:s=>put('scr-sched',s),onSched:
   item,shiftFrom,endNow,current,next,warnings,defItems,
   loadQ:()=>get('scr-qa',{list:[],cur:null}),saveQ:q=>put('scr-qa',q),onQ:cb=>on('scr-qa',cb),
   localMain:()=>{try{const v=JSON.parse(localStorage.getItem('scr-local-main')||'null');return v&&Date.now()-v.t<15000?v.sid:'';}catch(e){return '';}},
-  cmd:c=>put('scr-cmd',{...c,t:Date.now(),tgt:(()=>{try{const v=JSON.parse(localStorage.getItem('scr-local-main')||'null');return v&&Date.now()-v.t<15000?v.sid:'';}catch(e){return '';}})(),dev:(()=>{try{return localStorage.getItem('ctl-dev-id')||'';}catch(e){return '';}})()}),onCmd:cb=>on('scr-cmd',cb),
+  cmd:c=>put('scr-cmd',{...c,t:Date.now(),tgt:(()=>{try{if(window.__mainTgt){const t=window.__mainTgt();if(t&&t!=='legacy')return t;}const v=JSON.parse(localStorage.getItem('scr-local-main')||'null');return v&&Date.now()-v.t<15000?v.sid:'';}catch(e){return '';}})(),dev:(()=>{try{return localStorage.getItem('ctl-dev-id')||'';}catch(e){return '';}})()}),onCmd:cb=>on('scr-cmd',cb),
   /* 11/26 화면 조작 기기 지정: {id,name,t} — 지정되면 메인은 그 기기의 명령만 따름(null = 제한 없음) */
   getOwner:()=>get('scr-owner',null),saveOwner:v=>put('scr-owner',v),onOwner:cb=>on('scr-owner',cb),
   getSrc:()=>get('scr-qsrc',location.protocol.startsWith('http')?'online':'local'),saveSrc:v=>put('scr-qsrc',v),onSrc:cb=>on('scr-qsrc',cb),

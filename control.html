@@ -585,16 +585,27 @@ body.kflash #pvslot,body.kflash #pvbox{box-shadow:0 0 0 2px #2f6bff}
 </div>
 </main>
 <script src="assets/supabase.min.js"></script>
-<script src="assets/sched.js?v=11291403"></script>
+<script src="assets/sched.js?v=11291406"></script>
 <script src="assets/face-link.js"></script>
-<script>/* 11/27 메인 화면이 두 곳 이상(이전 버전 포함)에서 열려 신호를 보낼 때: 가장 최신 빌드 메인의 신호만 따르고, 이전 버전 신호는 무시 + 경고 */
-(()=>{const on=SCHED.onState,M=new Map();let warnEl=null;
+<script>/* 11/27 → 11/29 메인 화면이 여러 곳(다른 PC · 이전 버전 포함)에서 열려 있을 때: control은 메인 하나만 따름.
+   우선순위 ① 같은 기기(같은 브라우저) 메인 ② 직접 고른 메인 ③ 처음 따르기 시작한 최신 빌드 메인(사라지기 전까지 고정). 나머지 메인의 화면 변화 · 조작은 무시, 명령도 따르는 메인에만 보냄 */
+(()=>{const on=SCHED.onState,M=new Map();let warnEl=null,auto='';
  const live=()=>{const n=Date.now();for(const [k,v] of M)if(n-v.t>15000)M.delete(k);return M;};
  const top=()=>Math.max(0,...[...live().values()].map(v=>v.ver));
- const warn=()=>{const L=[...live().values()],t=top(),old=L.filter(v=>v.ver<t).length;
-  if(!warnEl){warnEl=document.createElement('div');warnEl.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;background:#7a1f1f;color:#fff;padding:8px 16px;border-radius:8px;font:600 13px/1.4 sans-serif;display:none';document.body.appendChild(warnEl);}
-  warnEl.textContent=old?'이전 버전 메인 화면 '+old+'곳이 함께 열려 있습니다 — 그 화면을 새로고침하거나 닫아 주세요 (지금은 최신 메인만 따름)':(L.length>1?'메인 화면이 '+L.length+'곳에서 열려 있습니다 — 송출용 하나만 남겨 주세요':'');warnEl.style.display=warnEl.textContent?'block':'none';};
- SCHED.onState=cb=>on(v=>{if(v&&v.cur){const k=v.sid||'legacy';M.set(k,{ver:v.ver||0,t:Date.now()});warn();const lm=SCHED.localMain&&SCHED.localMain();if(lm){if(v.sid!==lm)return;}else if((v.ver||0)<top())return;}cb(v);});  /* 11/29 같은 기기에 메인이 열려 있으면 그 메인 신호만 따름(다른 기기 메인 조작은 무시) */  /* sid · ver 없는 신호 = 11/27 이전 버전 메인 */
+ const pin=()=>{try{const p=localStorage.getItem('ctl-main-pin')||'';return p&&live().has(p)?p:'';}catch(e){return '';}};
+ const tgt=()=>{const lm=SCHED.localMain&&SCHED.localMain();if(lm)return lm;const p=pin();if(p)return p;if(auto&&live().has(auto))return auto;
+  let best='',bv=-1;for(const [k,v] of live())if(v.ver>bv){bv=v.ver;best=k;}auto=best;return best;};
+ window.__mainTgt=tgt;
+ const warn=()=>{const L=[...live().entries()],t=tgt(),lm=SCHED.localMain&&SCHED.localMain();
+  if(!warnEl){warnEl=document.createElement('div');warnEl.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;background:#7a1f1f;color:#fff;padding:8px 14px;border-radius:8px;font:600 13px/1.5 sans-serif;display:none;max-width:90vw';document.body.appendChild(warnEl);
+   warnEl.addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(!b)return;try{localStorage.setItem('ctl-main-pin',b.dataset.pin);}catch(x){}auto=b.dataset.pin;warn();});}
+  if(L.length<2){warnEl.style.display='none';return;}
+  const nm=([k,v])=>(k===lm?'이 PC':'다른 PC')+' · '+(v.cur||'?')+(v.ver<top()?' · 이전 버전':'');
+  warnEl.innerHTML='메인 화면 '+L.length+'곳이 열려 있습니다 — 따르는 화면: <b>'+nm(L.find(x=>x[0]===t)||['',{}])+'</b> (다른 메인의 조작은 무시)'+
+   (lm?'':' &nbsp; '+L.filter(x=>x[0]!==t).map(x=>'<button data-pin="'+x[0]+'" style="margin-left:6px;padding:2px 8px;border-radius:6px;border:0;background:#fff;color:#7a1f1f;font:600 12px sans-serif;cursor:pointer">'+nm(x)+' 따르기</button>').join(''));
+  warnEl.style.display='block';};
+ let last=null;const gs=SCHED.getState;SCHED.getState=()=>last||gs();  /* 처음 그리기도 따르는 메인 상태로 */
+ SCHED.onState=cb=>on(v=>{if(v&&v.cur){const k=v.sid||'legacy';M.set(k,{ver:v.ver||0,t:Date.now(),cur:v.cur});warn();if(k!==tgt())return;}last=v;cb(v);});
  setInterval(warn,5000);})();</script>
 <script>/* 11/25 연동 상태 표시 — 온라인(Supabase Realtime, 다른 PC · 사회자 · LED와 연동) / 같은 PC만(오프라인 예비) */
 (function(){const b=document.createElement('div');b.id='netb';b.style.cssText='position:fixed;right:12px;bottom:12px;z-index:9999;font:600 12px/1 system-ui,sans-serif;padding:7px 11px;border-radius:999px;background:#111;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer';
