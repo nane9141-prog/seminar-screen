@@ -2385,6 +2385,17 @@ html.r169 #K17k .k17r .ds{margin-top:36px;font-size:44px}
 #K27 .sec-c{justify-content:flex-start!important;padding:150px 0 0!important}
 html.r169 #K27 .sec-c{padding:170px 0 0!important}
 #K27 .k27i p,#K27 .k27s{white-space:normal!important}
+/* 11/29 K27 가운데 인트로(서브 한 줄)가 머물렀다가 클릭(다음 단계) 때 전환. 전환 후 제목 왼쪽 상단, 서브 문구는 왼쪽 아래 */
+#K27 .k27i p{white-space:nowrap!important}
+.s.cur#K27 .k27i h2{animation:k27h 1.1s cubic-bezier(.2,.7,.2,1) .15s both}
+.s.cur#K27 .k27i p{animation:k27h 1.1s cubic-bezier(.2,.7,.2,1) .4s both}
+@keyframes k27h{from{opacity:0;filter:blur(14px);transform:scale(1.04)}to{opacity:1;filter:blur(0);transform:none}}
+.s.cur#K27[data-step="1"] .k27i h2,.s.cur#K27[data-step="1"] .k27i p{animation:k27o .6s ease both}
+@keyframes k27o{from{opacity:1;filter:blur(0)}to{opacity:0;filter:blur(16px);transform:scale(.98)}}
+.s.cur#K27 .sec-c{animation:none!important;opacity:0}
+.s.cur#K27[data-step="1"] .sec-c{animation:k27f .9s cubic-bezier(.2,.7,.2,1) .35s both!important}
+#K27 .k27s{position:absolute;left:0;bottom:150px;margin:0!important}
+html.r169 #K27 .k27s{bottom:170px}
 /* ═════ 16:9 버전 (?a=16x9, 11/27) ═════
    ※ 빔프로젝터(led.html?a=16x9) M7-7이 이 모드를 씀. 장을 고치면 ?a=16x9로도 확인하고, 21:8 원본 위치를 바꾸면 아래 html.r169 #Kxx 규칙도 같이 맞출 것.
       R169Z(묶음 축소) 장은 내용 범위를 자동으로 재서 배치하므로 대부분 따라감.
@@ -2911,9 +2922,9 @@ html.r169 #K28p .k28bg{top:800px}
  <ol class="k28pl"><div><li class="fu site" style="--i:5"><span class="pn">01</span><span class="pc">현장 출석</span><span class="pt">NFC 기반의 TTL을 이용한 주주총회 참석 인증 방법 및 시스템</span><span class="pa">10-2026-0124604</span></li><li class="fu site" style="--i:5"><span class="pn">02</span><span class="pc">현장 출석</span><span class="pt">QR코드 기반의 TTL을 이용한 주주총회 참석 인증 방법 및 시스템</span><span class="pa">10-2026-0124608</span></li><li class="fu site" style="--i:5"><span class="pn">03</span><span class="pc">현장 출석</span><span class="pt">주주총회 의결권 행사 방법 및 시스템</span><span class="pa">10-2026-0124612</span></li><li class="fu vote" style="--i:5"><span class="pn">04</span><span class="pc">현장 표결</span><span class="pt">BLE비콘을 이용한 위치확인 기반의 주주총회 의결권 행사 방법 및 시스템</span><span class="pa">10-2026-0160321</span></li><li class="fu vote" style="--i:5"><span class="pn">05</span><span class="pc">현장 표결</span><span class="pt">BLE비콘의 시계열적 인식 기반의 주주총회 의결권 행사 방법 및 시스템</span><span class="pa">10-2026-0160341</span></li><li class="fu vote" style="--i:5"><span class="pn">06</span><span class="pc">현장 표결</span><span class="pt">모바일용 BLE신호 수신 기반의 주주총회 의결권 행사 방법 및 시스템</span><span class="pa">10-2026-0160347</span></li><li class="fu vote" style="--i:5"><span class="pn">07</span><span class="pc">현장 표결</span><span class="pt">동적QR코드를 이용한 주주총회 의결권 행사 방법 및 시스템</span><span class="pa">10-2026-0176962</span></li></div><div><li class="fu vote" style="--i:6"><span class="pn">08</span><span class="pc">현장 표결</span><span class="pt">동적QR코드를 이용한 웹 기반의 주주총회 의결권 행사 방법 및 시스템</span><span class="pa">10-2026-0176978</span></li><li class="fu vote" style="--i:6"><span class="pn">09</span><span class="pc">현장 표결</span><span class="pt">다층적 네트워크 파라미터를 이용한 주주총회 의결권 행사 방법 및 시스템</span><span class="pa">10-2026-0179920</span></li><li class="fu vote" style="--i:6"><span class="pn">10</span><span class="pc">현장 표결</span><span class="pt">네트워크의 고유계정을 이용한 주주총회 의결권 행사 방법 및 시스템</span><span class="pa">10-2026-0179928</span></li><li class="fu vote" style="--i:6"><span class="pn">11</span><span class="pc">현장 표결</span><span class="pt">위치상태 기반의 주주총회 의결권 행사 방법 및 시스템</span><span class="pa">10-2026-0206970</span></li><li class="fu onl" style="--i:6"><span class="pn">12</span><span class="pc">온라인 참여</span><span class="pt">주주유형별 임시계정 기반의 주주총회 참여 방법 및 시스템</span><span class="pa">10-2026-0192034</span></li><li class="fu cum" style="--i:6"><span class="pn">13</span><span class="pc">집중투표</span><span class="pt">집중투표 의결권 분배 방법 및 시스템</span><span class="pa">10-2026-0192052</span></li></div></ol>
 </section> 
 <!-- ═════════ 6. 운영지원 ═════════ -->
-<section class="s ch sec fl" id="K27" data-t="장 표지 · 운영지원" data-dim="0">
+<section class="s ch sec fl" id="K27" data-t="장 표지 · 운영지원" data-dim="0" data-steps="1">
  <div class="photo"></div><div class="shade"></div><div class="au"></div>
- <div class="k27i"><h2>운영지원</h2><p>온보딩부터 사전모의주총, 전날 리허설,<br>당일 현장, 장애대응까지</p></div><div class="sec-c"><p class="k27e">언제나 내 곁에</p><h2 class="sec-h">운영지원</h2><p class="k27s">온보딩부터 사전모의주총, 전날 리허설,<br>당일 현장, 장애대응까지</p></div>
+ <div class="k27i"><h2>운영지원</h2><p>온보딩부터 사전모의주총, 전날 리허설, 당일 현장, 장애대응까지</p></div><div class="sec-c"><p class="k27e">언제나 내 곁에</p><h2 class="sec-h">운영지원</h2><p class="k27s">온보딩부터 사전모의주총, 전날 리허설,<br>당일 현장, 장애대응까지</p></div>
 </section>
 
 <section class="s" id="K28a" data-t="운영지원 1 · 온보딩" data-dim=".1">
@@ -3393,7 +3404,10 @@ function go(n,st=0){n=Math.max(0,Math.min(slides.length-1,n));const a=slides[idx
  document.getElementById('prog').style.width=(idx/(slides.length-1)*100)+'%';up({s4:'pos',label:b.id+' ('+(idx+1)+'/'+slides.length+(steps(b)?' · 단계 '+step+'/'+steps(b):'')+')'});
  history.replaceState(null,'','#'+b.id);ov();}
 /* 11/27 효과음: → 로 다음 장에 들어갈 때만 메인에 알림(장 표지 · K30에서 메인이 소리 냄). 뒤로 · 건너뛰기 · 단독 링크는 무음 */
-function next(){const s=slides[idx];if(step<steps(s)){step++;apply(s,1);pos();}else if(idx<slides.length-1){go(idx+1);up({s4:'sfx',id:slides[idx].id});}else up({s4:'edge',d:1});}
+/* 11/29 단독 링크에서 효과음 확인: session4.html?sfx=1 — 메인(M7-7)과 같은 장 · 같은 지연 · 볼륨 0.45. 메인 안에서는 메인이 냄 */
+const LSFX=!EMB&&/[?&]sfx=1/.test(location.search),LSF={K01:['k-chapter',200],K03:['k-chapter',200],K12:['k-chapter',200],K16:['k-chapter',200],K21b:['k-chapter',200],K27:['k-chapter',200],K30:['k-close',3300]},LSA={};
+function lsfx(id){const m=LSFX&&LSF[id];if(!m)return;const x=LSA[m[0]]||(LSA[m[0]]=new Audio('assets/sound/sfx-'+m[0]+'.mp3?v=11272200'));setTimeout(()=>{if(slides[idx].id===id){x.volume=.45;try{x.currentTime=0;}catch(e){}x.play().catch(()=>{});}},m[1]);}
+function next(){const s=slides[idx];if(step<steps(s)){step++;apply(s,1);pos();}else if(idx<slides.length-1){go(idx+1);up({s4:'sfx',id:slides[idx].id});lsfx(slides[idx].id);}else up({s4:'edge',d:1});}
 function prev(){const s=slides[idx];if(step>0){step--;apply(s);pos();}else if(idx>0){const p=slides[idx-1];go(idx-1,steps(p));}else up({s4:'edge',d:-1});}
 function pos(){const b=slides[idx];up({s4:'pos',label:b.id+' ('+(idx+1)+'/'+slides.length+(steps(b)?' · 단계 '+step+'/'+steps(b):'')+')'});}
 /* 메인 플레이어에서 오는 명령: nav(→←) · enter(first/last) · leave */
