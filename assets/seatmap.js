@@ -6,10 +6,10 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>String(s||'').toLowerCase().replace(/\s|\(주\)|㈜|주식회사|-/g,'');
-/* 고정석: 신청 명단에 없는 자리(연사 · VIP · 운영 등) — '전자주총 세미나 운영-최종.xlsx' 04. 좌석도 기준. 연사 외에는 소속만 표기 */
-const FIXED={"16-1":"발표 박성용","16-2":"연사 김승준","16-3":"연사 권재열","16-4":"축사 김광록","16-5":"축사 정우용","16-8":"코스닥협회","17-1":"김앤장 1","17-2":"김앤장 2","17-3":"김앤장 3","14-1":"DB증권","14-2":"DB증권","14-3":"DB증권","14-4":"큐더스벤처스","14-5":"큐더스벤처스","14-6":"큐더스벤처스","15-1":"메타넷엑스","15-3":"IR큐더스","15-4":"IR큐더스","15-5":"IR큐더스","15-6":"IR큐더스","12-6":"녹십자","42-3":"유안타증권","31-1":"OPR","31-2":"OPR","31-3":"OPR","31-4":"OPR","31-5":"OPR","31-6":"OPR","32-6":"OPR"};
+/* 고정석: 신청 명단에 없는 자리(연사 · VIP · 운영 등) — '전자주총 세미나 운영-최종2.xlsx'(11/29) 04. 좌석도 기준. 연사 외에는 소속만 표기 */
+const FIXED={"16-1":"발표 박성용","16-2":"연사 김승준","16-3":"연사 권재열","16-4":"축사 김광록","16-5":"축사 정우용","16-8":"코스닥협회","1-4":"김앤장 1","1-5":"김앤장 2","1-6":"김앤장 3","30-5":"DB증권","30-4":"DB증권","30-3":"DB증권","15-4":"큐더스벤처스","15-5":"큐더스벤처스","15-6":"큐더스벤처스","30-6":"IR큐더스","30-7":"IR큐더스","30-8":"IR큐더스","30-9":"IR큐더스","29-6":"녹십자","42-3":"유안타증권","13-5":"동국제강","31-1":"OPR","31-2":"OPR","31-3":"OPR","31-4":"OPR","31-5":"OPR","31-6":"OPR"};
 /* 명패 없음(05. 좌석 명단 비고): 좌석은 배정하되 명패를 놓지 않는 자리 */
-const NOCARD={};["2-2","6-1","6-2","13-5","13-6","18-7","19-2","20-9","21-1","21-2","27-2","27-3","27-4","27-5","27-6","27-7","30-3","30-4","34-3","34-4","35-4","35-5","38-3","38-4","39-4","42-3","42-4","43-1","43-2","44-3","44-4","44-5","44-6"].forEach(k=>NOCARD[k]=1);
+const NOCARD={};["5-3","5-5","5-6","14-3","14-4","16-8","17-7","17-8","18-3","18-4","19-5","19-6","19-9","20-6","21-4","21-9","22-2","22-3","25-2","25-3","25-4","25-5","25-6","25-7","26-7","27-8","27-9","30-1","37-2","38-3","38-4","39-4","42-3","42-4","43-1","43-2","44-3","44-4","44-5","44-6"].forEach(k=>NOCARD[k]=1);
 /* VIP석: 신청자가 앉지만 VIP로 표시하는 자리(상장협 16-6 · 16-7) */
 const VIPSEAT={'16-6':1,'16-7':1};
 const NOSEAT={};   // 없는 좌석 없음 — 315석 모두 사용
@@ -300,9 +300,9 @@ function build(){
     dummy.position.set(s.x+sx,.225*M,s.z);dummy.updateMatrix();seatMesh.setMatrixAt(s.i,dummy.matrix);
     dummy.position.set(s.x+sx+.265*M,.46*M,s.z);dummy.updateMatrix();backMesh.setMatrixAt(s.i,dummy.matrix);});
   scene.add(seatMesh,backMesh);
-  /* 사이드 좌석(테이블 없이 의자만): 상단 사이드 = 오른쪽 블록 바깥 6~15열(에이전트 10석) · 하단 사이드 = 왼쪽 블록 바깥 5~15열(AGM개발실 11석) — 최종 엑셀 04 · 05 기준 */
+  /* 사이드 좌석(테이블 없이 의자만): 상단 사이드 = 오른쪽 블록 바깥 6~15열(에이전트 10석) · 하단 사이드 = 왼쪽 블록 바깥 4~15열(AGM개발실 11석 + 예비 1) — 엑셀 최종2 04 · 05 기준 */
   (function(){var ssx=T_DEP/2+.345*M,sg=new THREE.BoxGeometry(.45*M,.45*M,.48*M),bg=new THREE.BoxGeometry(.08*M,.92*M,.48*M),mt=new THREE.MeshStandardMaterial({color:0xe2b04a,roughness:.8});
-    [{label:'상단 사이드 · 에이전트 10석',from:6,z:-12.3},{label:'하단 사이드 · AGM개발실 11석',from:5,z:12.3}].forEach(function(d){
+    [{label:'상단 사이드 · 에이전트 10석',from:6,z:-12.3},{label:'하단 사이드 · AGM개발실 11석 · 예비 1',from:4,z:12.3}].forEach(function(d){
       for(var r=d.from;r<=15;r++){var x=ROW_X0+(r-1)*ROW_DX,a=new THREE.Mesh(sg,mt),b=new THREE.Mesh(bg,mt);a.position.set(x+ssx,.225*M,d.z);b.position.set(x+ssx+.265*M,.46*M,d.z);scene.add(a,b);}
       sprite(d.label,ROW_X0+(d.from+13)/2*ROW_DX,1.9,d.z,'#e2b04a',3.2);});
   })();
@@ -368,7 +368,7 @@ function planShow(){if(!PL.el)return;PL.el.classList.toggle('on',PL.on);document
 function planHTML(){
   var h='<div class="h k">◀ 스크린</div>',r,n,k,bn,id,f;
   for(r=0;r<ROWS;r++)h+='<div class="h">'+(r+1)+'<small>열</small></div>';
-  var side=function(nm,lab,from){var t='<div class="l">'+nm+'<br>사이드</div>';for(var c=0;c<ROWS;c++)t+=c>=from-1?'<div class="c vip sd" title="'+nm+' 사이드 '+(c-from+2)+' · '+lab+'"><b>'+lab+'</b><i>'+nm[0]+'사이드-'+(c-from+2)+'</i></div>':'<div></div>';return t;};
+  var side=function(nm,lab,from,n){var t='<div class="l">'+nm+'<br>사이드</div>';for(var c=0;c<ROWS;c++)t+=(n&&c-from+2>n)?'<div class="c sd"><b>예비</b></div>':c>=from-1?'<div class="c vip sd" title="'+nm+' 사이드 '+(c-from+2)+' · '+lab+'"><b>'+lab+'</b><i>'+nm[0]+'사이드-'+(c-from+2)+'</i></div>':'<div></div>';return t;};
   h+=side('상단','에이전트',6);
   for(n=21;n>=1;n--){
     if(n===21||n===15||n===6){bn=n>15?2:n>6?1:0;h+='<div class="l tl">테이블</div>';for(r=0;r<ROWS;r++)h+='<div class="tn">'+(bn*ROWS+r+1)+'</div>';}
@@ -378,7 +378,7 @@ function planHTML(){
       h+='<div class="c '+f.cls+(f.sel?' sel':'')+'" data-s="'+id+'" title="'+planEsc(id+(f.a?' · '+f.a:'')+(f.b?' '+f.b:''))+'"><b>'+planEsc(f.a)+'</b>'+(f.b?'<span>'+planEsc(f.b)+'</span>':'')+'<i>'+id+'</i></div>';}
     if(n===16||n===7)h+='<div class="ai">통로</div>';
   }
-  h+=side('하단','AGM개발실',5);
+  h+=side('하단','AGM개발실',4,11);
   return h;
 }
 function planDraw(){if(!PL.el||!PL.on)return;var g=PL.el.querySelector('#splgrid');g.style.setProperty('--z',PL.z);g.innerHTML=planHTML();PL.el.querySelector('#splz').textContent=Math.round(PL.z*100)+'%';}
