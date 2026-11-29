@@ -199,7 +199,7 @@ function show(k,force){if(k===CUR&&!force)return;CUR=k;const ph=$('ph');ph.class
 const DK={cur:null,label:null,ready:false,f:$('dkf'),p:$('dkp'),b:$('dkb'),
  of(v){const no=String(v.cur||'').toUpperCase(),pos=String(v.pos||'');
   if(no==='M4-5'&&/^발표/.test(pos))return {k:'kism',src:'kism_16x9.html?embed=1',w:1920,h:1080,label:pos.replace(/^발표\s*/,'')};
-  if(no==='M5-3'){if(WIDE)return {k:'s1',src:'session1.html?embed=1',w:1920,h:1080,label:pos};const m=pos.match(/^(\d+)\//);return {k:'s1o',pdf:38,dir:'assets/s1/o/',w:2340,h:1620,i:m?+m[1]-1:0};}  /* 11/29 세션 1: 빔(16:9)은 16:9 버전, LED(4:3)는 원본 PDF 비율 그대로 */  /* 11/29 세션 1 발표자료(session1.html 38장) */
+  if(no==='M5-3'){if(WIDE)return {k:'s1',src:'session1.html?embed=1',w:1920,h:1080,label:pos};const m=pos.match(/^(\d+)\//);return {k:'s1o',pdf:38,dir:'assets/s1/o/',w:2340,h:1620,i:m?+m[1]-1:0,blk:[1,2,3,9,10,14,19,22,28,33,38]};}  /* 11/29 세션 1: 빔(16:9)은 16:9 버전, LED(4:3)는 원본 PDF 비율 그대로 */  /* 11/29 세션 1 발표자료(session1.html 38장) */
   if(no==='M5-5')return {k:'s2',src:'session2.html?embed=1',w:1920,h:1080,label:pos};
   if(no==='M7-5')return {k:'s3',pdf:23,w:2844,h:1600,i:+(v.pdk||0)};
   if(no==='M7-7')return WIDE?{k:'s4',src:'session4.html?embed=1&a=16x9',w:3200,h:1800,label:pos}:null;  /* 11/27 20:47 세션 4: 빔(16:9)은 session4 16:9 버전, LED(4:3)는 기본 화면 */
@@ -209,7 +209,7 @@ const DK={cur:null,label:null,ready:false,f:$('dkf'),p:$('dkp'),b:$('dkb'),
   document.body.classList.add('deck');this.fitBox(d.w,d.h);
   if(d.pdf){this.f.style.display='none';this.p.style.display='block';
    if(this.cur!==d.k){this.p.innerHTML=Array.from({length:d.pdf},(_,n)=>`<img src="${d.dir||'assets/s3/p'}${String(n+1).padStart(2,'0')}.webp" alt="" decoding="async">`).join('');this.cur=d.k;}
-   [...this.p.children].forEach((im,n)=>{const on=n===Math.max(0,Math.min(d.pdf-1,d.i));im.classList.toggle('on',on);if(on)this.tintImg(im);});return;}
+   [...this.p.children].forEach((im,n)=>{const on=n===Math.max(0,Math.min(d.pdf-1,d.i));im.classList.toggle('on',on);if(on){if(d.blk&&d.blk.includes(n+1))this.tint('#000');else this.tintImg(im);}});return;}
   this.p.style.display='none';this.f.style.display='block';this.f.style.width=d.w+'px';this.f.style.height=d.h+'px';
   if(this.cur!==d.k){this.cur=d.k;this.ready=false;this.label=null;this.want=d.label;this.f.src=d.src;return;}
   this.want=d.label;this.sync();},
