@@ -27,7 +27,7 @@ label.ck{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--fg-2
 .pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .pv .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:var(--fg-3);text-align:center;padding:20px}
 .pv .ph b{color:var(--fg-2);font-size:16px}
-.pv.live{cursor:crosshair}.pv.live .ph{display:none}
+.pv.live{cursor:crosshair}.pv.live.ovc{cursor:grab}.pv.live.mvg{cursor:grabbing}.pv.live .ph{display:none}
 .cr{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.55);border-radius:6px;pointer-events:none;display:none}
 .cr.on{display:block}.cr span{position:absolute;left:6px;top:6px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.7);font-size:11px}
 .out{display:flex;gap:14px;align-items:flex-start}
@@ -44,7 +44,7 @@ ol{padding-left:18px;display:grid;gap:6px;color:var(--fg-2);font-size:13px}ol b{
   <div class="row" style="justify-content:space-between"><h2>미리보기 · 자르기</h2><span class="mut" id="res"></span></div>
   <div class="pv" id="pv"><video id="v" muted playsinline autoplay></video><div class="cr" id="cr"><span>메인에 나가는 부분</span></div>
    <div class="ph"><b>아직 보내는 화면이 없습니다</b><span>오른쪽 「화면 · 창 선택해서 보내기」를 누르고 Meet · Teams 창(또는 탭)을 고르세요</span></div></div>
-  <div class="row"><span class="mut" style="flex:1">미리보기에서 <b style="color:#fff">연사 얼굴 부분을 드래그</b>하면 메인에는 그 부분만 나옵니다. 메인 얼굴 창 비율은 4:5(세로형)입니다.</span>
+  <div class="row"><span class="mut" style="flex:1">미리보기에서 <b style="color:#fff">연사 얼굴 부분을 드래그</b>하면 메인에는 그 부분만 나옵니다. 그린 박스 안을 잡고 끌면 크기 그대로 위치만 옮겨지고, 방향키로 미세 이동(Shift 크게)합니다. 메인 얼굴 창 비율은 4:5(세로형)입니다.</span>
    <label class="ck"><input type="checkbox" id="lock" checked>4:5 비율 고정</label><button id="crx">자르기 해제</button></div>
  </section>
  <aside style="display:flex;flex-direction:column;gap:16px">
@@ -98,13 +98,20 @@ function drawCrop(){const c=TX.crop;if(!c||!TX.stream){cr.classList.remove('on')
  Object.assign(cr.style,{left:r.x+c.x*r.w+'px',top:r.y+c.y*r.h+'px',width:c.w*r.w+'px',height:c.h*r.h+'px'});cr.classList.add('on');mvCrop();}
 function mvCrop(){$('mv').style.objectViewBox=FACELINK.viewBox(TX.stream?TX.crop:null)||'';}
 let d0=null;
-pv.addEventListener('pointerdown',e=>{if(!TX.stream)return;const b=pv.getBoundingClientRect(),r=vr();d0={x:e.clientX-b.left,y:e.clientY-b.top,r};pv.setPointerCapture(e.pointerId);});
+/* 11/30 박스 안을 잡고 끌면 크기 그대로 위치만 이동, 박스 밖에서 끌면 새로 그림 */
+const inCrop=(px,py,r)=>{const c=TX.crop;if(!c)return false;const x=r.x+c.x*r.w,y=r.y+c.y*r.h;return px>=x&&px<=x+c.w*r.w&&py>=y&&py<=y+c.h*r.h;};
+pv.addEventListener('pointerdown',e=>{if(!TX.stream)return;const b=pv.getBoundingClientRect(),r=vr(),px=e.clientX-b.left,py=e.clientY-b.top;d0={x:px,y:py,r,mv:inCrop(px,py,r)?{...TX.crop}:null};if(d0.mv)pv.classList.add('mvg');pv.setPointerCapture(e.pointerId);});
+pv.addEventListener('pointermove',e=>{if(d0||!TX.stream)return;const b=pv.getBoundingClientRect();pv.classList.toggle('ovc',inCrop(e.clientX-b.left,e.clientY-b.top,vr()));});
 pv.addEventListener('pointermove',e=>{if(!d0)return;const b=pv.getBoundingClientRect(),r=d0.r;let x1=e.clientX-b.left,y1=e.clientY-b.top;
+ if(d0.mv){const m=d0.mv;let nx=m.x+(x1-d0.x)/r.w,ny=m.y+(y1-d0.y)/r.h;nx=Math.max(0,Math.min(1-m.w,nx));ny=Math.max(0,Math.min(1-m.h,ny));TX.crop={x:nx,y:ny,w:m.w,h:m.h};drawCrop();return;}
  let w=x1-d0.x,h=y1-d0.y;if($('lock').checked){const t=.8;/* 가로:세로 = 4:5 */const aw=Math.abs(w),ah=Math.abs(h);if(aw/ah>t)w=Math.sign(w||1)*ah*t;else h=Math.sign(h||1)*aw/t;}
  let x=Math.min(d0.x,d0.x+w),y=Math.min(d0.y,d0.y+h);w=Math.abs(w);h=Math.abs(h);
  x=Math.max(r.x,x);y=Math.max(r.y,y);w=Math.min(w,r.x+r.w-x);h=Math.min(h,r.y+r.h-y);
  TX.crop={x:(x-r.x)/r.w,y:(y-r.y)/r.h,w:w/r.w,h:h/r.h};drawCrop();});
-pv.addEventListener('pointerup',()=>{if(!d0)return;d0=null;const c=TX.crop;if(c&&(c.w<.03||c.h<.03))TX.crop=null;TX.setCrop(TX.crop);localStorage.setItem('face-tx-crop',JSON.stringify(TX.crop));drawCrop();});
+pv.addEventListener('pointerup',()=>{if(!d0)return;d0=null;pv.classList.remove('mvg');const c=TX.crop;if(c&&(c.w<.03||c.h<.03))TX.crop=null;TX.setCrop(TX.crop);localStorage.setItem('face-tx-crop',JSON.stringify(TX.crop));drawCrop();});
+/* 방향키로 1% 이동(Shift 5%) */
+document.addEventListener('keydown',e=>{const c=TX.crop;if(!c||!TX.stream||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!k)return;e.preventDefault();const st=e.shiftKey?.05:.01;
+ TX.crop={...c,x:Math.max(0,Math.min(1-c.w,c.x+k[0]*st)),y:Math.max(0,Math.min(1-c.h,c.y+k[1]*st))};drawCrop();clearTimeout(window.__crT);window.__crT=setTimeout(()=>{TX.setCrop(TX.crop);localStorage.setItem('face-tx-crop',JSON.stringify(TX.crop));},250);});
 $('crx').onclick=()=>{TX.setCrop(null);localStorage.removeItem('face-tx-crop');drawCrop();};
 v.addEventListener('loadedmetadata',()=>{$('res').textContent=v.videoWidth+'×'+v.videoHeight;drawCrop();});addEventListener('resize',drawCrop);
 navigator.mediaDevices&&navigator.mediaDevices.addEventListener&&navigator.mediaDevices.addEventListener('devicechange',listCam);listCam();
