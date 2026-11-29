@@ -2653,7 +2653,7 @@ html body #K17 #n2 .sub{width:100%!important}
 html body #K17 #n2 .k{line-height:1;height:66px}
 /* 11/29 18:48 K19k 나머지 카드 4장도 테두리(지금 2px 그대로) 따라 도는 빛, 카드마다 시작 위치 다르게 */
 #K19k .cd:not(.key){overflow:visible!important}
-#K19k .cd:not(.key)::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--k19a),transparent 0deg,rgba(92,200,255,0) 170deg,rgba(92,200,255,.55) 250deg,#bfe9ff 310deg,#3fd3cf 340deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:k19spin 6s linear infinite;animation-delay:calc(var(--k)*-1.1s);pointer-events:none}
+#K19k .cd:not(.key)::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--k19a),transparent 0deg,rgba(60,120,170,0) 190deg,rgba(60,120,170,.28) 270deg,rgba(110,170,210,.42) 320deg,rgba(40,150,150,.3) 345deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:k19spin 6s linear infinite;animation-delay:calc(var(--k)*-1.1s);pointer-events:none}
 @media (prefers-reduced-motion:reduce){#K19k .cd:not(.key)::before{animation:none}}
 /* 11/29 18:48 K13 「관리기관 선정」 버튼 = K13b 총괄책임자 · K14 관리기관 칩 스타일(무지개빛 흐름), 버튼 · 주총일 칸에 빛 지나가는 효과 */
 #K13 .ev .btn{overflow:hidden;background:linear-gradient(100deg,#bfe9ff 0%,#9fd8ff 11%,#d9ccff 23%,#b8f3e6 36%,#e8fbff 50%,#bfe9ff 61%,#9fd8ff 72%,#d9ccff 84%,#b8f3e6 100%)!important;background-size:200% 100%!important;animation:k14ir 6s linear infinite;color:#0a1320!important;box-shadow:0 0 40px rgba(150,220,255,.25)}
