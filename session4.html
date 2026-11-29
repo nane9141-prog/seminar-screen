@@ -2703,7 +2703,18 @@ html body #K19k .kcs{position:static;text-align:center;margin-top:30px}
 html body #K19k .kcs .b{margin:0;font:400 52px/1.35 "KakaoSmall";color:var(--mut)}
 html body #K19k .kcg{top:580px!important}
 html body #K19k .kct{top:1310px!important}
-html body #K19k .cd::before{display:none!important}
+/* 11/29 20:00 K19k 단계 없이 한 번에(들어오면 카드 → 타임라인 차례로), 카드 40px 위, 타임라인 뱃지 크게, 6장 모두 얇은 선 따라 빛 */
+html body #K19k .kcg{top:540px!important}
+html body .s.cur#K19k .cd{opacity:1;translate:0 0;transition-delay:calc(.5s + var(--k)*.1s)}
+html body .s.cur#K19k .tp{opacity:1;transition-delay:calc(1.2s + var(--k)*.12s)}
+html body .s.cur#K19k .kct svg.tl .b{animation:k22D 1s cubic-bezier(.4,0,.2,1) 1s both}
+html body .s.cur#K19k .kct svg.tl .m{animation:k22F .4s ease 2s both,k22M 1.6s linear 2s infinite}
+html body #K19k .kct{top:1290px!important}
+html body #K19k .tp i{margin:0 0 26px!important}
+html body #K19k .tp .bd{gap:22px;padding:18px 36px}
+html body #K19k .tp .bd .m,html body #K19k .tp .bd .p{font-size:44px!important}
+html body #K19k .cd::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--k19a),transparent 0deg,rgba(92,200,255,0) 200deg,rgba(92,200,255,.5) 285deg,#cfefff 322deg,rgba(63,211,207,.55) 342deg,transparent 360deg)!important;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:k19spin 6s linear infinite;animation-delay:calc(var(--k)*-1s);pointer-events:none;filter:none!important}
+html body #K19k .cd{overflow:visible!important}
 /* ═════ 16:9 버전 (?a=16x9, 11/27) ═════
    ※ 빔프로젝터(led.html?a=16x9) M7-7이 이 모드를 씀. 장을 고치면 ?a=16x9로도 확인하고, 21:8 원본 위치를 바꾸면 아래 html.r169 #Kxx 규칙도 같이 맞출 것.
       R169Z(묶음 축소) 장은 내용 범위를 자동으로 재서 배치하므로 대부분 따라감.
@@ -3120,7 +3131,7 @@ html.r169 #K28p .k28bg{top:800px}
  </div>
 </section>
 
-<section class="s" id="K19k" data-t="KOSMOS Club" data-dim=".14" data-steps="2">
+<section class="s" id="K19k" data-t="KOSMOS Club" data-dim=".14">
  <div class="top"><p class="eb fu q" style="--i:0">전자주총 고객사를 위한</p><h2 class="h hm fu k19lg" style="--i:1"><img src="assets/s4/kosmos-club-white.svg" alt="KOSMOS Club"></h2>
   <div class="kcs fu" style="--i:2"><p class="b">KISM의 전문 연구와 IR큐더스의 운영 노하우를 결합한 연중 고객 서비스</p></div></div>
  <div class="kcg"><div class="cd" style="--k:0"><div class="hd"><b>전용 뉴스레터</b><em>KOSMOS Club Exclusive Newsletter</em></div><ul><li>상법 · 주주총회 제도 변화</li><li>전자주총 · 의결권 행사 동향</li><li>주요 이슈 분석 및 실무 시사점</li></ul></div><div class="cd" style="--k:1"><div class="hd"><b>KISM 전문 연구</b><em>KISM Research</em></div><ul><li>KISM 기반 주주총회 전문 연구과제 수행</li><li>고객사 공통 관심 연구주제 발굴</li><li>연구보고서 및 주요 연구 결과 공유</li></ul></div><div class="cd" style="--k:2"><div class="hd"><b>프리미엄 인사이트</b><em>Premium Insights</em></div><ul><li>주주총회 운영 경험 기반 분석</li><li>의안 · 주주 참여 · 의결권 행사 동향</li><li>익명 · 집계 통계 기반 시장 인사이트</li></ul></div><div class="cd" style="--k:3"><div class="hd"><b>실무자료 ·<br>매뉴얼</b><em>Practical Resources</em></div><ul><li>운영규정 및 소집통지 참고자료</li><li>준비 일정표 · 점검표 · 운영 양식</li><li>최신 주주총회 실무 매뉴얼</li></ul></div><div class="cd" style="--k:4"><div class="hd"><b>전용 교육 ·<br>세미나</b><em>Exclusive Education & Seminars</em></div><ul><li>전자주총 전문 실무교육</li><li>KISM 연구진 및 외부 전문가 강연</li><li>고객 전용 세미나 · 설명회</li></ul></div><div class="cd" style="--k:5"><div class="hd"><b>고객 우대 ·<br>가격 할인</b><em>Client Privileges & Discounts</em></div><ul><li>IR큐더스 관련 서비스 특별 할인 혜택</li><li>신규 서비스 우대 조건 및 체험 기회</li><li>고객 전용 프로그램 · 행사 우선 안내</li></ul></div></div>
