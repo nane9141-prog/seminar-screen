@@ -18,7 +18,11 @@ for n in pages:
   for im in imgs:
     r=fitz.Rect(im['bbox'])
     if edge(r,pw,ph) and big(r):bleed.append(('i',r))
-  if not bleed:
+  if not FEW:
+    # 본문 장: 원본을 가운데 그대로(마스크 없이) 두고, 좌우 여백은 원본 가장자리 한 줄을 그대로 늘려 채움(가장자리에 닿는 그라데이션 박스 · 띠가 끊김 없이 이어짐)
+    a=np.asarray(full);L=np.repeat(a[:,:1],OX,1);R=np.repeat(a[:,-1:],W-OX-a.shape[1],1)
+    C=Image.fromarray(np.concatenate([L,a,R],1))
+  elif not bleed:
     C=Image.new('RGB',(W,H),'white');C.paste(full,(OX,0))
   else:
     BR=[b[1] for b in bleed]
