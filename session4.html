@@ -2412,6 +2412,11 @@ html.r169 #K17k .k17lg p{font-size:84px}
 .s.cur#K17k[data-step="4"] .k17lg p{animation:k17sh 4.2s ease-in-out 3s infinite}
 @keyframes k17sh{0%{background-position:100% 0}55%,100%{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){#K17k .k17en .c,#K17k .k17lg p{animation:none!important}}
+/* 11/29 K17k 모인 KOSMOS 샤이니 — 같은 자리의 기준 글자(.k17tg)를 빛 띠만 보이게 겹쳐 왼쪽→오른쪽으로 지나감 */
+#K17k .k17tg{left:0;right:0;margin-inline:auto;width:max-content;-webkit-text-stroke:.05em transparent;color:transparent;-webkit-text-fill-color:transparent;background:linear-gradient(100deg,transparent 0%,transparent 38%,rgba(255,255,255,.95) 47%,rgba(255,255,255,.95) 53%,transparent 62%,transparent 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;transition:translate 1.1s cubic-bezier(.65,0,.25,1)}
+.s.cur:is(#K17k[data-step="1"],#K17k[data-step="2"]) .k17tg{visibility:visible;animation:k17sh 4s ease-in-out 2.9s infinite}
+.s.cur#K17k[data-step="2"] .k17tg{translate:0 calc(var(--tf)*-.42);animation-delay:1.2s}
+@media (prefers-reduced-motion:reduce){#K17k .k17tg{animation:none!important;visibility:hidden!important}}
 /* ═════ 16:9 버전 (?a=16x9, 11/27) ═════
    ※ 빔프로젝터(led.html?a=16x9) M7-7이 이 모드를 씀. 장을 고치면 ?a=16x9로도 확인하고, 21:8 원본 위치를 바꾸면 아래 html.r169 #Kxx 규칙도 같이 맞출 것.
       R169Z(묶음 축소) 장은 내용 범위를 자동으로 재서 배치하므로 대부분 따라감.
