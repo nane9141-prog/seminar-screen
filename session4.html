@@ -2439,6 +2439,13 @@ html body #K17k .k17tg{background:linear-gradient(100deg,transparent 0%,transpar
 html body #K17k .k17lg p{background:linear-gradient(100deg,#aab3c2 0%,#aab3c2 42%,#fff 48%,#fff 52%,#aab3c2 58%,#aab3c2 100%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text}
 /* 11/29 K18b 뒤 브라우저 창: 아래가 화면 밖으로 잘리지 않게(아래 끝 · 왼쪽 아래 모서리까지 보이게), 왼쪽으로 조금 이동 */
 #K18b .k18web{left:1800px!important;height:1500px!important;border-radius:56px 0 0 56px!important}
+/* 11/29 K26 장면 이름(전자출석 · 동시출석 …) 굵기 한 단계 낮춤(700 → 600), 주주용 고객센터 카드 글자 왼쪽 위로(위쪽을 어둡게) */
+#K26 .k26h{font-weight:600}
+#K26 .k26s{justify-content:flex-start!important;padding:80px 72px 0!important}
+#K26 .k26s::after{background:linear-gradient(180deg,rgba(12,18,26,.92) 0%,rgba(12,18,26,.7) 30%,rgba(12,18,26,0) 62%)!important}
+#K26 .k26s i{background-position:62% 70%!important}
+/* 11/29 슬라이드 전체 보기: 번호 옆에 장 ID(K00) */
+#sg .cp .sid{flex:none;font:600 12px/1 ui-monospace,Menlo,monospace;color:#8fc6ee;background:rgba(79,160,255,.12);padding:3px 6px;border-radius:5px;margin-right:6px}
 /* ═════ 16:9 버전 (?a=16x9, 11/27) ═════
    ※ 빔프로젝터(led.html?a=16x9) M7-7이 이 모드를 씀. 장을 고치면 ?a=16x9로도 확인하고, 21:8 원본 위치를 바꾸면 아래 html.r169 #Kxx 규칙도 같이 맞출 것.
       R169Z(묶음 축소) 장은 내용 범위를 자동으로 재서 배치하므로 대부분 따라감.
@@ -2925,8 +2932,8 @@ html.r169 #K28p .k28bg{top:800px}
 <section class="s" id="K26" data-t="주주용 서비스 KOSMOS" data-dim=".1">
  <div class="top" style="top:150px"><p class="eb fu q" style="--i:0">주주용 서비스</p><h2 class="h hm fu" style="--i:1">법·제도를 반영한 전자주주총회 서비스</h2></div>
  <div class="k26r">
-  <div class="k26c fu" style="--i:2"><p class="k26h">전자출석</p><div class="k26p"><div class="sc"><video src="assets/s4/ks-attend.mp4" poster="assets/s4/ks-attend.webp" muted loop playsinline preload="auto"></video></div></div></div>
-  <div class="k26c fu" style="--i:3"><p class="k26h">동시출석</p><div class="k26p"><div class="sc"><video src="assets/s4/ks-switch.mp4" poster="assets/s4/ks-switch.webp" muted loop playsinline preload="auto"></video></div></div></div>
+  <div class="k26c fu" style="--i:2"><p class="k26h">전자출석</p><div class="k26p"><div class="sc"><video src="assets/s4/ks-attend.mp4?v=1129" poster="assets/s4/ks-attend.webp?v=1129" muted loop playsinline preload="auto"></video></div></div></div>
+  <div class="k26c fu" style="--i:3"><p class="k26h">동시출석</p><div class="k26p"><div class="sc"><video src="assets/s4/ks-switch.mp4?v=1129" poster="assets/s4/ks-switch.webp?v=1129" muted loop playsinline preload="auto"></video></div></div></div>
   <div class="k26c fu" style="--i:4"><p class="k26h">멀티알림</p><div class="k26p"><div class="sc"><video src="assets/s4/ks-notify.mp4" poster="assets/s4/ks-notify.webp" muted loop playsinline preload="auto"></video></div></div></div>
   
   <div class="k26c fu" style="--i:5"><p class="k26h">질의 · 발언 · 동의</p><div class="k26p"><div class="sc"><video src="assets/s4/ks-qna.mp4" poster="assets/s4/ks-qna.webp" muted loop playsinline preload="auto"></video></div></div></div>
@@ -3461,7 +3468,7 @@ function ov(){document.getElementById('ovl').innerHTML=slides.map((s,i)=>`<a dat
 document.getElementById('ov').addEventListener('click',e=>{const a=e.target.closest('a');if(a)go(+a.dataset.i);});
 /* 슬라이드 전체 보기 */
 (function(){const G=document.getElementById('sgg');let sel=0;
- const build=()=>{G.innerHTML=slides.map((s,i)=>`<a data-i="${i}" class="${i===idx?'on':''}"><div class="th" style="background-image:url(assets/s4/thumbs/${s.id}.webp)"></div><div class="cp"><b>${i}</b><span>${(s.dataset.t||s.id).replace(/</g,'&lt;')}</span>${steps(s)?'<em>+'+steps(s)+'</em>':''}</div></a>`).join('');};
+ const build=()=>{G.innerHTML=slides.map((s,i)=>`<a data-i="${i}" class="${i===idx?'on':''}"><div class="th" style="background-image:url(assets/s4/thumbs/${s.id}.webp)"></div><div class="cp"><b>${i}</b><code class="sid">${s.id}</code><span>${(s.dataset.t||s.id).replace(/</g,'&lt;')}</span>${steps(s)?'<em>+'+steps(s)+'</em>':''}</div></a>`).join('');};
  const mark=()=>G.querySelectorAll('a').forEach((a,i)=>a.classList.toggle('sel',i===sel));
  window.S4GRID={open(){build();sel=idx;document.body.classList.add('grid');document.body.classList.remove('list');mark();const a=G.children[sel];if(a)a.scrollIntoView({block:'center'});},close(){document.body.classList.remove('grid');},get on(){return document.body.classList.contains('grid')}};
  G.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;S4GRID.close();go(+a.dataset.i);});
