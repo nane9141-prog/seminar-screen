@@ -2446,6 +2446,10 @@ html body #K17k .k17lg p{background:linear-gradient(100deg,#aab3c2 0%,#aab3c2 42
 #K26 .k26s i{background-position:62% 70%!important}
 /* 11/29 슬라이드 전체 보기: 번호 옆에 장 ID(K00) */
 #sg .cp .sid{flex:none;font:600 12px/1 ui-monospace,Menlo,monospace;color:#8fc6ee;background:rgba(79,160,255,.12);padding:3px 6px;border-radius:5px;margin-right:6px}
+/* 11/29 K27 배경 사진도 키 입력(다음 단계) 때 글자와 함께 전환 — 처음 가운데 문구일 때는 사진 없음 */
+.s.cur#K27[data-step="0"] .photo,.s.cur#K27[data-step="0"] .shade{animation:none!important;opacity:0!important}
+.s.cur#K27[data-step="1"] .photo{animation:k27p2 1.6s cubic-bezier(.2,.7,.2,1) .25s both!important}
+.s.cur#K27[data-step="1"] .shade{animation:k27s .1s linear .25s both!important}
 /* ═════ 16:9 버전 (?a=16x9, 11/27) ═════
    ※ 빔프로젝터(led.html?a=16x9) M7-7이 이 모드를 씀. 장을 고치면 ?a=16x9로도 확인하고, 21:8 원본 위치를 바꾸면 아래 html.r169 #Kxx 규칙도 같이 맞출 것.
       R169Z(묶음 축소) 장은 내용 범위를 자동으로 재서 배치하므로 대부분 따라감.
