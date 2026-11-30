@@ -234,9 +234,12 @@ function qaShow(no){const m=String(no||'').toUpperCase().match(/^M([68])-(1|S1)$
 /* 11/27 20:00 메인이 여러 곳(이전 버전 탭 · 다른 PC)에서 열려 있으면 번갈아 따라가며 기본 화면과 오가던 문제 — 최신 빌드만, 같은 빌드면 마지막으로 화면을 바꾼 메인 하나만 따름 */
 const SRC={ver:0,sid:null,last:{},st:{}};
 /* 11/30 KP: 조작 기기(control 지정 기기)가 있으면 그 기기가 따르는 메인(owner.main)만 따름 — 다른 메인의 화면 변화는 무시. 지정 신호가 30초 넘게 없으면 아래 기존 규칙 */
-let OWN_RX=0;const ownMain=()=>{const o=SCHED.getOwner&&SCHED.getOwner();return o&&o.id&&o.main&&Date.now()-OWN_RX<30000?o.main:'';};
+let OWN_RX=0,CMD_MAIN='';const alive=m=>m&&SRC.st[m]&&Date.now()-SRC.st[m]._rx<20000;
+const ownMain=()=>{const o=SCHED.getOwner&&SCHED.getOwner();if(o&&o.id&&o.main&&Date.now()-OWN_RX<30000)return o.main;return alive(CMD_MAIN)?CMD_MAIN:'';};
+/* 조작 기기 control을 새로고침하지 못해도 — 조작 기기가 보낸 명령(다음 · 이동 등)에 담긴 대상 메인(tgt)을 그 기기가 따르는 메인으로 봄(LED만 새로고침하면 됨) */
+SCHED.onCmd&&SCHED.onCmd(c=>{const o=SCHED.getOwner&&SCHED.getOwner();if(!c||!c.tgt||c.tgt==='legacy'||!o||!o.id||c.dev!==o.id)return;CMD_MAIN=c.tgt;if(SRC.sid!==CMD_MAIN&&SRC.st[CMD_MAIN]){SRC.sid=CMD_MAIN;apply(SRC.st[CMD_MAIN],SRC.st[CMD_MAIN]._from||'net');}});
 SCHED.onOwner&&SCHED.onOwner(o=>{OWN_RX=Date.now();const m=o&&o.main;if(m&&m!==SRC.sid&&SRC.st[m]){SRC.sid=m;apply(SRC.st[m],SRC.st[m]._from||'net');}});
-function okSrc(v){const ver=+v.ver||0,sid=v.sid||'';if(!sid)return true;SRC.st[sid]=v;{const m=ownMain();if(m){SRC.sid=m;return sid===m;}}if(ver<SRC.ver)return false;if(ver>SRC.ver){SRC.ver=ver;SRC.sid=sid;}
+function okSrc(v){const ver=+v.ver||0,sid=v.sid||'';if(!sid)return true;v._rx=Date.now();SRC.st[sid]=v;{const m=ownMain();if(m){SRC.sid=m;return sid===m;}}if(ver<SRC.ver)return false;if(ver>SRC.ver){SRC.ver=ver;SRC.sid=sid;}
  const k=(v.cur||'')+'|'+(v.pos||'')+'|'+(v.pdk||0),prev=SRC.last[sid];SRC.last[sid]=k;
  if(!SRC.sid||(prev!==undefined&&prev!==k&&!/^(M1-|시작)/i.test(v.cur||'')))SRC.sid=sid;  /* 대기(M1) 자동 순환은 사람이 넘긴 것이 아니라 제외 */
  return sid===SRC.sid;}
