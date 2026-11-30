@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="11301130">
+<meta name="build" content="11301147">
 <title>전자주주총회 플랫폼 시연 설명회 — 스크린</title>
 <style>
 @font-face{font-family:"Pretendard Variable";src:url(assets/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-display:block}
@@ -1320,7 +1320,7 @@ const BOOT_MS=10000;let BOOT_T=0,bootTimer=null;
 function bootGo(){clearTimeout(bootTimer);bootTimer=null;if(idx<0)go(0);}
 function boot(){BOOT_T=performance.now()+BOOT_MS;const c=document.getElementById('c');if(c)c.style.opacity=1;bootTimer=setTimeout(bootGo,BOOT_MS);
   MC.pub({cur:'시작 대기',slides:slides.filter(x=>!x.dataset.skip).map(x=>({no:x.dataset.no,title:x.dataset.title.replace(/&amp;/g,'&').replace(/<br\s*\/?>/g,' '),msg:isMsg(x)?1:0,auto:x.dataset.auto?+x.dataset.auto:0,vid:0}))});}
-function step(d){if(idx<0){bootGo();return;}{const c=slides[idx],dk=c.querySelector('.pdk');if(dk&&!dk.parentNode.classList.contains('on')){const i=+dk.dataset.i+d;if(i>=0&&i<dk.children.length){PDK(dk,i);return;}}}{const c=slides[idx];if(d>0&&c.dataset.pa&&c.dataset.pp!=='d'){const pp=c.dataset.pp;if((pp==='m'||pp==='n')&&c._mg)c._mg();else if(pp==='j'){(c._tp||[]).forEach(clearTimeout);c.dataset.pp='d';}else if(c._lg)c._lg();else{(c._tp||[]).forEach(clearTimeout);clearInterval(c._ip);c.dataset.pp='d';}SFX.clear();return;}}{const f=KN.of(slides[idx]);if(f&&f._r){KN.post(f,{s4:'nav',d});return;}}/* 세션 4 키노트: 키노트 안에서 넘기고, 처음/끝이면 키노트가 edge를 돌려줌 */if(isMsg(slides[idx])){go(d>0?nextMain(home,1):home);return;}go(nextMain(idx,d));}
+function step(d){if(idx<0){bootGo();return;}if(d>0&&typeof BGM!=='undefined'&&BGM.arm){BGM.play0();MC.pub();return;}{const c=slides[idx],dk=c.querySelector('.pdk');if(dk&&!dk.parentNode.classList.contains('on')){const i=+dk.dataset.i+d;if(i>=0&&i<dk.children.length){PDK(dk,i);return;}}}{const c=slides[idx];if(d>0&&c.dataset.pa&&c.dataset.pp!=='d'){const pp=c.dataset.pp;if((pp==='m'||pp==='n')&&c._mg)c._mg();else if(pp==='j'){(c._tp||[]).forEach(clearTimeout);c.dataset.pp='d';}else if(c._lg)c._lg();else{(c._tp||[]).forEach(clearTimeout);clearInterval(c._ip);c.dataset.pp='d';}SFX.clear();return;}}{const f=KN.of(slides[idx]);if(f&&f._r){KN.post(f,{s4:'nav',d});return;}}/* 세션 4 키노트: 키노트 안에서 넘기고, 처음/끝이면 키노트가 edge를 돌려줌 */if(isMsg(slides[idx])){go(d>0?nextMain(home,1):home);return;}go(nextMain(idx,d));}
 function nextMain(i,d){let j=i+d;while(slides[j]&&(isMsg(slides[j])||slides[j].dataset.skip))j+=d;return slides[j]?j:i;}/* 예비 화면(data-skip)도 건너뜀 */
 document.querySelectorAll('[data-words]').forEach(el=>{let w=0;[...el.childNodes].forEach(nd=>{if(nd.nodeType!==3)return;const f=document.createDocumentFragment();
   nd.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(' '));return;}const sp=document.createElement('span');sp.className='w';sp.style.setProperty('--w',w++);sp.textContent=t;f.appendChild(sp);});
@@ -1454,10 +1454,11 @@ var BGM={vol:.6,T:{wait:{src:'assets/sound/wait-bgm.mp3?v=peaceful-heart',lead:1
  start(x,fade){x.currentTime=0;x.volume=0;const p=x.play();if(p)p.catch(e=>{this.blocked=true;AUD.fail(e);});this.ramp(x,this.muted?0:this.vol,fade);},
  stop(k){(this.T[k].a||[]).forEach(x=>{if(!x.paused)this.ramp(x,0,2500,()=>x.pause());});},
  set(s){const no=(s&&s.dataset.no)||'',k=Object.keys(this.T).find(n=>this.T[n].re.test(no))||null;if(k===this.cur)return;
-  if(this.cur)this.stop(this.cur);this.cur=k;clearInterval(this.tk);
-  if(k){const t=this.T[k];t.i=0;this.start(this.el(k,0),2000);this.tk=setInterval(()=>this.tick(),250);}},
+  if(this.cur)this.stop(this.cur);this.cur=k;clearInterval(this.tk);this.arm=false;
+  if(k){if(k==='brk'){this.arm=true;this.el(k,0);return;}this.play0();}},  /* 11/30 KP: 휴식(M6-1 · M8-1 등)은 들어와도 바로 재생하지 않고, 다음(→ · control 다음) 한 번에 재생 시작 — 그 한 번은 화면을 넘기지 않음 */
+ play0(){const k=this.cur;if(!k)return;this.arm=false;const t=this.T[k];t.i=0;this.start(this.el(k,0),2000);clearInterval(this.tk);this.tk=setInterval(()=>this.tick(),250);},
  tick(){const k=this.cur;if(!k)return;const t=this.T[k],x=this.el(k,t.i);if(!x.duration||x.paused)return;if(x.currentTime>x.duration-t.lead){t.i=1-t.i;this.start(this.el(k,t.i),3000);}},
- retry(){const k=this.cur;if(!k||!this.blocked)return;this.blocked=false;const t=this.T[k];(t.a||[]).forEach(x=>{if(x.paused&&x.volume>0)x.play().catch(()=>{});});const x=this.el(k,t.i);if(x.paused)this.start(x,1500);},
+ retry(){const k=this.cur;if(!k||!this.blocked||this.arm)return;this.blocked=false;const t=this.T[k];(t.a||[]).forEach(x=>{if(x.paused&&x.volume>0)x.play().catch(()=>{});});const x=this.el(k,t.i);if(x.paused)this.start(x,1500);},
  mute(){this.muted=!this.muted;localStorage.setItem('scr-bgm-mute',this.muted?'1':'0');Object.values(this.T).forEach(t=>(t.a||[]).forEach(x=>{if(!x.paused)this.ramp(x,this.muted?0:this.vol,600);}));toast('배경음악 '+(this.muted?'끔':'켬'));}};
 window.BGM=BGM;addEventListener('pointerdown',()=>BGM.retry());
 addEventListener('keydown',e=>{const k=e.key;
