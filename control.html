@@ -400,7 +400,8 @@ body.kflash #pvslot,body.kflash #pvbox{box-shadow:0 0 0 2px #2f6bff}
 .pvl{grid-area:pv;align-self:start}.cpx{grid-area:cp;min-height:0}.facebox{grid-area:fc;align-self:start;margin:0}
 @media (min-width:1640px){.pvwrap{grid-template-columns:minmax(0,680px) 440px minmax(320px,1fr)!important;grid-template-areas:"pv cp fc";grid-template-rows:auto}}
 .facebox select{flex:1 1 100%!important}
-.cpx .bd{flex:1;min-height:0}.cpx .ls{flex:1;max-height:280px;min-height:160px}
+.cpx .bd{flex:1;min-height:0;padding-bottom:0}.cpx .bd .ls{max-height:none;flex:1 1 0;height:0;min-height:280px}  /* 11/30 KP: 아래 여백 없앰 — 화면 목록이 남는 높이를 채움 */
+.cpx .ls{flex:1;max-height:280px;min-height:160px}
 .cpx .now .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pvl .pvopt{justify-content:flex-start}
 .pvl .hint{flex-basis:100%}
