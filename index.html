@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="11300947">
+<meta name="build" content="11301029">
 <title>전자주주총회 플랫폼 시연 설명회 — 스크린</title>
 <style>
 @font-face{font-family:"Pretendard Variable";src:url(assets/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-display:block}
@@ -713,7 +713,7 @@ body.idle{cursor:none}
 .m4lab i{margin-top:6px;font-size:38px!important}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 /* 11/27 19:19 M11-1: 설문 안내 줄이 빠진 뒤 오른쪽 묶음을 제목과 세로 가운데로, 상담 연락처 줄바꿈 */
-#m11_1 .stack{margin-top:62px!important;gap:44px!important}
+#m11_1 .stack,#m11_2 .stack{margin-top:62px!important;gap:44px!important}
 /* 11/27 19:21 M9-5 제1호 · 제2호 보조 문구를 의안명 오른쪽으로(한 줄), 태그 칸까지 넓게 */
 .mx-ag.inl>div{grid-column:2/4;display:flex;align-items:baseline;gap:32px;white-space:nowrap}
 .mx-ag.inl>span:last-child{display:none}
@@ -1078,7 +1078,13 @@ h1[data-shine] .w{background:linear-gradient(100deg,currentColor 0%,currentColor
 </div>
 </div>
 </section>
-<section class="slide" id="m11_1" data-no="M11-1" data-title="M11-1 폐회" data-bg="B" data-foot="full" data-tr="zoom" data-lay="split">
+<section class="slide" id="m11_1" data-no="M11-1" data-title="M11-1 폐회 (효과음 없음)" data-bg="B" data-foot="full" data-tr="zoom" data-lay="split">
+<h1 class="title-m" data-words style="--i:1">참석해 주셔서<br>감사합니다.</h1>
+
+<p class="lead fu" style="--i:2">전자주주총회 도입 상담<br>agm@irkudos.co.kr · 02-6011-2000</p>
+<p class="meta fu" style="--i:3">주차 지원은 행사장 밖 주차지원 데스크를 이용해 주세요.</p>
+</section>
+<section class="slide" id="m11_2" data-no="M11-2" data-title="M11-2 폐회 (효과음 있는 버전)" data-bg="B" data-foot="full" data-tr="zoom" data-lay="split">
 <h1 class="title-m" data-words style="--i:1">참석해 주셔서<br>감사합니다.</h1>
 
 <p class="lead fu" style="--i:2">전자주주총회 도입 상담<br>agm@irkudos.co.kr · 02-6011-2000</p>
@@ -1259,7 +1265,7 @@ var SFX={vol:.7,a:{},T:[],off:localStorage.getItem('scr-sfx-off')==='1',
   'M4-4':['s4',50],      /* 출범식: 11/27 KP 지정 alex_kizenkov panned reverbed hit — 로고가 뜬 뒤 약 1.2초 타격 */
   /* 11/30 KP: M7-4 Proxymity 로고 효과음 삭제 */
   'M6-S1':['s6',550],'M8-S1':['s6',550],  /* 휴식 끝 안내: 제목이 뜨는 0.6초에 첫 음(파일 0.05초) */
-  'M11-1':['s7',200]},    /* 폐회: 11/27 KP 지정 grumpynora progressing — 약 2초에 본 소리, 14초 */
+  'M11-2':['s7',200]},  /* 11/30 KP: M11-1은 효과음 없음, M11-2(같은 화면)에 효과음 */    /* 폐회: 11/27 KP 지정 grumpynora progressing — 약 2초에 본 소리, 14초 */
  el(k){if(!this.a[k]){const x=new Audio('assets/sound/'+this.F[k]+'?v=11272200');x.preload='auto';x._t=null;this.a[k]=x;}return this.a[k];},
  load(s){const m=s&&this.MAP[s.dataset.no];if(m)this.el(m[0]);if(s&&s.dataset.no==='M7-7'){this.el('k6');this.el('k7');this.el('s5');}},
  s4(id){const M=this.S4[id];if(!M)return;(Array.isArray(M[0])?M:[M]).forEach(m=>{this.el(m[0]);this.T.push(setTimeout(()=>{if(String(KN.pos||'').split(' ')[0]===id.split('#')[0]&&slides[idx]&&slides[idx].dataset.no==='M7-7')this.play(m[0],this.S4VOL);},m[1]));});},
