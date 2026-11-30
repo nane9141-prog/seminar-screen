@@ -152,7 +152,7 @@ body:not(.wide) .id{top:72px!important}
 </div>
 <div id="black"></div><div id="st"><i></i><span>신호 대기</span></div>
 <script src="assets/supabase.min.js"></script>
-<script src="assets/sched.js?v=11291406"></script>
+<script src="assets/sched.js?v=11301320"></script>
 <script>
 (()=>{
 const stage=document.getElementById('stage'),$=id=>document.getElementById(id);
@@ -232,16 +232,19 @@ addEventListener('message',e=>{const d=e.data||{};if(e.source!==DK.f.contentWind
 function qaShow(no){const m=String(no||'').toUpperCase().match(/^M([68])-(1|S1)$/);document.body.classList.toggle('qa',!!m);
  if(m){const e=brkEnd(m[1]==='6'?'brk1':'brk2');$('qar').textContent=e!=null?F(e)+'에 다시 시작합니다.':'';}}
 /* 11/27 20:00 메인이 여러 곳(이전 버전 탭 · 다른 PC)에서 열려 있으면 번갈아 따라가며 기본 화면과 오가던 문제 — 최신 빌드만, 같은 빌드면 마지막으로 화면을 바꾼 메인 하나만 따름 */
-const SRC={ver:0,sid:null,last:{}};
-function okSrc(v){const ver=+v.ver||0,sid=v.sid||'';if(!sid)return true;if(ver<SRC.ver)return false;if(ver>SRC.ver){SRC.ver=ver;SRC.sid=sid;}
+const SRC={ver:0,sid:null,last:{},st:{}};
+/* 11/30 KP: 조작 기기(control 지정 기기)가 있으면 그 기기가 따르는 메인(owner.main)만 따름 — 다른 메인의 화면 변화는 무시. 지정 신호가 30초 넘게 없으면 아래 기존 규칙 */
+let OWN_RX=0;const ownMain=()=>{const o=SCHED.getOwner&&SCHED.getOwner();return o&&o.id&&o.main&&Date.now()-OWN_RX<30000?o.main:'';};
+SCHED.onOwner&&SCHED.onOwner(o=>{OWN_RX=Date.now();const m=o&&o.main;if(m&&m!==SRC.sid&&SRC.st[m]){SRC.sid=m;apply(SRC.st[m],SRC.st[m]._from||'net');}});
+function okSrc(v){const ver=+v.ver||0,sid=v.sid||'';if(!sid)return true;SRC.st[sid]=v;{const m=ownMain();if(m){SRC.sid=m;return sid===m;}}if(ver<SRC.ver)return false;if(ver>SRC.ver){SRC.ver=ver;SRC.sid=sid;}
  const k=(v.cur||'')+'|'+(v.pos||'')+'|'+(v.pdk||0),prev=SRC.last[sid];SRC.last[sid]=k;
  if(!SRC.sid||(prev!==undefined&&prev!==k&&!/^(M1-|시작)/i.test(v.cur||'')))SRC.sid=sid;  /* 대기(M1) 자동 순환은 사람이 넘긴 것이 아니라 제외 */
  return sid===SRC.sid;}
-function apply(v,from){if(!v)return;if(!okSrc(v))return;lastRx=Date.now();src=from;if(v.sch)SCH=v.sch;document.body.classList.toggle('black',!!v.black);if(FOLLOW&&v.cur){DK.show(DK.of(v));qaShow(v.cur);}
+function apply(v,from){if(!v)return;v._from=from;if(!okSrc(v))return;lastRx=Date.now();src=from;if(v.sch)SCH=v.sch;document.body.classList.toggle('black',!!v.black);if(FOLLOW&&v.cur){DK.show(DK.of(v));qaShow(v.cur);}
  if(FOLLOW&&v.cur)show(keyOf(v.cur));else if(SP[CUR]&&SP[CUR].brk)tick();}
 function tick(){const d=SP[CUR];if(d&&d.brk){const e=brkEnd(d.brk),el=$('cd');if(el&&e!=null){const left=Math.max(0,e*60-SCHED.nowSec());el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(Math.floor(left%60)).padStart(2,'0');}}
  const age=(Date.now()-lastRx)/1000,ok=lastRx&&age<20,st=$('st');st.classList.toggle('ok',!!ok);
- st.querySelector('span').textContent=(FOLLOW?'':'직접 넘기는 중(A: 다시 따라가기) · ')+(ok?(src==='net'?'온라인 연동':'같은 PC 연동'):lastRx?'신호 끊김 '+Math.round(age)+'초 · 마지막 장면 유지':'메인 스크린 신호 대기')+' · 온라인 '+({on:'연결',connecting:'연결 중',down:'끊김',off:'꺼짐'}[SCHED.net.state]||'')+' · 장면 '+CUR;}
+ st.querySelector('span').textContent=(FOLLOW?'':'직접 넘기는 중(A: 다시 따라가기) · ')+(ownMain()?'조작 기기 메인 따름 · ':'')+(ok?(src==='net'?'온라인 연동':'같은 PC 연동'):lastRx?'신호 끊김 '+Math.round(age)+'초 · 마지막 장면 유지':'메인 스크린 신호 대기')+' · 온라인 '+({on:'연결',connecting:'연결 중',down:'끊김',off:'꺼짐'}[SCHED.net.state]||'')+' · 장면 '+CUR;}
 setInterval(tick,1000);
 SCHED.onState(v=>apply(v,'local'));
 {const v=SCHED.getState();show(v&&v.cur?keyOf(v.cur):'base',true);if(v){SCH=v.sch||null;if(v.cur){DK.show(DK.of(v));qaShow(v.cur);}}}

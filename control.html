@@ -597,7 +597,7 @@ body.kflash #pvslot,body.kflash #pvbox{box-shadow:0 0 0 2px #2f6bff}
 </div>
 </main>
 <script src="assets/supabase.min.js"></script>
-<script src="assets/sched.js?v=11291406"></script>
+<script src="assets/sched.js?v=11301320"></script>
 <script src="assets/face-link.js"></script>
 <script>/* 11/27 → 11/29 메인 화면이 여러 곳(다른 PC · 이전 버전 포함)에서 열려 있을 때: control은 메인 하나만 따름.
    우선순위 ① 같은 기기(같은 브라우저) 메인 ② 직접 고른 메인 ③ 처음 따르기 시작한 최신 빌드 메인(사라지기 전까지 고정). 나머지 메인의 화면 변화 · 조작은 무시, 명령도 따르는 메인에만 보냄 */
@@ -825,13 +825,16 @@ SCHED.onSrc(drawSrc);
  const draw=()=>{const o=SCHED.getOwner(),el=$$('owner'),box=$$('scrbox');const me=o&&o.id===ID,other=o&&o.id&&!me;
   el.classList.toggle('me',!!me);el.classList.toggle('other',!!other);box.classList.toggle('locked',!!other);window.CTL_LOCKED=!!other;
   $$('ownname').textContent=!o||!o.id?'조작 기기: 제한 없음':me?'조작 기기: 이 기기 ('+o.name+')':'조작 기기: '+o.name;
-  $$('ownsub').textContent=!o||!o.id?'어느 운영 입력 화면에서든 메인을 넘길 수 있습니다.':me?'이 기기에서 켜져 있는 모든 메인 스크린을 함께 넘깁니다. ← → Space · 클리커 사용 가능':'이 기기에서는 화면을 넘길 수 없습니다(보기 전용). 넘기려면 「이 기기로 지정」';
+  $$('ownsub').textContent=!o||!o.id?'어느 운영 입력 화면에서든 메인을 넘길 수 있습니다.':me?'이 기기에서 켜져 있는 모든 메인 스크린을 함께 넘깁니다. LED · 빔은 이 기기가 따르는 메인만 따릅니다. ← → Space · 클리커 사용 가능':'이 기기에서는 화면을 넘길 수 없습니다(보기 전용). 넘기려면 「이 기기로 지정」';
   $$('ownset').hidden=!!me;$$('ownclr').hidden=!o||!o.id;};
  $$('ownset').onclick=()=>{const o=SCHED.getOwner();if(o&&o.id&&o.id!==ID&&!confirm('지금 조작 기기는 「'+o.name+'」입니다.\n이 기기로 바꿀까요? 그 기기에서는 더 이상 넘길 수 없습니다.'))return;
   const n=prompt('이 기기 이름 (다른 화면에 표시됩니다)',name());if(n===null)return;const nm=(n.trim()||defName()).slice(0,30);localStorage.setItem('ctl-dev-name',nm);SCHED.saveOwner({id:ID,name:nm,t:Date.now()});draw();};
  $$('ownclr').onclick=()=>{if(!confirm('조작 기기 지정을 해제할까요? 모든 운영 입력 화면에서 넘길 수 있게 됩니다.'))return;SCHED.saveOwner(null);draw();};
  SCHED.onOwner(draw);draw();
- setInterval(()=>{const o=SCHED.getOwner();if(o&&o.id===ID)SCHED.saveOwner({...o,t:Date.now()});},10000);
+ /* 11/30 KP: LED · 빔은 조작 기기의 control이 따르는 메인(같은 기기 메인 우선)만 따름 — 지정 기기가 그 메인 sid를 함께 알림(4초마다 · 바뀌면 즉시) */
+ const mainOf=()=>{try{const t=window.__mainTgt&&window.__mainTgt();return t&&t!=='legacy'?t:'';}catch(e){return '';}};
+ setInterval(()=>{const o=SCHED.getOwner();if(o&&o.id===ID)SCHED.saveOwner({...o,t:Date.now(),main:mainOf()});},4000);
+ setInterval(()=>{const o=SCHED.getOwner();if(o&&o.id===ID&&(o.main||'')!==mainOf())SCHED.saveOwner({...o,t:Date.now(),main:mainOf()});},1000);
  /* 보기 전용일 때 키 · 버튼 명령 막기 */
  const oc=SCHED.cmd;SCHED.cmd=c=>{if(window.CTL_LOCKED){draw();const e=$$('owner');e.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:240});return;}return oc(c);};
 })();
