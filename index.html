@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="11301129">
+<meta name="build" content="11301130">
 <title>전자주주총회 플랫폼 시연 설명회 — 스크린</title>
 <style>
 @font-face{font-family:"Pretendard Variable";src:url(assets/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-display:block}
@@ -1264,7 +1264,7 @@ var SFX={vol:.7,a:{},T:[],off:localStorage.getItem('scr-sfx-off')==='1',
  MAP:{  /* 11/30 KP: 파트 첫 장(M4-1 · M5-1 · M7-1 · M9-1) 효과음 삭제 */
   'M4-4':['s4',50],      /* 출범식: 11/27 KP 지정 alex_kizenkov panned reverbed hit — 로고가 뜬 뒤 약 1.2초 타격 */
   /* 11/30 KP: M7-4 Proxymity 로고 효과음 삭제 */
-  'M8-S1':['s6',550],  /* 11/30 KP: M6-S1 효과음 삭제 · 휴식 끝 안내: 제목이 뜨는 0.6초에 첫 음(파일 0.05초) */
+    /* 11/30 KP: M6-S1 · M8-S1 효과음 삭제 · 휴식 끝 안내: 제목이 뜨는 0.6초에 첫 음(파일 0.05초) */
   'M11-2':['s7',200]},  /* 11/30 KP: M11-1은 효과음 없음, M11-2(같은 화면)에 효과음 */    /* 폐회: 11/27 KP 지정 grumpynora progressing — 약 2초에 본 소리, 14초 */
  el(k){if(!this.a[k]){const x=new Audio('assets/sound/'+this.F[k]+'?v=11272200');x.preload='auto';x._t=null;this.a[k]=x;}return this.a[k];},
  load(s){const m=s&&this.MAP[s.dataset.no];if(m)this.el(m[0]);if(s&&s.dataset.no==='M7-7'){this.el('k6');this.el('k7');this.el('s5');}},
