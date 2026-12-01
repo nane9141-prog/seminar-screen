@@ -562,7 +562,7 @@ body.kflash #pvslot,body.kflash #pvbox{box-shadow:0 0 0 2px #2f6bff}
      <div class="bar oq-ctl"><button id="oqprev">◀ 이전</button><button id="oqnext" class="pri">다음 ▶</button><button id="oqclear">화면 비우기</button><span class="hint">키보드 <span class="kbd">←</span><span class="kbd">→</span></span><span class="sp"></span><span id="oqmsg"></span></div>
     </section>
     <section class="oq-sec oq-list">
-     <div class="bar oq-tools"><button id="oqadd" class="pri">+ 직접 추가</button></div>
+     <div class="bar oq-tools"><button id="oqadd" class="pri">+ 직접 추가</button><button id="oqdl" title="현장 질의 전체를 엑셀(CSV)로 받기">⤓ 현장 질의 다운로드</button></div>
      <div class="oq-head">
       <nav class="subtab" id="oqtabs"><b id="oqc-all" hidden>0</b><b id="oqc-pre" hidden>0</b><button data-tab="live">현장 <b id="oqc-live">0</b></button><button data-tab="pick">선택 목록 <b id="oqc-pick">0</b></button></nav>
       <div class="oq-flt"><select id="oqstf" aria-label="상태"><option value="">모든 상태</option><option value="new">접수</option><option value="picked">선택</option><option value="hidden">숨김</option></select>
@@ -725,7 +725,7 @@ function drawSrc(){const v=SCHED.getSrc();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(!b)return;if(b.dataset.src==='local'&&!confirm('오프라인 직접 입력 모드로 바꿀까요? 이 PC의 메인 스크린이 직접 입력 목록을 표시합니다.'))return;SCHED.saveSrc(b.dataset.src);drawSrc();});
 SCHED.onSrc(drawSrc);
 </script>
-<script src="assets/qa-online.js?v=11291726"></script>
+<script src="assets/qa-online.js?v=12011125"></script>
 <script src="assets/attendees.js"></script>
 <script src="assets/seatmap.js"></script>
 <script>drawSrc();if(document.body.dataset.m==="att")Attendees.show();/* 11/26 화면 전환: 미리보기(메인 화면을 index.html?view=1 로 따라 그림) · 키보드/클리커 · PIP */

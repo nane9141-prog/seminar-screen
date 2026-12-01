@@ -56,6 +56,17 @@ async function poll(){
   }
   busy=false;
 }
+/* 12/01 KP: 현장 질의 다운로드 — 숨김 포함 전체, 엑셀에서 바로 열리는 CSV(UTF-8 BOM) */
+$('oqdl').onclick=async()=>{if(!me)return msg('로그인 후 받을 수 있습니다',true);sig='';await poll();
+  const rows=L.filter(x=>x.kind!=='pre').slice().sort((a,b)=>String(a.created_at).localeCompare(String(b.created_at)));if(!rows.length)return msg('현장 질의가 없습니다',true);
+  const ST={new:'접수',picked:'선택',hidden:'숨김'},dt=v=>{if(!v)return '';const d=new Date(v),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());};
+  const H=['번호','접수 시각','세션','질문','회사','이름','이메일','답변 연사','상태','송출 순서','송출 시각','구분'];
+  const esc=v=>{v=v==null?'':String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+  const out=[H].concat(rows.map((q,i)=>[i+1,dt(q.created_at),SL[q.session]||q.session||'',q.body,q.company,q.name,q.email,q.who,ST[q.status]||q.status||'',q.status==='picked'?(q.ord||''):'',dt(q.shown_at),isMan(q)?'직접 추가':'QR 접수']));
+  const csv='\ufeff'+out.map(r=>r.map(esc).join(',')).join('\r\n');
+  const a=document.createElement('a'),d=new Date(),p=n=>String(n).padStart(2,'0');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='현장질의_'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+  msg('현장 질의 '+rows.length+'건을 받았습니다');};
 /* 운영자가 「+ 직접 추가」로 넣은 질문: device='manual' (예전 추가분은 기기값 · 사전 원본 없음) */
 const isMan=q=>q.device==='manual'||(q.kind==='live'&&!q.device&&!q.source_reg);
 const picked=()=>L.filter(x=>x.status==='picked').sort((a,b)=>(a.ord||0)-(b.ord||0));
