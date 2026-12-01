@@ -84,6 +84,10 @@ function draw(st){
   $('oqcur').innerHTML=c?lab(c)+' · '+esc(c.body)+'<div class="w">'+esc(c.company)+' '+esc(c.name)+' · '+SL[c.session]+(c.who?' · 답변 '+esc(c.who):'')+(st&&st.updated_by?' · 송출 '+esc(String(st.updated_by).replace(DOMAIN,''))+' '+tm(st.updated_at):'')+'</div>':'화면에 표시 중인 질문이 없습니다. 선택 목록에서 송출하거나 다음 ▶을 누르세요.';
   const allm=tab!=='pick';let list=allm?(stf?K.filter(x=>x.status===stf):K):P;
   if(ses)list=list.filter(x=>x.session===ses||(ses==='s4'&&x.session==='demo'));
+  /* 12/01 KP: 검색 — 질문 · 회사 · 이름 · 이메일 · 답변 연사 · 번호(Q03), 띄어쓰기로 여러 단어(모두 포함) */
+  const qw=(($('oqq')||{}).value||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if(qw.length)list=list.filter(x=>{const h=[x.body,x.company,x.name,x.email,x.who,lab(x),SL[x.session]].join(' ').toLowerCase();return qw.every(w=>h.includes(w));});
+  const hl=t=>{let h=esc(t);if(!qw.length)return h;qw.forEach(w=>{const r=new RegExp('('+esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');h=h.replace(/(<[^>]*>)|([^<]+)/g,(m,tag,tx)=>tag?tag:tx.replace(r,'<mark>$1</mark>'));});return h;};
   /* 11/29 송출 순서가 눈에 보이게: 전체 · 사전 · 현장 탭에서도 선택한 질문을 송출 순서대로 위에, 나머지는 접수 순 */
   if(allm){const po=new Map(P.map((x,k)=>[x.id,k]));list=list.slice().sort((a,b)=>{const pa=po.has(a.id),pb=po.has(b.id);if(pa&&pb)return po.get(a.id)-po.get(b.id);if(pa!==pb)return pa?-1:1;return 0;});}
   const VP=list.filter(x=>x.status==='picked').map(x=>x.id);window.__oqVP=VP;
@@ -92,8 +96,8 @@ function draw(st){
     :q.status==='new'?'<button data-a="pick" class="pri">선택</button><button data-a="edit">수정</button><button data-a="hide">숨김</button>'+(isMan(q)?'<button data-a="del" class="warn">삭제</button>':'')
     :'<button data-a="unhide">되돌리기</button><button data-a="del" class="warn">삭제</button>';
   $('oql').innerHTML=list.length?list.map(q=>'<div class="q'+(q.id===cur?' cur':'')+(q.status==='picked'?' pk':'')+'" data-id="'+q.id+'"><div class="tag '+q.kind+'">'+(q.status==='picked'?'<b class="ordn">'+(P.findIndex(x=>x.id===q.id)+1)+'</b>':'')+lab(q)+'<div class="w">'+SL[q.session]+'</div></div>'+
-    '<div><div class="t">'+(isMan(q)?'<span class="st man">직접 추가</span>':'')+(allm?'<span class="st '+q.status+'">'+({new:'접수',picked:'선택',hidden:'숨김'})[q.status]+'</span>':'')+esc(q.body)+'</div><div class="w">'+esc(q.company)+' '+esc(q.name)+(q.email?' · <a href="mailto:'+esc(q.email)+'" style="color:#8FB8FF">'+esc(q.email)+'</a>':'')+' · '+tm(q.created_at)+(q.who?' · 답변 '+esc(q.who):'')+(q.picked_by&&q.status==='picked'?' · 선택 '+esc(q.picked_by):'')+(q.shown_at?' · <span style="color:#FFB84D">송출됨 '+tm(q.shown_at)+'</span>':'')+'</div></div>'+
-    '<div class="act">'+act(q)+'</div></div>').join(''):'<p class="mut empty">'+(kind==='pre'&&!K.length?'사전 질의가 없습니다. 사전 신청 때 받은 질문이 있으면 "사전 질문 가져오기"로 불러옵니다.':tab==='pick'?'선택한 질문이 없습니다. 전체 · 사전 · 현장 탭에서 "선택"을 누르세요.':stf?'해당 상태의 질문이 없습니다.':tab==='live'?'현장 질의가 없습니다.':'질문이 없습니다.')+'</p>';
+    '<div><div class="t">'+(isMan(q)?'<span class="st man">직접 추가</span>':'')+(allm?'<span class="st '+q.status+'">'+({new:'접수',picked:'선택',hidden:'숨김'})[q.status]+'</span>':'')+hl(q.body)+'</div><div class="w">'+hl(q.company)+' '+hl(q.name)+(q.email?' · <a href="mailto:'+esc(q.email)+'" style="color:#8FB8FF">'+esc(q.email)+'</a>':'')+' · '+tm(q.created_at)+(q.who?' · 답변 '+esc(q.who):'')+(q.picked_by&&q.status==='picked'?' · 선택 '+esc(q.picked_by):'')+(q.shown_at?' · <span style="color:#FFB84D">송출됨 '+tm(q.shown_at)+'</span>':'')+'</div></div>'+
+    '<div class="act">'+act(q)+'</div></div>').join(''):'<p class="mut empty">'+(qw.length?'「'+esc(qw.join(' '))+'」 검색 결과가 없습니다. Esc로 검색을 지웁니다.':kind==='pre'&&!K.length?'사전 질의가 없습니다. 사전 신청 때 받은 질문이 있으면 "사전 질문 가져오기"로 불러옵니다.':tab==='pick'?'선택한 질문이 없습니다. 전체 · 사전 · 현장 탭에서 "선택"을 누르세요.':stf?'해당 상태의 질문이 없습니다.':tab==='live'?'현장 질의가 없습니다.':'질문이 없습니다.')+'</p>';
 }
 async function upd(id,patch){const {error}=await sb.from('live_questions').update(patch).eq('id',id);if(error)msg(error.message,true);sig='';poll();}
 async function show(id){const {error}=await sb.rpc('admin_qa_show',{p_id:id,p_by:by()});if(error)msg(error.message,true);sig='';poll();}
@@ -122,6 +126,7 @@ $('oqclear').onclick=()=>show(null);
 document.querySelectorAll('#oqtabs [data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;localStorage.setItem('qa-tab',tab);sig='';draw();poll();});
 $('oqstf').onchange=e=>{stf=e.target.value;localStorage.setItem('qa-st',stf);sig='';draw();poll();};
 $('oqses').onchange=e=>{ses=e.target.value;sig='';draw();};
+{const qi=$('oqq');if(qi){let t;qi.oninput=()=>{clearTimeout(t);t=setTimeout(()=>draw(),120);};qi.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape'){qi.value='';draw();}};}}
 if($('oqimport'))$('oqimport').onclick=async()=>{const {data,error}=await sb.rpc('admin_import_pre_questions');if(error)return msg(error.message,true);msg('사전 질문 '+data+'건을 접수 목록에 추가했습니다');sig='';poll();};
 /* 11/26 직접 추가 · 수정: 시스템 팝업(prompt) 대신 모달 — 질문 · 회사 · 이름 · 세션 · 답변 연사 · 이메일 한 번에 */
 let dq=null;

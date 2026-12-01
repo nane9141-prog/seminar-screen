@@ -146,6 +146,7 @@ details.adm .bar{margin:10px 0 0}
 .subtab b{display:inline-block;min-width:18px;margin-left:4px;font-weight:500;color:var(--fg-3);font-size:12px;text-align:center}
 .subtab button.sel b{color:var(--blue)}
 .oq-flt{margin-left:auto;display:flex;gap:8px;align-items:center}
+#oqq{width:300px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card-2);color:var(--fg);font:inherit}#oqq:focus{outline:2px solid var(--blue);outline-offset:-1px}.ql mark{background:#FFD54A;color:#111;border-radius:3px;padding:0 1px}
 .oq-list .ql{margin-top:8px}
 .offbn{display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px 14px;border-radius:12px;background:#3a2f17;border:1px solid #5a4620;color:#ffcf70;font-weight:600}
 .offbn .sp{flex:1}
@@ -565,7 +566,7 @@ body.kflash #pvslot,body.kflash #pvbox{box-shadow:0 0 0 2px #2f6bff}
      <div class="bar oq-tools"><button id="oqadd" class="pri">+ 직접 추가</button><button id="oqdl" title="현장 질의 전체를 엑셀(CSV)로 받기">⤓ 현장 질의 다운로드</button></div>
      <div class="oq-head">
       <nav class="subtab" id="oqtabs"><b id="oqc-all" hidden>0</b><b id="oqc-pre" hidden>0</b><button data-tab="live">현장 <b id="oqc-live">0</b></button><button data-tab="pick">선택 목록 <b id="oqc-pick">0</b></button></nav>
-      <div class="oq-flt"><select id="oqstf" aria-label="상태"><option value="">모든 상태</option><option value="new">접수</option><option value="picked">선택</option><option value="hidden">숨김</option></select>
+      <div class="oq-flt"><input type="search" id="oqq" placeholder="검색 · 질문 · 회사 · 이름 · 이메일 · 연사" aria-label="현장 질의 검색" autocomplete="off"><select id="oqstf" aria-label="상태"><option value="">모든 상태</option><option value="new">접수</option><option value="picked">선택</option><option value="hidden">숨김</option></select>
        <select id="oqses" aria-label="세션"><option value="">모든 세션</option><option value="all">전체 · 공통</option><option value="s1">Session 1</option><option value="s2">Session 2</option><option value="s3">Session 3</option><option value="s4">Session 4 · 시연</option></select></div>
      </div>
      <div class="ql" id="oql"></div>
@@ -725,7 +726,7 @@ function drawSrc(){const v=SCHED.getSrc();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(!b)return;if(b.dataset.src==='local'&&!confirm('오프라인 직접 입력 모드로 바꿀까요? 이 PC의 메인 스크린이 직접 입력 목록을 표시합니다.'))return;SCHED.saveSrc(b.dataset.src);drawSrc();});
 SCHED.onSrc(drawSrc);
 </script>
-<script src="assets/qa-online.js?v=12011125"></script>
+<script src="assets/qa-online.js?v=12011240"></script>
 <script src="assets/attendees.js"></script>
 <script src="assets/seatmap.js"></script>
 <script>drawSrc();if(document.body.dataset.m==="att")Attendees.show();/* 11/26 화면 전환: 미리보기(메인 화면을 index.html?view=1 로 따라 그림) · 키보드/클리커 · PIP */
