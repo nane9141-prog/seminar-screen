@@ -491,12 +491,13 @@ function draw(){
 
 /* ---------- loop + UI ---------- */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let pDrawn=false;addEventListener('resize',()=>{pDrawn=false;});
 function loop(now){
   if(!manual){
     if(!paused&&!reduce)phase+=(now-last)/1000/TOTAL();
     if(rec&&phase-rec.start>=1)rec.r.stop();
     if(!rec)phase%=1;
-    draw();
+    if(!paused||!pDrawn||dirty){draw();pDrawn=paused;}   /* 12/03 멈춘 동안은 다시 그리지 않음(모바일 부하) */
   }
   last=now;requestAnimationFrame(loop);
 }

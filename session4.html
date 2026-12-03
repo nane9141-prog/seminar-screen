@@ -3614,6 +3614,9 @@ const Q=new URLSearchParams(location.search);if(Q.has('lite'))document.body.clas
 const EMB=Q.has('embed')&&parent!==window;if(EMB)document.documentElement.classList.add('embed');
 /* 12/03 16:9 발표자료(deck/) 안(?dk=1): 제목을 deck 본문 장과 같은 자리 · 크기(왼쪽 173 · 위 140, 눈썹 37 · 제목 90px)로, 본문 묶음은 남는 영역(제목 아래 ~ 아래 여백)에 맞게 키워 상하 여백을 줄임 */
 if(Q.has('dk')){document.documentElement.classList.add('dk');
+ /* 12/03 덱: 화면에 없는 장의 CSS 애니메이션은 멈춤 */
+ setInterval(()=>{for(const an of document.getAnimations()){if(!(an instanceof CSSAnimation))continue;const t=an.effect&&an.effect.target,sec=t&&t.closest&&t.closest('.s');if(!sec)continue;
+  if(sec.classList.contains('cur')){if(an._dkp&&an.playState==='paused'){an._dkp=0;an.play();}}else if(an.playState==='running'){an._dkp=1;an.pause();}}},700);
  /* 12/03 덱(모바일 속도): 영상은 그 장에 들어갈 때만 받음 — 미리 받기·자동재생 끔(장에 들어가면 기존 로직이 play()) */
  document.querySelectorAll('video').forEach(v=>{if(v.closest('.s.cur'))return;v.removeAttribute('autoplay');v.autoplay=false;v.preload='none';v.setAttribute('preload','none');try{v.pause();v.load();}catch(e){}});
  const st=document.createElement('style');st.textContent=`html.dk .s:not(#K21):not(#K17k) > .top{left:173px!important;right:173px!important;top:140px!important;text-align:left!important}
