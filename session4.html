@@ -3611,6 +3611,42 @@ const stage=document.getElementById('stage'),slides=[...document.querySelectorAl
 let idx=0,step=0,busy=false,HARD=false;
 const Q=new URLSearchParams(location.search);if(Q.has('lite'))document.body.classList.add('lite');
 const EMB=Q.has('embed')&&parent!==window;if(EMB)document.documentElement.classList.add('embed');
+/* 12/03 16:9 발표자료(deck/) 안(?dk=1): 제목을 deck 본문 장과 같은 자리 · 크기(왼쪽 173 · 위 140, 눈썹 37 · 제목 90px)로, 본문 묶음은 남는 영역(제목 아래 ~ 아래 여백)에 맞게 키워 상하 여백을 줄임 */
+if(Q.has('dk')){document.documentElement.classList.add('dk');
+ const st=document.createElement('style');st.textContent=`html.dk .s:not(#K21):not(#K17k) > .top{left:173px!important;right:173px!important;top:140px!important;text-align:left!important}
+html.dk .s:not(#K21):not(#K17k) > .top .eb{font:500 37px/1.2 "Pretendard Variable",sans-serif!important;color:#8a94a3!important;letter-spacing:0!important;margin:0!important}
+html.dk .s:not(#K21):not(#K17k) > .top .h{font-size:90px!important;line-height:1.22!important;letter-spacing:-.025em!important;margin-top:20px!important}
+html.dk .s:not(#K21):not(#K17k) > .top .sub{font-size:45px!important;margin-top:22px!important}
+html.dk #K29 .tile{height:1300px!important}html.dk #K29 .tile .ic{margin-bottom:80px}html.dk #K29 .tile b{font-size:76px}html.dk #K29 .tile span{font-size:48px!important}
+html.dk #K28a .k28p{height:820px!important}
+html.dk #K24c .strip{height:1380px!important}html.dk #K24c .strip figure{height:1380px!important}
+html.dk #K28d .k28f li{padding-top:120px!important}html.dk #K28d .k28f i{font-size:210px!important;margin-bottom:60px!important}html.dk #K28d .k28f b{font-size:92px!important;margin-bottom:36px!important}html.dk #K28d .k28f p{font-size:62px!important}`;document.head.append(st);
+ const SW=3200,SH=1800,L=173,T=140,R=3027,B=1617;
+ const FIT=['K17','K19','K19k','K22s','K23','K23b','K24b','K25','K25b','K26','K28b','K28p','K28a','K28d','K29'];
+ const paints=e=>{const t=e.tagName;if(/^(SCRIPT|STYLE|DEFS|LINEARGRADIENT|STOP|TEMPLATE)$/i.test(t))return false;if(/^(IMG|VIDEO|CANVAS|svg|IFRAME)$/.test(t))return true;
+   for(const n of e.childNodes)if(n.nodeType===3&&n.nodeValue.trim())return true;const c=getComputedStyle(e);
+   return (c.backgroundColor&&c.backgroundColor!=='rgba(0, 0, 0, 0)')||c.backgroundImage!=='none'||parseFloat(c.borderTopWidth)>0||parseFloat(c.borderLeftWidth)>0||c.boxShadow!=='none';};
+ const box=(root,skip,base)=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const b0=base.getBoundingClientRect();
+   root.querySelectorAll('*').forEach(e=>{if(skip&&skip.contains(e))return;if(e.closest('svg')&&e.tagName!=='svg')return;const c=getComputedStyle(e);if(c.display==='none'||c.visibility==='hidden'&&!e.closest('.s'))return;
+     if(!paints(e))return;const r=e.getBoundingClientRect();let a=r.left-b0.left,b=r.top-b0.top,w=r.width,h=r.height;if(w<2&&h<2)return;if(w>=SW*.9||h>=SH*.9)return;
+     const ax=Math.max(0,a),ay=Math.max(0,b),bx=Math.min(SW,a+w),by=Math.min(SH,b+h);if(bx<=ax||by<=ay)return;x0=Math.min(x0,ax);y0=Math.min(y0,ay);x1=Math.max(x1,bx);y1=Math.max(y1,by);});
+   return x1>x0?{x:x0,y:y0,w:x1-x0,h:y1-y0}:null;};
+ const fit=()=>{const ms=document.createElement('style');ms.textContent='.fu,[data-b]{transform:none!important;transition:none!important}.s{transition:none!important;animation:none!important}';document.head.append(ms);
+  FIT.forEach(id=>{const sec=document.getElementById(id);if(!sec)return;const top=sec.querySelector(':scope>.top');
+   if(top){const w=document.createElement('div');w.className='dkw';w.style.cssText='position:absolute;left:0;top:0;width:3200px;height:1800px;transform-origin:0 0';
+     [...sec.children].forEach(c=>{if(c!==top&&!/^(svg)$/i.test(c.tagName)||c.tagName==='svg'&&c.getAttribute('width')!=='0')w.appendChild(c);});sec.appendChild(w);
+     const tb=top.getBoundingClientRect(),b0=sec.getBoundingClientRect(),y=tb.bottom-b0.top+90,bb=box(w,null,sec);if(!bb)return;
+     const k=Math.max(.8,Math.min((R-L)/bb.w,(B-y)/bb.h,1.5)),tx=L+((R-L)-k*bb.w)/2-k*bb.x,ty=y+((B-y)-k*bb.h)/2-k*bb.y;
+     w.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;w.dataset.k=k.toFixed(3);}
+   else{const h=sec.querySelector('.h'),col=h&&(h.closest('.ab')||h.parentElement);if(!h)return;const eb=col.querySelector('.eb');
+     h.style.setProperty('font-size','90px','important');h.style.setProperty('line-height','1.22','important');if(eb){eb.style.setProperty('font','500 37px/1.2 "Pretendard Variable",sans-serif','important');eb.style.setProperty('color','#8a94a3','important');}
+     const bb=box(sec,null,sec);if(!bb)return;const b0=sec.getBoundingClientRect(),cb=col.getBoundingClientRect(),cx=cb.left-b0.left,cy=(eb||h).getBoundingClientRect().top-b0.top;
+     const k=Math.max(.8,Math.min((R-L)/(bb.x+bb.w-cx),(B-T)/(bb.y+bb.h-cy),1.4));
+     h.style.setProperty('font-size',(90/k)+'px','important');if(eb)eb.style.setProperty('font-size',(37/k)+'px','important');
+     sec.style.transformOrigin='0 0';sec.style.translate=`${L-k*cx}px ${T-k*cy}px`;sec.style.scale=String(k);sec.dataset.k=k.toFixed(3);}});
+  ms.remove();};
+ const go2=()=>document.fonts.ready.then(()=>setTimeout(fit,200));if(document.readyState==='complete')go2();else addEventListener('load',go2);
+ window.__dkfit=fit;}
 /* 12/03 화이트 버전(?lt=1): 화면 전체 반전 + 사진 · 영상 · 휴대폰 화면 · 원본 로고만 되돌림, Data Stream 배경 숨김 */
 const LT=Q.has('lt');
 if(LT){document.documentElement.classList.add('lt');
@@ -3618,7 +3654,7 @@ if(LT){document.documentElement.classList.add('lt');
  const RV='invert(1) hue-rotate(180deg)';
  const isRv=e=>{if(e.__lg||e.matches('#K02 .bw .bc,.ph .sc'))return true;const t=e.tagName;if(t==='VIDEO')return true;if(t==='IMG')return !e.classList.contains('inv')&&/\.(webp|jpe?g)(\?|$)/i.test(e.getAttribute('src')||'');if(t==='IFRAME'||t==='CANVAS'||t==='svg'||t==='SCRIPT'||t==='STYLE')return false;const bg=e.style.backgroundImage||getComputedStyle(e).backgroundImage;return /url\(.*\.(webp|jpe?g|png)/i.test(bg);};
  const fix=root=>{root.querySelectorAll('img').forEach(i=>{const a=i.getAttribute('src')||'',k=Object.keys(LOGO).find(k=>a.split('?')[0].endsWith(k));if(k&&!i.__lg){i.__lg=1;i.src='assets/s4/orig/'+LOGO[k];}});
-  root.querySelectorAll('*').forEach(e=>{if(e.__rv||!isRv(e))return;for(let p=e.parentElement;p;p=p.parentElement)if(p.__rv)return;e.__rv=1;if(e.__lg)e.style.setProperty('transition','none','important');const f=getComputedStyle(e).filter;e.style.setProperty('filter',RV+(f&&f!=='none'&&!/invert/.test(f)?' '+f:''),'important');});};
+  root.querySelectorAll('*').forEach(e=>{if(e.__rv||!isRv(e))return;for(let p=e.parentElement;p;p=p.parentElement)if(p.__rv)return;e.__rv=1;if(e.__lg)e.style.setProperty('transition','none','important');const f=(getComputedStyle(e).filter||'').replace(/blur\([^)]*\)/g,'').trim();e.style.setProperty('filter',RV+(f&&f!=='none'&&!/invert/.test(f)?' '+f:''),'important');});};
  const run=()=>fix(document.getElementById('stage')||document.body);
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',run);else setTimeout(run,0);addEventListener('load',run);
  new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){const p=n.parentElement||n;if(p.closest('[data-x]'))continue;fix(p);}}).observe(document.documentElement,{childList:true,subtree:true});

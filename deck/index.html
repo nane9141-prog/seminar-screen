@@ -789,7 +789,7 @@ st.style.transformOrigin='50% 50%';addEventListener('resize',fit);fit();
 const S=[...document.querySelectorAll('.s')],kn=document.getElementById('kn'),pg=document.getElementById('pg');
 let i=-1,K=null,kReady=null;
 const s4=()=>{try{return kn.contentWindow.S4||null;}catch(e){return null;}};
-const loadK=()=>kReady||(kReady=new Promise(r=>{kn.onload=()=>{const t=setInterval(()=>{if(s4()){clearInterval(t);r();}},50);};kn.src='../session4.html?embed=1&a=16x9&lt=1';}));
+const loadK=()=>kReady||(kReady=new Promise(r=>{kn.onload=()=>{const t=setInterval(()=>{if(s4()){clearInterval(t);r();}},50);};kn.src='../session4.html?embed=1&a=16x9&lt=1&dk=1';}));
 async function show(n,back){n=Math.max(0,Math.min(S.length-1,n));const s=S[n];
   S.forEach(x=>x.classList.toggle('on',x===s));i=n;
   pg.innerHTML=n===0?'':`<b>${n+1}</b> / ${S.length}`;
