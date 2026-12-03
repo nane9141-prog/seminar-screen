@@ -120,20 +120,27 @@ table.t .c{text-align:center}
 #S05 tr.hl td:nth-child(2){color:var(--blue)}
 #S05 tr.g td{border-top:2px solid var(--line2)}
 
-/* 6 흐름 */
-#S06 .ph{position:absolute;top:300px;font-size:22px;font-weight:700;color:var(--mut)}
-#S06 .bx{position:absolute;height:64px;border-radius:12px;border:2px solid var(--line2);background:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:600;white-space:nowrap}
-#S06 .bx.v{border-color:var(--card);background:var(--card)}
-#S06 .bx.new{border-color:var(--blue);background:var(--blue);color:#fff}
-#S06 .bx.nw2{border-color:var(--blue);color:var(--blue);background:#eef7fd}
-#S06 svg{position:absolute;inset:0;width:1920px;height:1080px}
-#S06 .tag{position:absolute;font-size:17px;font-weight:700;color:var(--blue);letter-spacing:.06em}
+/* 6 흐름 — 단계 3칸(사전준비 · 사전투표 · 본주주총회) */
+#S06 .pn{position:absolute;top:300px;bottom:96px;border-radius:24px;background:var(--card)}
+#S06 .pn.p3{background:#eaf4fb}
+#S06 .pn .hd{position:absolute;left:32px;top:28px;display:flex;align-items:center;gap:14px}
+#S06 .pn .hd i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+#S06 .pn.p3 .hd i{background:var(--blue)}
+#S06 .pn .hd b{font-size:30px;font-weight:750}
+#S06 .bx{position:absolute;height:72px;border-radius:14px;border:2px solid var(--line2);background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:650;white-space:nowrap}
+#S06 .bx.v{height:64px;border:0;font-weight:600}
+#S06 .bx.new{border-color:var(--blue);background:var(--blue);color:#fff;font-weight:750}
+#S06 .bx.nw2{border-color:var(--blue);color:var(--blue)}
+#S06 svg{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none}
+#S06 .bx{z-index:2}
+#S06 .tag{position:absolute;font-size:18px;font-weight:700;color:var(--mut)}
+#S06 .tag.n{color:var(--blue)}
 
 /* 7 주주 */
 #S07 .cir{position:absolute;left:104px;right:104px;top:286px;display:flex;justify-content:space-between}
-#S07 .cir div{width:210px;height:210px;border-radius:50%;border:2px solid var(--line2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:23px;font-weight:650;line-height:1.35;background:#fff}
+#S07 .cir div{width:210px;height:210px;border-radius:50%;border:0;background:var(--card)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:23px;font-weight:650;line-height:1.35;background:#fff}
 #S07 .cir div small{display:block;font-size:17px;color:var(--mut);font-weight:500}
-#S07 .cir div.hl{border-color:var(--blue);color:var(--blue)}
+
 #S07 img.pp{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:560px}
 #S07 .fade{position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,#fff)}
 
@@ -446,30 +453,35 @@ body.mv #hint{opacity:1}
   <p class="eb">의결권과 주주총회</p>
   <h2>상장기업 : <em>New Mandate</em></h2>
   <p class="lead">전자주주총회라는 <b>주주총회의 새로운 방식(포맷)</b> 추가</p>
-  <svg viewBox="0 0 1920 1080"><defs><marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5 0 10z" fill="#7c8696"/></marker><marker id="m6b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5 0 10z" fill="#0081cc"/></marker></defs>
-    <g stroke="#7c8696" stroke-width="2" fill="none">
-      <path d="M324 720H362" marker-end="url(#m6)"/><path d="M584 720H622" marker-end="url(#m6)"/>
-      <path d="M844 720H900V420H945" /><path d="M900 504H945"/><path d="M900 588H945"/><path d="M900 672H945"/><path d="M900 756H945"/><path d="M900 840H945"/>
-      <path d="M1215 420H1270V840H1215"/><path d="M1215 504H1270"/><path d="M1215 588H1270"/><path d="M1215 672H1270"/><path d="M1215 756H1270"/>
-      <path d="M1270 504H1514" marker-end="url(#m6)"/>
+  <div class="pn" style="left:104px;width:440px"><div class="hd"><i>1</i><b>사전준비</b></div></div>
+  <div class="pn" style="left:584px;width:620px"><div class="hd"><i>2</i><b>사전투표</b></div></div>
+  <div class="pn p3" style="left:1244px;width:572px"><div class="hd"><i>3</i><b>본주주총회</b></div></div>
+  <svg viewBox="0 0 1920 1080"><defs><marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5 0 10z" fill="#3f4a5a"/></marker><marker id="m6b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5 0 10z" fill="#0081cc"/></marker></defs>
+    <g stroke="#3f4a5a" stroke-width="2.2" fill="none">
+      <path d="M324 544V606" marker-end="url(#m6)"/><path d="M324 684V746" marker-end="url(#m6)"/>
+      <path d="M504 786H652"/><path d="M652 476V888"/>
+      <path d="M652 476H684"/><path d="M652 560H684"/><path d="M652 644H684"/><path d="M652 728H684"/><path d="M652 812H684"/><path d="M652 896H684"/>
+      <path d="M1104 476H1136"/><path d="M1104 560H1136"/><path d="M1104 644H1136"/><path d="M1104 728H1136"/><path d="M1104 812H1136"/><path d="M1104 896H1136"/>
+      <path d="M1136 476V896"/>
+      <path d="M1136 556H1300" marker-end="url(#m6)"/>
     </g>
-    <path d="M1270 720H1330" stroke="#0081cc" stroke-width="2.5" fill="none" marker-end="url(#m6b)"/>
-    <path d="M1550 720H1574" stroke="#0081cc" stroke-width="2.5" fill="none" marker-end="url(#m6b)"/>
+    <path d="M1136 796H1300" stroke="#0081cc" stroke-width="2.6" fill="none" marker-end="url(#m6b)"/>
+    <path d="M1490 796H1532" stroke="#0081cc" stroke-width="2.6" fill="none" marker-end="url(#m6b)"/>
   </svg>
-  <p class="ph" style="left:104px">사전준비</p><p class="ph" style="left:945px">사전투표</p><p class="ph" style="left:1580px">본주주총회</p>
-  <div class="bx" style="left:104px;top:688px;width:220px">주주명부</div>
-  <div class="bx" style="left:364px;top:688px;width:220px">주총의안</div>
-  <div class="bx" style="left:624px;top:688px;width:220px">소집결의 / 공고</div>
-  <div class="bx v" style="left:945px;top:388px;width:270px">전자투표</div>
-  <div class="bx v" style="left:945px;top:472px;width:270px">전자위임장</div>
-  <div class="bx v" style="left:945px;top:556px;width:270px">서면투표</div>
-  <div class="bx v" style="left:945px;top:640px;width:270px">서면위임장 (자사 / 대행)</div>
-  <div class="bx v" style="left:945px;top:724px;width:270px">서면위임장 (자사 외)</div>
-  <div class="bx v" style="left:945px;top:808px;width:270px">외국인 의결권 행사내역</div>
-  <div class="bx" style="left:1518px;top:472px;width:298px">일반주주총회</div>
-  <div class="bx nw2" style="left:1334px;top:688px;width:216px">사전신청</div>
-  <div class="bx new" style="left:1578px;top:688px;width:238px">전자주주총회</div>
-  <span class="tag" style="left:1578px;top:652px">NEW · 2027</span>
+  <div class="bx" style="left:144px;top:470px;width:360px">주주명부</div>
+  <div class="bx" style="left:144px;top:610px;width:360px">주총의안</div>
+  <div class="bx" style="left:144px;top:750px;width:360px">소집결의 / 공고</div>
+  <div class="bx v" style="left:684px;top:444px;width:420px">전자투표</div>
+  <div class="bx v" style="left:684px;top:528px;width:420px">전자위임장</div>
+  <div class="bx v" style="left:684px;top:612px;width:420px">서면투표</div>
+  <div class="bx v" style="left:684px;top:696px;width:420px">서면위임장 (자사 / 대행)</div>
+  <div class="bx v" style="left:684px;top:780px;width:420px">서면위임장 (자사 외)</div>
+  <div class="bx v" style="left:684px;top:864px;width:420px">외국인 의결권 행사내역</div>
+  <span class="tag" style="left:1304px;top:484px">기존</span>
+  <div class="bx" style="left:1304px;top:520px;width:472px">일반주주총회</div>
+  <span class="tag n" style="left:1304px;top:724px">NEW · 2027. 1. 1. 시행</span>
+  <div class="bx nw2" style="left:1304px;top:760px;width:186px">사전신청</div>
+  <div class="bx new" style="left:1536px;top:760px;width:240px">전자주주총회</div>
 </section>
 
 <!-- 7 -->
@@ -478,7 +490,7 @@ body.mv #hint{opacity:1}
   <h2>주주 : <em>Power of Equity</em>의 시대</h2>
   <p class="lead">한 표, 한 표가 중요하고, <b>의결권이 어느 때보다 힘 있는 시대</b> 도래</p>
   <div class="cir" style="top:300px">
-    <div>행동주의<br>펀드</div><div>소액주주<br>연대</div><div class="hl">경영권<br>분쟁</div><div>스튜어드십<br>코드</div><div><span>대법원 판결</span><small>이사보수한도</small></div><div><span>중복상장</span><small>주주동의</small></div><div><span>우리사주조합</span><small>임직원</small></div>
+    <div>행동주의<br>펀드</div><div>소액주주<br>연대</div><div>경영권<br>분쟁</div><div>스튜어드십<br>코드</div><div><span>대법원 판결</span><small>이사보수한도</small></div><div><span>중복상장</span><small>주주동의</small></div><div><span>우리사주조합</span><small>임직원</small></div>
   </div>
   <img class="pp" src="img/people.webp" alt="">
   <div class="fade"></div>
