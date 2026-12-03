@@ -89,32 +89,36 @@ table.t .c{text-align:center}
 #S03 .row li{position:relative;padding-left:12px}
 #S03 .row li:before{content:"";position:absolute;left:0;top:.7em;width:4px;height:4px;border-radius:50%;background:var(--mut)}
 
-/* 4 생태계 */
+/* 4 생태계 — 원본 구성(위 시장 · 당국, 아래 상장기업 ↔ 주주 · 투자자, 가운데 IR & SR) */
 #S04 svg.ar{position:absolute;inset:0;width:1920px;height:1080px}
-#S04 .nd{position:absolute;width:470px;border-radius:24px;background:var(--card);text-align:center;padding:26px 24px 28px}
-#S04 .nd .tg{display:inline-block;padding:6px 18px;border-radius:18px;background:var(--ink);color:#fff;font-size:20px;font-weight:600}
-#S04 .nd h4{margin-top:16px;font-size:36px;font-weight:750;letter-spacing:-.02em}
-#S04 .nd .k{font-size:20px;color:var(--mut);margin-top:4px}
-#S04 .nd .tx{margin-top:14px;font-size:18.5px;color:var(--sub);line-height:1.5}
-#S04 .nd.top{left:725px;top:280px;background:var(--card2)}
+#S04 .nd{position:absolute;border-radius:22px;background:var(--card);text-align:center;padding:44px 28px 30px}
+#S04 .nd .tg{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:7px 22px;border-radius:20px;background:var(--ink);color:#fff;font-size:21px;font-weight:650;white-space:nowrap}
+#S04 .nd h4{font-size:38px;font-weight:750;letter-spacing:-.02em}
+#S04 .nd .k{font-size:21px;color:var(--mut);margin-top:6px}
+#S04 .nd .tx{margin-top:18px;font-size:20px;color:var(--sub);line-height:1.55}
+#S04 .nd.top{left:690px;top:312px;width:540px;height:168px;background:var(--card2)}
 #S04 .nd.top h4{color:var(--blue)}
-#S04 .nd.l{left:190px;top:640px}
-#S04 .nd.r{left:1260px;top:640px}
-#S04 .ctr{position:absolute;left:660px;width:600px;top:590px;text-align:center;font-size:23px;font-weight:650;color:var(--ink);line-height:1.45}
-#S04 .ir{position:absolute;left:660px;width:600px;top:752px;text-align:center}
-#S04 .ir b{display:inline-block;padding:10px 30px;border-radius:26px;background:var(--grad);color:#fff;font-size:28px;font-weight:750;letter-spacing:.02em}
-#S04 .lb{position:absolute;font-size:19px;color:var(--sub);text-align:center;line-height:1.4;font-weight:600}
-#S04 .sub2{position:absolute;top:916px;font-size:17px;color:var(--mut);text-align:center;width:400px;line-height:1.45}
+#S04 .nd.l{left:190px;top:640px;width:560px;height:236px}
+#S04 .nd.r{left:1170px;top:640px;width:560px;height:236px}
+#S04 .ctr{position:absolute;left:760px;width:400px;top:560px;text-align:center;font-size:24px;font-weight:700;color:var(--ink);line-height:1.45}
+#S04 .irsr{position:absolute;left:750px;width:420px;top:712px;text-align:center;font-size:30px;font-weight:800;letter-spacing:.02em;color:var(--blue)}
+#S04 .lb{position:absolute;font-size:20px;color:var(--sub);text-align:center;line-height:1.4;font-weight:600}
+#S04 .cap{position:absolute;top:900px;width:560px;font-size:20px;color:var(--sub);text-align:center;line-height:1.5}
 
 /* 5 표 */
+#S05 table.t{table-layout:fixed;font-size:20px}
+#S05 table.t th{padding:14px 18px;font-size:19px}
+#S05 table.t td{padding:19px 18px;line-height:1.45}
+#S05 table.t th:nth-child(1){width:88px}#S05 table.t th:nth-child(2){width:430px}#S05 table.t th:nth-child(4),#S05 table.t th:nth-child(5){width:150px}#S05 table.t th:nth-child(6){width:120px}
 #S05 table.t td:nth-child(1){font-weight:700;color:var(--blue);white-space:nowrap}
-#S05 table.t td:nth-child(2){font-weight:650;width:400px}
-#S05 table.t td:nth-child(3){color:var(--sub);font-size:18px;line-height:1.45}
-#S05 table.t td:nth-child(4),#S05 table.t td:nth-child(5){white-space:nowrap;font-size:18px;color:var(--sub);text-align:center}
-#S05 .ox{display:inline-flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+#S05 table.t td:nth-child(2){font-weight:650}
+#S05 table.t td:nth-child(3){color:var(--sub);font-size:19px}
+#S05 table.t td:nth-child(4),#S05 table.t td:nth-child(5){white-space:nowrap;font-size:19px;color:var(--sub);text-align:center;font-variant-numeric:tabular-nums}
+#S05 .ox{display:inline-flex;width:36px;height:36px;border-radius:50%;align-items:center;justify-content:center;font-weight:700;font-size:18px}
 #S05 .ox.o{background:var(--blue);color:#fff}#S05 .ox.x{background:var(--card);color:var(--mut)}
 #S05 tr.hl td{background:#eef7fd}
 #S05 tr.hl td:nth-child(2){color:var(--blue)}
+#S05 tr.g td{border-top:2px solid var(--line2)}
 
 /* 6 흐름 */
 #S06 .ph{position:absolute;top:300px;font-size:22px;font-weight:700;color:var(--mut)}
@@ -400,20 +404,20 @@ body.mv #hint{opacity:1}
   <p class="eb">자본시장의 대변혁, 그리고 IR과 SR</p>
   <h2>대전환이 촉발한 생태계의 변화</h2>
   <p class="lead">기업가치 및 주주가치가 <b>‘소통과 신뢰’</b>로 결정되는 시대</p>
-  <svg class="ar" viewBox="0 0 1920 1080"><defs><marker id="m4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#0d1420"/></marker></defs>
-    <path d="M770 470 L520 630" stroke="#0d1420" stroke-width="2.2" fill="none" marker-end="url(#m4)"/>
-    <path d="M1150 470 L1400 630" stroke="#0d1420" stroke-width="2.2" fill="none" marker-end="url(#m4)"/>
-    <path d="M675 790 L1245 790" stroke="#0081cc" stroke-width="2.2" fill="none" stroke-dasharray="0" marker-start="url(#m4)" marker-end="url(#m4)" style="opacity:0"/>
+  <svg class="ar" viewBox="0 0 1920 1080"><defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#0d1420"/></marker><marker id="m4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#0081cc"/></marker></defs>
+    <path d="M720 482 L600 626" stroke="#0d1420" stroke-width="2.4" fill="none" marker-end="url(#m4)"/>
+    <path d="M1200 482 L1320 626" stroke="#0d1420" stroke-width="2.4" fill="none" marker-end="url(#m4)"/>
+    <path d="M766 772 L1154 772" stroke="#0081cc" stroke-width="2.6" fill="none" marker-start="url(#m4b)" marker-end="url(#m4b)"/>
   </svg>
-  <div class="lb" style="left:470px;top:520px">책임 및<br>의무 강화</div>
-  <div class="lb" style="left:1360px;top:520px">권리보호<br>강화</div>
   <div class="nd top"><span class="tg">시장 · 당국</span><h4>Korea Premium</h4><p class="k">제도적 기반 마련</p></div>
+  <p class="lb" style="left:540px;top:510px">책임 및<br>의무 강화</p>
+  <p class="lb" style="left:1300px;top:510px">권리보호<br>강화</p>
   <p class="ctr">기업가치와 주주 신뢰를 높이는<br>소통의 중요성 확대</p>
   <div class="nd l"><span class="tg">상장기업</span><h4>New Mandate</h4><p class="k">새로운 의무</p><p class="tx">이사 충실의무 · 주주환원 · 밸류업<br>· 전자주총 · 집중투표제</p></div>
   <div class="nd r"><span class="tg">주주 · 투자자</span><h4>Power of Equity</h4><p class="k">의결권의 힘 부상</p><p class="tx">스튜어드십코드 · 행동주의 · 소액주주연대<br>· 적극적 의결권 행사 · 총 주주 1억 시대</p></div>
-  <div class="ir"><b>⟵ IR &amp; SR ⟶</b></div>
-  <p class="sub2" style="left:225px">기업가치 제고 및<br>합리적인 거버넌스 실천</p>
-  <p class="sub2" style="left:1295px">투명성 · 신뢰를 바탕으로 한<br>투자 및 주주권 행사</p>
+  <p class="irsr">IR &amp; SR</p>
+  <p class="cap" style="left:190px">기업가치 제고 및<br>합리적인 거버넌스 실천</p>
+  <p class="cap" style="left:1170px">투명성 · 신뢰를 바탕으로 한<br>투자 및 주주권 행사</p>
 </section>
 
 <!-- 5 -->
@@ -421,17 +425,17 @@ body.mv #hint{opacity:1}
   <p class="eb">자본시장의 대변혁, 그리고 IR과 SR</p>
   <h2>상장기업 : <em>New Mandate</em></h2>
   <p class="lead"><b>상법 1, 2, 3차 개정은 사실상 주주총회 제도 개정</b> — 주요 내용이 주총 의안 · 의결권 · 운영 절차에 영향을 미칩니다.</p>
-  <div class="body" style="top:290px">
+  <div class="body" style="top:300px">
   <table class="t">
-    <thead><tr><th>구분</th><th>개정사항</th><th>주요 내용</th><th class="c">공포일</th><th class="c">시행일</th><th class="c">주총 연관</th></tr></thead>
+    <thead><tr><th>구분</th><th>개정사항</th><th>주요 내용</th><th style="text-align:center">공포일</th><th style="text-align:center">시행일</th><th class="c">주총 연관</th></tr></thead>
     <tbody>
     <tr><td>1차</td><td>이사의 주주에 대한 충실의무 확대</td><td>충실의무 대상을 회사 및 주주로 확대하고, 총주주의 이익 보호 · 공평대우 의무 명문화</td><td>2025.7.22.</td><td>2025.7.22.</td><td class="c"><span class="ox x">X</span></td></tr>
     <tr><td>1차</td><td>사외이사 명칭 변경 및 의무선임 비율 확대</td><td>사외이사를 독립이사로 변경하고, 일반 상장회사의 의무선임 비율을 1/4 → 1/3로 확대</td><td>2025.7.22.</td><td>2026.7.23.</td><td class="c"><span class="ox o">O</span></td></tr>
     <tr><td>1차</td><td>감사위원 선임 · 해임 시 합산 3% 의결권 제한 확대</td><td>독립이사인 감사위원의 선임 · 해임에도 최대주주 · 특수관계인 등 합산 3% 제한 적용</td><td>2025.7.22.</td><td>2026.7.23.</td><td class="c"><span class="ox o">O</span></td></tr>
     <tr class="hl"><td>1차</td><td>전자주주총회 제도 도입 및 의무화</td><td>현장 · 온라인 병행 전자주총 제도 도입, 일정 규모 이상 상장회사 의무화 및 전자적 참여 · 운영 절차 정비</td><td>2025.7.22.</td><td>2027.1.1.</td><td class="c"><span class="ox o">O</span></td></tr>
-    <tr><td>2차</td><td>대규모 상장회사 집중투표제 배제 금지</td><td>자산총액 2조원 이상 상장회사의 정관상 집중투표 배제 금지</td><td>2025.9.9.</td><td>2026.9.10.</td><td class="c"><span class="ox o">O</span></td></tr>
+    <tr class="g"><td>2차</td><td>대규모 상장회사 집중투표제 배제 금지</td><td>자산총액 2조원 이상 상장회사의 정관상 집중투표 배제 금지</td><td>2025.9.9.</td><td>2026.9.10.</td><td class="c"><span class="ox o">O</span></td></tr>
     <tr><td>2차</td><td>감사위원 분리선출 확대</td><td>다른 이사와 분리하여 선출하는 감사위원이 되는 이사를 1명 → 2명으로 확대</td><td>2025.9.9.</td><td>2026.9.10.</td><td class="c"><span class="ox o">O</span></td></tr>
-    <tr><td>3차</td><td>자기주식의 원칙적 소각 의무화</td><td>취득한 자기주식을 원칙적으로 1년 이내 소각하도록 하고, 기존 보유분에도 경과조치를 두어 적용</td><td>2026.3.6.</td><td>2026.3.6.</td><td class="c"><span class="ox x">X</span></td></tr>
+    <tr class="g"><td>3차</td><td>자기주식의 원칙적 소각 의무화</td><td>취득한 자기주식을 원칙적으로 1년 이내 소각하도록 하고, 기존 보유분에도 경과조치를 두어 적용</td><td>2026.3.6.</td><td>2026.3.6.</td><td class="c"><span class="ox x">X</span></td></tr>
     <tr><td>3차</td><td>자기주식 보유 · 처분 제도 개편 및 주총 승인 강화</td><td>예외적 보유 · 처분에 매년 주총 승인을 요구하고, 정관 근거 · 처분절차 · 자기주식 활용 규율 정비</td><td>2026.3.6.</td><td>2026.3.6.</td><td class="c"><span class="ox o">O</span></td></tr>
     </tbody>
   </table></div>
