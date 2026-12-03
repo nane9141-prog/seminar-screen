@@ -3700,6 +3700,17 @@ html.dk #K19k .tp i{position:relative}
 html.dk #K19k .tp i::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:#5d6b7a;opacity:0}
 html.dk body .s.cur#K19k .tp i::after{animation:k19R 2.4s ease-out calc(1.4s + var(--k)*.45s) infinite}
 @keyframes k19R{0%{transform:scale(1);opacity:.5}80%,100%{transform:scale(3);opacity:0}}
+html.dk #K21 .gp{top:230px!important;height:1360px!important}
+html.dk #K21 .cd{top:500px!important;height:1000px!important}
+html.dk #K21 .gp p{left:60px!important;top:64px!important;padding:22px 44px;border-radius:999px;font:700 60px/1 "Pretendard Variable"!important;color:#000!important;-webkit-text-fill-color:#000}
+html.dk #K21 .gp.ga p{background:#0a6fb4}
+html.dk #K21 .gp.gb p{background:#0a8f8c}
+html.dk #K22s .nl.two{align-items:center!important}html.dk #K22s .nl.two i{margin-top:0!important}
+html.dk #K22s svg.ln .b{stroke:rgba(242,245,250,.26)!important;stroke-width:3!important}
+html.dk #K22s svg.ln .m{stroke:#5d6b7a!important;stroke-width:3!important;stroke-dasharray:14 22!important}
+html.dk #K22s svg.ln path{marker-start:none!important;marker-end:none!important}
+html.dk .s.cur#K22s svg.ln .m{animation:k22F .4s ease calc(var(--d) + .9s) both,k22M36 1.4s linear calc(var(--d) + .9s) infinite!important}
+@keyframes k22M36{to{stroke-dashoffset:-36}}
 html.dk .sp2 .rp{overflow:visible!important}
 html.dk body #K19k .top{text-align:left!important}
 html.dk body #K19k .top .k19lg{justify-content:flex-start!important}
@@ -3734,10 +3745,11 @@ html.dk #K28d .k28f i{font-size:130px!important;margin-bottom:24px!important}htm
 html.dk #K28d .k28f li{padding-top:56px!important}
 html.dk.lt #K19k .cd{background:#000!important}html.dk.lt #K19k .cd::before{opacity:.5}html.dk #K19k .kcg{grid-auto-rows:400px!important}html.dk body #K19k .kct{top:1500px!important}html.dk body #K19k .kcf{top:1580px!important}html.dk #K19k .cd li{font-size:34px!important}html.dk #K19k .cd ul{gap:20px!important}
 html.dk #K21 .cd.ph i{opacity:1!important}html.dk #K21 .cd.ph::after{background:linear-gradient(180deg,rgba(12,18,26,0) 38%,rgba(12,18,26,.88) 74%)!important}
-html.dk.lt #K21 .cd:not(.ph){background:#000!important;box-shadow:inset 0 0 0 2px rgba(242,245,250,.16),0 20px 50px rgba(255,255,255,.07)!important}
+html.dk.lt #K21 .cd:not(.ph){background:#000!important;box-shadow:0 20px 50px rgba(255,255,255,.06)!important}
 html.dk .s.cur#K21[data-step="0"] .k21t{animation:k21T0d .6s ease both}html.dk .s.cur#K21[data-step="1"] .k21t{animation:k21T1d .75s cubic-bezier(.6,0,.2,1) both}
 @keyframes k21T0d{from{opacity:0;transform:translateY(728px) scale(1.3)}to{opacity:1;transform:translateY(728px) scale(1.3)}}
 @keyframes k21T1d{from{opacity:1;transform:translateY(728px) scale(1.3)}to{opacity:1;transform:none}}`;document.head.append(st);
+ {const sv=document.querySelector('#K22s svg.ln');if(sv)sv.querySelectorAll('path[d]').forEach(p=>{let d=p.getAttribute('d');d=d.replace(/H(556|956|1826|2256|2676|3096|3756)$/,(m,x)=>'H'+(+x+4)).replace(/V556$/,'V560').replace(/V1016$/,'V1020');p.setAttribute('d',d);});}
  /* 12/03 덱 30p(K22s): 도식 세로로 넓힘 — 위치·상자 높이만 늘리고 글자 크기는 그대로 */
  {const d=document.querySelector('#K22s .sysd');if(d){const f=1.24,c=880;d.querySelectorAll(':scope>[style*="top:"]').forEach(e=>{const t=parseFloat(e.style.top);if(isNaN(t))return;e.style.top=(c+(t-c)*f)+'px';const h=parseFloat(e.style.height);if(!isNaN(h)&&!e.classList.contains('hd'))e.style.height=(h*f)+'px';});
   const sv=d.querySelector('svg.ln');if(sv){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('transform',`translate(0 ${c}) scale(1 ${f}) translate(0 ${-c})`);[...sv.children].forEach(n=>{if(n.tagName.toLowerCase()!=='defs')g.appendChild(n);});sv.appendChild(g);}}}
