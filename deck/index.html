@@ -958,7 +958,7 @@ st.style.transformOrigin='50% 50%';addEventListener('resize',fit);fit();
 
 /* 진행 */
 const S=[...document.querySelectorAll('.s')],kn=document.getElementById('kn'),pg=document.getElementById('pg');
-let i=-1,K=null,kReady=null;
+let i=-1,K=null,kReady=null,showTok=0;
 const s4=()=>{try{return kn.contentWindow.S4||null;}catch(e){return null;}};
 const loadK=()=>kReady||(kReady=new Promise(r=>{kn.onload=()=>{const t=setInterval(()=>{if(s4()){clearInterval(t);r();}},50);};kn.src='../session4.html?embed=1&a=16x9&lt=1&dk=1';}));
 /* 12/03 모바일 속도: 이미지는 지금 장 앞뒤만, 세션4 장은 가까워졌을 때 불러옴 */
@@ -968,8 +968,12 @@ async function show(n,back){n=Math.max(0,Math.min(S.length-1,n));const s=S[n];wa
   {const f=document.querySelector('#S01 .fs');if(f&&f.contentWindow)f.contentWindow.postMessage(n===0?'play':'pause','*');}
   pg.innerHTML=n===0?'':`<b>${n+1}</b> / ${S.length}`;
   history.replaceState(null,'','#'+(n+1));
-  if(s.dataset.k){await loadK();const a=s4();if(!a)return;try{kn.contentWindow.S4LT&&kn.contentWindow.S4LT(!s.dataset.dark);}catch(e){}kn.style.background=s.dataset.dark?'#000':'transparent';pg.classList.toggle('dk',!!s.dataset.dark);const j=a.find(s.dataset.k);a.enter(j,0);if(back){const m=a.steps;if(m)a.enter(j,m);}kn.classList.add('on');}
-  else{kn.classList.remove('on');pg.classList.remove('dk');const a=s4();if(a)try{kn.contentWindow.document.querySelectorAll('video').forEach(v=>v.pause());}catch(e){}}}
+  if(s.dataset.k){const tk=++showTok,wasK=kn.classList.contains('on'),dark=!!s.dataset.dark,wasDark=kn.dataset.dark==='1';await loadK();const a=s4();if(!a||tk!==showTok)return;
+    /* 12/03 전환: 세션4 장끼리는 안에서 자연스럽게 넘기고(잘림 없이), 다크↔화이트가 바뀔 때만 잠깐 사라졌다 나타남 */
+    if(wasK&&dark!==wasDark){kn.classList.remove('on');await new Promise(r=>setTimeout(r,320));if(tk!==showTok)return;}
+    try{kn.contentWindow.S4LT&&kn.contentWindow.S4LT(!dark);}catch(e){}kn.style.background=dark?'#000':'transparent';pg.classList.toggle('dk',dark);kn.dataset.dark=dark?'1':'';
+    const j=a.find(s.dataset.k);if(wasK&&dark===wasDark)a.go(j,0);else a.enter(j,0);if(back){const m=a.steps;if(m)a.go(j,m);}kn.classList.add('on');}
+  else{++showTok;kn.classList.remove('on');pg.classList.remove('dk');const a=s4();if(a)try{kn.contentWindow.document.querySelectorAll('video').forEach(v=>v.pause());}catch(e){}}}
 /* 12/03 41p(K27): 사진 단계에서 페이지 번호 흰색 */
 setInterval(()=>{const s=S[i];if(!s||s.dataset.k!=='K27'){pg.classList.remove('wh');return;}const a=s4();pg.classList.toggle('wh',!!(a&&a.step>=1));},250);
 function next(){const s=S[i];if(s&&s.dataset.k){const a=s4();if(a&&a.step<a.steps){a.next();return;}}if(i<S.length-1)show(i+1);}
