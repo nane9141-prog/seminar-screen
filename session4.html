@@ -3611,6 +3611,18 @@ const stage=document.getElementById('stage'),slides=[...document.querySelectorAl
 let idx=0,step=0,busy=false,HARD=false;
 const Q=new URLSearchParams(location.search);if(Q.has('lite'))document.body.classList.add('lite');
 const EMB=Q.has('embed')&&parent!==window;if(EMB)document.documentElement.classList.add('embed');
+/* 12/03 화이트 버전(?lt=1): 화면 전체 반전 + 사진 · 영상 · 휴대폰 화면 · 원본 로고만 되돌림, Data Stream 배경 숨김 */
+const LT=Q.has('lt');
+if(LT){document.documentElement.classList.add('lt');
+ const LOGO={'kism-white.svg':'kism.svg','kosmos-white.png':'kosmos.svg','kosmos-color.svg':'kosmos.svg','kosmos-admin-white.svg':'kosmos-admin.svg','kosmos-club-white.svg':'kosmos-club.svg'};
+ const RV='invert(1) hue-rotate(180deg)';
+ const isRv=e=>{if(e.__lg||e.matches('#K02 .bw .bc,.ph .sc'))return true;const t=e.tagName;if(t==='VIDEO')return true;if(t==='IMG')return !e.classList.contains('inv')&&/\.(webp|jpe?g)(\?|$)/i.test(e.getAttribute('src')||'');if(t==='IFRAME'||t==='CANVAS'||t==='svg'||t==='SCRIPT'||t==='STYLE')return false;const bg=e.style.backgroundImage||getComputedStyle(e).backgroundImage;return /url\(.*\.(webp|jpe?g|png)/i.test(bg);};
+ const fix=root=>{root.querySelectorAll('img').forEach(i=>{const a=i.getAttribute('src')||'',k=Object.keys(LOGO).find(k=>a.split('?')[0].endsWith(k));if(k&&!i.__lg){i.__lg=1;i.src='assets/s4/orig/'+LOGO[k];}});
+  root.querySelectorAll('*').forEach(e=>{if(e.__rv||!isRv(e))return;for(let p=e.parentElement;p;p=p.parentElement)if(p.__rv)return;e.__rv=1;if(e.__lg)e.style.setProperty('transition','none','important');const f=getComputedStyle(e).filter;e.style.setProperty('filter',RV+(f&&f!=='none'&&!/invert/.test(f)?' '+f:''),'important');});};
+ const run=()=>fix(document.getElementById('stage')||document.body);
+ if(document.readyState==='loading')addEventListener('DOMContentLoaded',run);else setTimeout(run,0);addEventListener('load',run);
+ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){const p=n.parentElement||n;if(p.closest('[data-x]'))continue;fix(p);}}).observe(document.documentElement,{childList:true,subtree:true});
+ const st=document.createElement('style');st.textContent='html.lt{filter:invert(1) hue-rotate(180deg)}html.lt #c{display:none!important}html.lt #K29 .plate{background:#000!important}html.lt:not(.embed),html.lt:not(.embed) body,html.lt:not(.embed) .stage{background:#000}';document.head.append(st);}
 const up=m=>{if(EMB)parent.postMessage(m,'*');};
 {const f=document.getElementById('c');if(EMB)f.remove();else f.src=f.dataset.src;}
 /* K31: 로고 파일이 있는 종목코드만 이름 대신 로고(흰색 단색)로 */
@@ -3830,7 +3842,10 @@ addEventListener('keydown',e=>{const k=e.key;
 let it=0;addEventListener('mousemove',()=>{document.body.classList.remove('idle');clearTimeout(it);it=setTimeout(()=>document.body.classList.add('idle'),2500);});
 /* 시작: 주소 뒤 #K05 처럼 장 번호 */
 const h=location.hash.slice(1),hi=slides.findIndex(s=>s.id===h);
-slides[0].classList.add('cur');window.S4={go,next,prev,get i(){return idx},get step(){return step}};
+slides[0].classList.add('cur');window.S4={go,next,prev,get i(){return idx},get step(){return step},
+ /* 12/03 16:9 발표자료(deck)용: 장 찾기 · 단계 수 · 바로 들어가기 */
+ find:id=>slides.findIndex(x=>x.id===id),get steps(){return steps(slides[idx])},
+ enter(n,st){slides.forEach(x=>x.classList.remove('cur','in','out','zout'));idx=n===0?1:0;HARD=true;go(n,st||0);HARD=false;}};
 document.fonts.ready.then(()=>{go(hi>0?hi:0);up({s4:'ready'});});
 })();
 

@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>전자주총 실무 관리 · IR큐더스</title>
+<style>
+@font-face{font-family:"Pretendard Variable";src:url(../assets/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-display:block}
+:root{
+  --bg:#fff;--ink:#0d1420;--sub:#3f4a5a;--mut:#7c8696;--line:#e3e8ef;--line2:#cfd6e0;
+  --card:#f4f6f9;--card2:#eaf3fa;--blue:#0081cc;--teal:#00ada9;--navy:#0c1a2e;--red:#e0464b;--amber:#e8930c;
+  --grad:linear-gradient(90deg,#0081cc,#00ada9);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#e9edf2;overflow:hidden}
+body{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;color:var(--ink);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden;box-shadow:0 10px 40px rgba(12,26,46,.12)}
+.s{position:absolute;inset:0;padding:84px 104px 96px;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.s.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.s.k{padding:0}
+#kn{position:absolute;left:0;top:0;width:3200px;height:1800px;border:0;transform:scale(.6);transform-origin:0 0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .45s;background:transparent}
+#kn.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.pg{position:absolute;right:56px;bottom:30px;font-size:18px;color:var(--mut);font-variant-numeric:tabular-nums;z-index:5}
+.pg b{color:var(--ink);font-weight:600}
+.brand{position:absolute;left:104px;bottom:42px;font-size:17px;font-weight:700;letter-spacing:.12em;color:var(--mut);z-index:5}
+
+/* 머리말 */
+.eb{font-size:22px;font-weight:500;color:var(--mut);margin-bottom:14px}
+h2{font-size:54px;font-weight:700;line-height:1.22;letter-spacing:-.025em}
+h2 em{font-style:normal;color:var(--blue)}
+.lead{margin-top:16px;font-size:27px;line-height:1.5;color:var(--sub);font-weight:450}
+.lead b{color:var(--ink);font-weight:650}
+.body{position:absolute;left:104px;right:104px;top:300px;bottom:110px}
+
+/* 간지 */
+.cv{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.cv .no{font-size:24px;font-weight:600;color:var(--blue);letter-spacing:.14em;margin-bottom:26px}
+.cv h1{font-size:104px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.cv .sb{margin-top:30px;font-size:32px;color:var(--mut);font-weight:450}
+.cv .ln{width:72px;height:4px;background:var(--grad);border-radius:2px;margin:40px auto 0}
+
+/* 공통 부품 */
+.chip{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:18px;font-size:19px;font-weight:600;background:var(--card2);color:var(--blue);white-space:nowrap}
+.chip.g{background:var(--card);color:var(--sub)}
+.chip.d{background:var(--navy);color:#fff}
+.call{display:flex;align-items:center;justify-content:center;height:62px;border-radius:31px;background:var(--navy);color:#fff;font-size:25px;font-weight:600;padding:0 36px}
+.call b{color:#5fd0ff;font-weight:700}
+.src{font-size:16px;color:var(--mut)}
+.box{background:var(--card);border-radius:20px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;background:var(--blue);color:#fff;font-size:19px;font-weight:700;flex:none}
+table.t{width:100%;border-collapse:collapse;font-size:19px}
+table.t th{font-weight:600;color:var(--sub);text-align:left;padding:12px 14px;border-bottom:2px solid var(--ink);font-size:18px;white-space:nowrap}
+table.t td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.t .r{text-align:right;font-variant-numeric:tabular-nums}
+table.t .c{text-align:center}
+
+/* 1 표지 */
+#S01{padding:0}
+#S01 .wrap{position:absolute;left:150px;top:300px}
+#S01 .ln{width:96px;height:5px;background:var(--grad);border-radius:3px;margin-bottom:48px}
+#S01 h1{font-size:112px;font-weight:750;letter-spacing:-.035em;line-height:1.1}
+#S01 .sb{margin-top:30px;font-size:40px;color:var(--sub);font-weight:450}
+#S01 .who{position:absolute;left:150px;bottom:150px;display:flex;align-items:baseline;gap:22px}
+#S01 .who b{font-size:34px;font-weight:700;letter-spacing:.02em}
+#S01 .who span{font-size:30px;color:var(--sub)}
+#S01 .orb{position:absolute;right:-260px;top:50%;width:1100px;height:1100px;transform:translateY(-50%);border-radius:50%;border:1.5px solid var(--line)}
+#S01 .orb:before,#S01 .orb:after{content:"";position:absolute;inset:150px;border-radius:50%;border:1.5px solid var(--line)}
+#S01 .orb:after{inset:310px;border-color:#d6e8f4}
+#S01 .dot{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--blue)}
+
+/* 3 대전환 */
+#S03 .ban{position:absolute;left:104px;right:104px;top:262px;height:172px;border-radius:20px;background:var(--navy);color:#fff;display:flex;align-items:center;padding:0 48px;gap:40px}
+#S03 .ban img{height:96px;opacity:.95}
+#S03 .ban .q{flex:1;text-align:center}
+#S03 .ban .q p{font-size:33px;font-weight:700;letter-spacing:-.02em}
+#S03 .ban .q span{display:block;margin-top:8px;font-size:21px;color:#aebbd0}
+#S03 .ban .ps{display:flex;gap:10px;justify-content:center;margin-top:16px;align-items:center}
+#S03 .ban .ps i{font-style:normal;font-size:18px;font-weight:600;padding:5px 14px;border-radius:15px;background:rgba(255,255,255,.12);color:#fff}
+#S03 .ban .ps em{font-style:normal;color:#6b7c95;font-size:18px}
+#S03 .ban .tg{width:96px;height:96px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+#S03 .ban .tg img{height:70px}
+#S03 .cols{position:absolute;left:104px;right:104px;top:462px;bottom:104px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+#S03 .col{border-top:3px solid var(--ink);padding-top:20px}
+#S03 .col .who{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700}
+#S03 .col .who img{height:34px}
+#S03 .col h4{margin-top:16px;font-size:27px;font-weight:700}
+#S03 .col .d{margin-top:6px;font-size:18px;color:var(--mut);line-height:1.4}
+#S03 .rows{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+#S03 .row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:14px 18px;background:var(--card);border-radius:12px;font-size:19.5px;line-height:1.5}
+#S03 .row b{font-weight:700;color:var(--blue);font-size:20px}
+#S03 .row b small{display:block;font-size:14px;color:var(--mut);font-weight:500}
+#S03 .row ul{list-style:none}
+#S03 .row li{position:relative;padding-left:12px}
+#S03 .row li:before{content:"";position:absolute;left:0;top:.7em;width:4px;height:4px;border-radius:50%;background:var(--mut)}
+
+/* 4 생태계 */
+#S04 svg.ar{position:absolute;inset:0;width:1920px;height:1080px}
+#S04 .nd{position:absolute;width:470px;border-radius:24px;background:var(--card);text-align:center;padding:26px 24px 28px}
+#S04 .nd .tg{display:inline-block;padding:6px 18px;border-radius:18px;background:var(--ink);color:#fff;font-size:20px;font-weight:600}
+#S04 .nd h4{margin-top:16px;font-size:36px;font-weight:750;letter-spacing:-.02em}
+#S04 .nd .k{font-size:20px;color:var(--mut);margin-top:4px}
+#S04 .nd .tx{margin-top:14px;font-size:18.5px;color:var(--sub);line-height:1.5}
+#S04 .nd.top{left:725px;top:280px;background:var(--card2)}
+#S04 .nd.top h4{color:var(--blue)}
+#S04 .nd.l{left:190px;top:640px}
+#S04 .nd.r{left:1260px;top:640px}
+#S04 .ctr{position:absolute;left:660px;width:600px;top:590px;text-align:center;font-size:23px;font-weight:650;color:var(--ink);line-height:1.45}
+#S04 .ir{position:absolute;left:660px;width:600px;top:752px;text-align:center}
+#S04 .ir b{display:inline-block;padding:10px 30px;border-radius:26px;background:var(--grad);color:#fff;font-size:28px;font-weight:750;letter-spacing:.02em}
+#S04 .lb{position:absolute;font-size:19px;color:var(--sub);text-align:center;line-height:1.4;font-weight:600}
+#S04 .sub2{position:absolute;top:916px;font-size:17px;color:var(--mut);text-align:center;width:400px;line-height:1.45}
+
+/* 5 표 */
+#S05 table.t td:nth-child(1){font-weight:700;color:var(--blue);white-space:nowrap}
+#S05 table.t td:nth-child(2){font-weight:650;width:400px}
+#S05 table.t td:nth-child(3){color:var(--sub);font-size:18px;line-height:1.45}
+#S05 table.t td:nth-child(4),#S05 table.t td:nth-child(5){white-space:nowrap;font-size:18px;color:var(--sub);text-align:center}
+#S05 .ox{display:inline-flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+#S05 .ox.o{background:var(--blue);color:#fff}#S05 .ox.x{background:var(--card);color:var(--mut)}
+#S05 tr.hl td{background:#eef7fd}
+#S05 tr.hl td:nth-child(2){color:var(--blue)}
+
+/* 6 흐름 */
+#S06 .ph{position:absolute;top:300px;font-size:22px;font-weight:700;color:var(--mut)}
+#S06 .bx{position:absolute;height:64px;border-radius:12px;border:2px solid var(--line2);background:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:600;white-space:nowrap}
+#S06 .bx.v{border-color:var(--card);background:var(--card)}
+#S06 .bx.new{border-color:var(--blue);background:var(--blue);color:#fff}
+#S06 .bx.nw2{border-color:var(--blue);color:var(--blue);background:#eef7fd}
+#S06 svg{position:absolute;inset:0;width:1920px;height:1080px}
+#S06 .tag{position:absolute;font-size:17px;font-weight:700;color:var(--blue);letter-spacing:.06em}
+
+/* 7 주주 */
+#S07 .cir{position:absolute;left:104px;right:104px;top:286px;display:flex;justify-content:space-between}
+#S07 .cir div{width:210px;height:210px;border-radius:50%;border:2px solid var(--line2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:23px;font-weight:650;line-height:1.35;background:#fff}
+#S07 .cir div small{display:block;font-size:17px;color:var(--mut);font-weight:500}
+#S07 .cir div.hl{border-color:var(--blue);color:var(--blue)}
+#S07 img.pp{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:560px}
+#S07 .fade{position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,#fff)}
+
+/* 8 IR→SR */
+#S08 .pv{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:30px;color:var(--mut);font-weight:550}
+#S08 .pair{position:absolute;left:0;right:0;top:420px;display:flex;justify-content:center;align-items:center;gap:110px}
+#S08 .pair div{text-align:center}
+#S08 .pair b{display:block;font-size:180px;font-weight:300;letter-spacing:-.02em;line-height:1}
+#S08 .pair span{display:block;margin-top:18px;font-size:34px;color:var(--sub)}
+#S08 .pair .to b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
+#S08 .pair i{font-style:normal;font-size:84px;color:var(--line2);font-weight:200}
+
+/* 10 주주우대 */
+#S10 .lft{position:absolute;left:104px;top:300px;width:560px;bottom:180px;display:flex;flex-direction:column;gap:18px}
+#S10 .def{padding:22px 26px;border-radius:16px;background:var(--card2)}
+#S10 .def b{font-size:22px;color:var(--blue)}
+#S10 .def p{margin-top:8px;font-size:18.5px;line-height:1.5;color:var(--sub)}
+#S10 .chart{flex:1;border:1.5px solid var(--line);border-radius:16px;padding:18px 20px 10px;position:relative}
+#S10 .chart h5{font-size:19px;font-weight:700}
+#S10 .chart .lg{position:absolute;right:20px;top:20px;display:flex;gap:16px;font-size:14.5px;color:var(--sub)}
+#S10 .chart .lg i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:0}
+#S10 .bg2{display:flex;flex-direction:column;gap:6px;font-size:18px;color:var(--sub)}
+#S10 .bg2 b{color:var(--ink);margin-right:8px}
+#S10 .rt{position:absolute;left:712px;right:104px;top:300px;bottom:180px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(3,1fr);column-gap:30px;row-gap:12px}
+#S10 .rt .h{font-size:20px;font-weight:700;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+#S10 .rt .m{display:flex;flex-direction:column}
+#S10 .rt .m p{font-size:16px;font-weight:700;color:var(--blue);margin-bottom:2px}
+#S10 table.t{font-size:16.5px}
+#S10 table.t th{font-size:14px;padding:5px 8px;border-bottom:1px solid var(--line2)}
+#S10 table.t td{padding:5px 8px}
+#S10 table.t td.up{color:var(--blue);font-weight:700}
+#S10 table.t td.dn{color:var(--teal);font-weight:700}
+#S10 .bot{position:absolute;left:104px;right:104px;bottom:96px;display:flex;align-items:center;justify-content:space-between}
+
+/* 11 실질주주 */
+#S11 .lft{position:absolute;left:104px;top:300px;width:820px;bottom:170px}
+#S11 .rt{position:absolute;left:984px;right:104px;top:300px;bottom:170px}
+#S11 h5{font-size:22px;font-weight:700;margin-bottom:16px}
+#S11 .grp{display:grid;grid-template-columns:240px 1fr;gap:0 16px;margin-bottom:26px}
+#S11 .grp .gl{grid-column:1/-1;font-size:18px;font-weight:700;color:var(--mut);margin-bottom:8px}
+#S11 .cus{display:flex;flex-direction:column;gap:8px}
+#S11 .cus div{height:56px;border-radius:10px;border:1.5px solid var(--line2);display:flex;align-items:center;padding:0 18px;font-size:20px;font-weight:600;position:relative}
+#S11 .cus div:after{content:"";position:absolute;right:-17px;top:50%;width:16px;border-top:1.5px dashed var(--mut)}
+#S11 .own{display:flex;flex-direction:column;gap:8px}
+#S11 .own div{height:56px;border-radius:10px;background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:19px;color:var(--sub)}
+#S11 .own div b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+#S11 .own.hid div{background:#fff;border:1.5px dashed var(--line2);color:var(--mut)}
+#S11 .hd2{display:grid;grid-template-columns:240px 1fr;gap:16px;font-size:16px;color:var(--mut);margin-bottom:10px;font-weight:600}
+#S11 table.t td:first-child{font-weight:700;width:92px}
+#S11 table.t td{font-size:19.5px;line-height:1.45;padding:17px 14px}
+#S11 tr.kr td{background:#fdf0f0}
+#S11 tr.kr td:last-child{color:var(--red);font-weight:800;font-size:22px}
+#S11 .bot{position:absolute;left:104px;right:104px;bottom:96px;display:grid;grid-template-columns:820px 1fr;gap:60px}
+#S11 .bot .call{font-size:21px;height:56px}
+
+/* 12 외국인 의결권 */
+#S12 .pr{position:absolute;left:104px;right:104px;top:290px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+#S12 .pr div{background:var(--card);border-radius:16px;padding:20px 22px;font-size:17px;color:var(--sub);line-height:1.5}
+#S12 .pr div.hl{background:#fff1ea}
+#S12 .pr b{display:flex;gap:10px;align-items:center;font-size:20px;color:var(--ink);margin-bottom:10px;line-height:1.3}
+#S12 .pr div.hl .num{background:var(--amber)}
+#S12 .flow{position:absolute;left:104px;top:560px;width:1250px;height:300px}
+#S12 .flow h5{font-size:20px;font-weight:700}
+#S12 .flow h5 span{font-weight:500;color:var(--red);margin-left:10px}
+#S12 .nd{position:absolute;top:70px;width:176px;height:96px;border-radius:14px;background:#fff;border:2px solid var(--line2);display:flex;align-items:center;justify-content:center;text-align:center;font-size:18.5px;font-weight:650;line-height:1.3}
+#S12 .nd.last{border-color:var(--ink);background:var(--ink);color:#fff}
+#S12 .dd{position:absolute;top:84px;font-size:19px;font-weight:800;color:var(--ink);width:92px;text-align:center}
+#S12 .win{position:absolute;left:0;top:190px;width:310px;height:52px;border-radius:26px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:650}
+#S12 .first{position:absolute;left:360px;top:200px;font-size:17px;color:var(--mut)}
+#S12 .ex{position:absolute;right:104px;top:560px;width:400px}
+#S12 .ex h5{font-size:20px;font-weight:700;margin-bottom:14px}
+#S12 .ex .in{display:flex;align-items:center;justify-content:center;height:70px;border-radius:14px;background:var(--card);font-size:20px;font-weight:650;text-align:center;line-height:1.35}
+#S12 .ex .rw{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:12px;margin-top:14px}
+#S12 .ex .rw span{font-size:18px;font-weight:700;color:var(--sub)}
+#S12 .ex .rw div{height:62px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px;font-weight:700;line-height:1.3}
+#S12 .ex .ok{background:var(--blue);color:#fff}
+#S12 .ex .ng{background:var(--red);color:#fff}
+#S12 .ex .pro{text-align:center;font-size:15px;color:var(--mut);margin-top:6px;font-weight:600}
+#S12 .bot{position:absolute;left:104px;right:104px;bottom:96px}
+
+/* 13 위임장 대행 */
+#S13 .lft{position:absolute;left:104px;top:300px;width:1120px;bottom:96px}
+#S13 .def{padding:20px 26px;border-radius:16px;background:var(--card);font-size:19px;color:var(--sub);line-height:1.5}
+#S13 .def b{color:var(--ink);font-size:21px;margin-right:12px}
+#S13 .fl{margin-top:34px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;position:relative}
+#S13 .fl .n{height:60px;border-radius:12px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;background:#fff;position:relative;z-index:1}
+#S13 .fl .n.m{background:var(--ink);color:#fff}
+#S13 .fl:before{content:"";position:absolute;left:12%;right:12%;top:30px;border-top:2px solid var(--ink)}
+#S13 .fl h6{margin-top:20px;font-size:20px;font-weight:700}
+#S13 .fl p{margin-top:6px;font-size:17px;color:var(--sub);line-height:1.5}
+#S13 .fl ol{margin-top:8px;list-style:none;display:flex;flex-direction:column;gap:6px}
+#S13 .fl li{display:flex;gap:8px;font-size:17px;line-height:1.4;color:var(--sub)}
+#S13 .fl li i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+#S13 .fl .bad h6{color:var(--red)}
+#S13 .stat{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:14px}
+#S13 .stat .s1{height:56px;border-radius:12px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--sub)}
+#S13 .stat .s1 b{color:var(--ink);margin:0 6px}
+#S13 .stat .call{background:var(--red)}
+#S13 img.man{position:absolute;right:110px;bottom:0;height:820px}
+
+/* 14 분산 */
+#S14 .st{position:absolute;left:104px;right:104px;top:300px;display:grid;grid-template-columns:1fr 1fr 1fr 2fr;gap:22px}
+#S14 .st>div{background:var(--card);border-radius:20px;padding:22px 22px 26px}
+#S14 .st .tt{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+#S14 .st .tt b{font-size:24px;font-weight:750}
+#S14 .st .tt span{font-size:17px;color:var(--mut);font-weight:600}
+#S14 .sv{display:grid;gap:14px}
+#S14 .st .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#S14 .it{background:#fff;border-radius:14px;padding:26px 16px;text-align:center}
+#S14 .it b{display:block;font-size:23px;font-weight:700}
+#S14 .it span{display:block;margin-top:8px;font-size:19px;color:var(--sub)}
+#S14 .it em{display:inline-block;margin-top:12px;font-style:normal;font-size:17px;font-weight:700;color:var(--blue);background:var(--card2);padding:3px 12px;border-radius:12px}
+#S14 .it em.many{background:#fdecec;color:var(--red)}
+#S14 .pb{position:absolute;left:104px;right:104px;bottom:96px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#S14 .pb div{border-left:4px solid var(--red);padding:6px 0 6px 24px}
+#S14 .pb b{font-size:22px;font-weight:750}
+#S14 .pb p{margin-top:8px;font-size:20px;color:var(--sub);line-height:1.5}
+
+/* 15 의무화 대비 */
+#S15 .sys{position:absolute;left:104px;top:340px;width:1220px;bottom:96px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr auto;gap:16px}
+#S15 .gh{grid-column:1/-1;display:flex;align-items:center;gap:14px;font-size:20px;font-weight:700}
+#S15 .gh .chip{height:34px}
+#S15 .rq{background:var(--card);border-radius:16px;padding:20px 22px}
+#S15 .rq h6{font-size:23px;font-weight:750;margin-bottom:12px}
+#S15 .rq h6 span{font-size:15px;font-weight:600;color:var(--mut);display:block;margin-top:2px}
+#S15 .rq ol{list-style:none;display:flex;flex-direction:column;gap:14px}
+#S15 .rq li{display:flex;gap:10px;font-size:19.5px;line-height:1.4;color:var(--sub)}
+#S15 .rq li i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#S15 .op{grid-column:1/-1;display:grid;grid-template-columns:auto repeat(5,1fr);gap:10px;align-items:stretch}
+#S15 .op b{display:flex;align-items:center;justify-content:center;padding:0 22px;border-radius:12px;background:var(--navy);color:#fff;font-size:19px;text-align:center;line-height:1.3}
+#S15 .op span{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;border:1.5px solid var(--line2);font-size:18px;line-height:1.35;padding:16px 8px;font-weight:600}
+#S15 .tl{position:absolute;left:1390px;right:104px;top:340px;bottom:96px}
+#S15 .tl h5{font-size:22px;font-weight:750;margin-bottom:22px}
+#S15 .tl ul{list-style:none;position:relative;padding-left:28px}
+#S15 .tl ul:before{content:"";position:absolute;left:6px;top:10px;bottom:10px;border-left:2px solid var(--line2)}
+#S15 .tl li{position:relative;font-size:19.5px;line-height:1.4;padding:11px 0;color:var(--sub)}
+#S15 .tl li:before{content:"";position:absolute;left:-28px;top:15px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--line2)}
+#S15 .tl li b{display:inline-block;min-width:74px;color:var(--ink);font-variant-numeric:tabular-nums}
+#S15 .tl li.ok:before{background:var(--blue);border-color:var(--blue)}
+#S15 .tl li.no:before{border-color:var(--red)}
+#S15 .tl li.no b{color:var(--red)}
+#S15 .tl li.me{color:var(--blue);font-weight:700}
+#S15 .tl li.me:before{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 6px #d6ecf8}
+#S15 .tl li.end b,#S15 .tl li.end{color:var(--ink);font-weight:750}
+#S15 .tl li.end:before{background:var(--ink);border-color:var(--ink)}
+#S15 .tl .gap{height:14px}
+
+/* 17 일본 Top15 */
+#S17 .two{position:absolute;left:104px;right:104px;top:290px;bottom:110px;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+#S17 h5{font-size:21px;font-weight:700;margin-bottom:8px}
+#S17 table.t{font-size:18.5px}
+#S17 table.t th{font-size:16px;padding:8px 10px}
+#S17 table.t td{padding:7.4px 10px}
+#S17 table.t td.k{background:#eef7fd;font-weight:700;color:var(--blue)}
+#S17 table.t td.mu{color:var(--mut)}
+#S17 .src{position:absolute;left:104px;bottom:58px}
+
+/* 18 사진 */
+#S18 .grid{position:absolute;left:104px;right:104px;top:290px;bottom:104px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:18px}
+#S18 .grid div{border-radius:16px;background-size:cover;background-position:center}
+
+/* 19 8대 */
+#S19 .grp{position:absolute;top:300px;height:420px;background:var(--card);border-radius:20px;padding:24px 20px}
+#S19 .grp .gt{font-size:16px;font-weight:700;color:var(--mut);letter-spacing:.04em}
+#S19 .grp h5{font-size:23px;font-weight:750;margin:4px 0 20px}
+#S19 .row{display:grid;gap:12px}
+#S19 .cd{background:#fff;border-radius:14px;padding:18px 12px 16px;text-align:center;height:250px;display:flex;flex-direction:column;align-items:center}
+#S19 .cd i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#S19 .cd b{margin-top:14px;font-size:21px;font-weight:750;line-height:1.3}
+#S19 .cd small{display:block;font-size:15px;color:var(--mut);font-weight:600;margin-top:2px}
+#S19 .cd p{margin-top:auto;font-size:18px;color:var(--sub);line-height:1.45}
+#S19 .cd.e i{background:var(--blue)}
+#S19 .cd.e{box-shadow:inset 0 0 0 2px var(--blue)}
+#S19 .arr{position:absolute;top:500px;width:30px;height:2px;background:var(--ink)}
+#S19 .arr:after{content:"";position:absolute;right:-1px;top:-6px;border:7px solid transparent;border-left:10px solid var(--ink);border-right:0}
+#S19 .one{position:absolute;left:104px;right:104px;top:780px}
+#S19 .one .br{height:24px;border:2px solid var(--ink);border-top:0;border-radius:0 0 12px 12px}
+#S19 .one .call{margin:22px auto 0;width:fit-content;font-size:26px}
+
+/* 21 A to Z */
+#S21 .th{position:absolute;left:104px;right:104px;top:300px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+#S21 .th div{padding-top:14px;border-top:3px solid var(--blue)}
+#S21 .th small{display:block;font-size:16px;font-weight:700;color:var(--blue)}
+#S21 .th span{display:block;font-size:17px;color:var(--mut);margin-top:6px}
+#S21 .th b{display:block;font-size:23px;font-weight:750;margin-top:2px}
+#S21 .band{position:absolute;left:104px;right:104px;top:470px;height:196px;border-radius:24px;background:var(--navy);padding:22px 28px}
+#S21 .band .lb{display:flex;justify-content:space-between;font-size:16px;color:#8fa1bb;font-weight:600}
+#S21 .band .sv{margin-top:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+#S21 .band .sv div{height:100px;border-radius:14px;background:rgba(255,255,255,.08);padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:8px;position:relative}
+#S21 .band .sv div:not(:last-child):after{content:"";position:absolute;right:-15px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:10px solid #5fd0ff;border-right:0}
+#S21 .band .sv p{color:#fff;font-size:18.5px;font-weight:650;display:flex;align-items:center;gap:8px}
+#S21 .band .sv p i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#2e8bff;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+#S21 .fb{position:absolute;left:104px;right:104px;top:676px;text-align:center;font-size:16px;color:var(--mut);font-weight:600}
+#S21 .fb:before,#S21 .fb:after{content:"";display:inline-block;width:560px;border-top:1.5px dashed var(--line2);vertical-align:middle;margin:0 18px}
+#S21 .pl{position:absolute;left:104px;right:104px;top:724px;bottom:96px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+#S21 .pl div{border-radius:18px;background:var(--card);padding:22px 26px}
+#S21 .pl h6{font-size:23px;font-weight:750;color:var(--blue)}
+#S21 .pl ul{margin-top:16px;list-style:none;display:flex;flex-direction:column;gap:12px}
+#S21 .pl li{position:relative;padding-left:16px;font-size:20.5px;color:var(--sub);line-height:1.4}
+#S21 .pl li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+#S21 .aio{position:absolute;right:132px;top:486px;font-size:15px;color:#8fa1bb;font-weight:600}
+
+/* 46 감사 */
+#S46 h1{font-size:120px}
+
+/* 컨트롤 */
+#hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);font-size:13px;color:#7c8696;background:rgba(255,255,255,.92);border-radius:16px;padding:6px 14px;opacity:0;transition:opacity .3s;pointer-events:none}
+body.mv #hint{opacity:1}
+@media print{html,body{background:#fff}}
+@media (prefers-reduced-motion:reduce){.s,#kn{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<iframe id="kn" src="about:blank" title="KOSMOS 소개 장표" tabindex="-1" aria-hidden="true"></iframe>
+
+<!-- 1 표지 -->
+<section class="s" id="S01" data-t="표지">
+  <div class="orb"><span class="dot" style="left:142px;top:220px"></span><span class="dot" style="left:470px;top:1084px;background:var(--teal)"></span></div>
+  <div class="wrap">
+    <div class="ln"></div>
+    <h1>전자주총 실무 관리</h1>
+    <p class="sb">현장에서의 의결권 취합 및 의결권 대리행사 권유 전략</p>
+  </div>
+  <div class="who"><b>IR큐더스</b><span>박성용 본부장</span></div>
+</section>
+
+<!-- 2 간지 -->
+<section class="s cv" id="S02" data-t="자본시장의 대변혁">
+  <p class="no">PART 1</p><h1>자본시장의 대변혁</h1><p class="sb">그리고 IR과 SR</p><div class="ln"></div>
+</section>
+
+<!-- 3 -->
+<section class="s" id="S03" data-t="대한민국 자본시장 선진화">
+  <p class="eb">자본시장의 대변혁, 그리고 IR과 SR</p>
+  <h2>대한민국 ‘자본시장 선진화’를 위한 대전환</h2>
+  <p class="lead">정부, 국회, 한국거래소가 삼각 편대로 <b>대한민국 자본시장의 유례없는 대변혁</b> 추진 중</p>
+  <div class="ban">
+    <img src="img/cheongwadae.webp" alt="청와대">
+    <div class="q"><p>“코리아 디스카운트 종식 → 코리아 프리미엄 시대로의 전환”</p><span>주주에게 공정한 시장, 기업가치가 제대로 평가받는 시장</span>
+      <div class="ps"><i>주주권익 제고</i><em>+</em><i>지배구조 개혁</i><em>+</em><i>시장질서 회복</i><em>+</em><i>시장구조 개편</i><em>+</em><i>주주환원 세제</i></div></div>
+    <div class="tg"><img src="img/assembly.webp" alt=""></div>
+  </div>
+  <div class="cols">
+    <div class="col"><div class="who"><img src="img/gov.webp" alt="">정부</div><h4>코리아 프리미엄 정책 드라이브</h4><p class="d">세제 및 제도 개선을 통해 코리아 디스카운트 요인 제거</p>
+      <div class="rows">
+        <div class="row"><b>밸류업</b><ul><li>기업 밸류업 지원방안</li></ul></div>
+        <div class="row"><b>세제 · 주주환원</b><ul><li>선진 배당절차 도입</li><li>배당소득 분리과세 세제개편안 발의</li><li>장기투자 세제혜택 추진 및 기업가치제고 계획 공시 연계</li></ul></div>
+        <div class="row"><b>시장질서</b><ul><li>불공정거래 엄단(원스트라이크 아웃)</li><li>자본시장 체질개선 방안(저PBR, 중복상장 금지 등)</li></ul></div>
+        <div class="row"><b>시장개방</b><ul><li>외국인 투자등록제(IRC) 폐지</li></ul></div>
+      </div></div>
+    <div class="col"><div class="who"><img src="img/assembly.webp" alt="">국회</div><h4>주주 권익의 제도적 기반 마련</h4><p class="d">주주권 강화와 지배구조 개선을 법 제도화</p>
+      <div class="rows">
+        <div class="row"><b>상법<small>1차 ~ 3차</small></b><ul><li>이사의 충실의무 대상 확대</li><li>전자주총 도입 및 의무화</li><li>사외이사 명칭 · 비율 변경</li><li>3%룰 강화 · 집중투표제 배제 불가능</li><li>감사위원 분리선출 확대 · 자사주 소각 의무화</li></ul></div>
+        <div class="row"><b>자본시장법<small>추진 중</small></b><ul><li>합병가액 공정가액 명문화</li><li>의무공개매수제도 도입</li><li>물적분할 시 모회사 주주 신주 배정</li></ul></div>
+        <div class="row"><b>조세특례법</b><ul><li>배당소득 분리과세 신설 등</li></ul></div>
+      </div></div>
+    <div class="col"><div class="who"><img src="img/krx.webp" alt="" style="height:26px">거래소</div><h4>시장 선진화로 코리아 프리미엄 뒷받침</h4><p class="d">기업가치 제고와 신뢰도를 높이는 제도 및 인프라 정비</p>
+      <div class="rows">
+        <div class="row"><b>밸류업</b><ul><li>밸류업 계획 공시 가이드라인</li><li>코리아 밸류업 지수 및 ETF</li><li>밸류업 우수기업 표창</li><li>기업지배구조보고서 공시 의무 확대</li></ul></div>
+        <div class="row"><b>시장질서</b><ul><li>시장감시 강화(이상거래 적출)</li><li>상장 유지 · 폐지 요건 강화</li><li>중복상장 가이드라인 · 저PBR 기업 명단 공표</li></ul></div>
+        <div class="row"><b>인프라</b><ul><li>거래시간 확대 · 영문공시 확대 · 결제주기 단축</li></ul></div>
+      </div></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="s" id="S04" data-t="생태계의 변화">
+  <p class="eb">자본시장의 대변혁, 그리고 IR과 SR</p>
+  <h2>대전환이 촉발한 생태계의 변화</h2>
+  <p class="lead">기업가치 및 주주가치가 <b>‘소통과 신뢰’</b>로 결정되는 시대</p>
+  <svg class="ar" viewBox="0 0 1920 1080"><defs><marker id="m4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#0d1420"/></marker></defs>
+    <path d="M770 470 L520 630" stroke="#0d1420" stroke-width="2.2" fill="none" marker-end="url(#m4)"/>
+    <path d="M1150 470 L1400 630" stroke="#0d1420" stroke-width="2.2" fill="none" marker-end="url(#m4)"/>
+    <path d="M675 790 L1245 790" stroke="#0081cc" stroke-width="2.2" fill="none" stroke-dasharray="0" marker-start="url(#m4)" marker-end="url(#m4)" style="opacity:0"/>
+  </svg>
+  <div class="lb" style="left:470px;top:520px">책임 및<br>의무 강화</div>
+  <div class="lb" style="left:1360px;top:520px">권리보호<br>강화</div>
+  <div class="nd top"><span class="tg">시장 · 당국</span><h4>Korea Premium</h4><p class="k">제도적 기반 마련</p></div>
+  <p class="ctr">기업가치와 주주 신뢰를 높이는<br>소통의 중요성 확대</p>
+  <div class="nd l"><span class="tg">상장기업</span><h4>New Mandate</h4><p class="k">새로운 의무</p><p class="tx">이사 충실의무 · 주주환원 · 밸류업<br>· 전자주총 · 집중투표제</p></div>
+  <div class="nd r"><span class="tg">주주 · 투자자</span><h4>Power of Equity</h4><p class="k">의결권의 힘 부상</p><p class="tx">스튜어드십코드 · 행동주의 · 소액주주연대<br>· 적극적 의결권 행사 · 총 주주 1억 시대</p></div>
+  <div class="ir"><b>⟵ IR &amp; SR ⟶</b></div>
+  <p class="sub2" style="left:225px">기업가치 제고 및<br>합리적인 거버넌스 실천</p>
+  <p class="sub2" style="left:1295px">투명성 · 신뢰를 바탕으로 한<br>투자 및 주주권 행사</p>
+</section>
+
+<!-- 5 -->
+<section class="s" id="S05" data-t="상장기업 New Mandate">
+  <p class="eb">자본시장의 대변혁, 그리고 IR과 SR</p>
+  <h2>상장기업 : <em>New Mandate</em></h2>
+  <p class="lead"><b>상법 1, 2, 3차 개정은 사실상 주주총회 제도 개정</b> — 주요 내용이 주총 의안 · 의결권 · 운영 절차에 영향을 미칩니다.</p>
+  <div class="body" style="top:290px">
+  <table class="t">
+    <thead><tr><th>구분</th><th>개정사항</th><th>주요 내용</th><th class="c">공포일</th><th class="c">시행일</th><th class="c">주총 연관</th></tr></thead>
+    <tbody>
+    <tr><td>1차</td><td>이사의 주주에 대한 충실의무 확대</td><td>충실의무 대상을 회사 및 주주로 확대하고, 총주주의 이익 보호 · 공평대우 의무 명문화</td><td>2025.7.22.</td><td>2025.7.22.</td><td class="c"><span class="ox x">X</span></td></tr>
+    <tr><td>1차</td><td>사외이사 명칭 변경 및 의무선임 비율 확대</td><td>사외이사를 독립이사로 변경하고, 일반 상장회사의 의무선임 비율을 1/4 → 1/3로 확대</td><td>2025.7.22.</td><td>2026.7.23.</td><td class="c"><span class="ox o">O</span></td></tr>
+    <tr><td>1차</td><td>감사위원 선임 · 해임 시 합산 3% 의결권 제한 확대</td><td>독립이사인 감사위원의 선임 · 해임에도 최대주주 · 특수관계인 등 합산 3% 제한 적용</td><td>2025.7.22.</td><td>2026.7.23.</td><td class="c"><span class="ox o">O</span></td></tr>
+    <tr class="hl"><td>1차</td><td>전자주주총회 제도 도입 및 의무화</td><td>현장 · 온라인 병행 전자주총 제도 도입, 일정 규모 이상 상장회사 의무화 및 전자적 참여 · 운영 절차 정비</td><td>2025.7.22.</td><td>2027.1.1.</td><td class="c"><span class="ox o">O</span></td></tr>
+    <tr><td>2차</td><td>대규모 상장회사 집중투표제 배제 금지</td><td>자산총액 2조원 이상 상장회사의 정관상 집중투표 배제 금지</td><td>2025.9.9.</td><td>2026.9.10.</td><td class="c"><span class="ox o">O</span></td></tr>
+    <tr><td>2차</td><td>감사위원 분리선출 확대</td><td>다른 이사와 분리하여 선출하는 감사위원이 되는 이사를 1명 → 2명으로 확대</td><td>2025.9.9.</td><td>2026.9.10.</td><td class="c"><span class="ox o">O</span></td></tr>
+    <tr><td>3차</td><td>자기주식의 원칙적 소각 의무화</td><td>취득한 자기주식을 원칙적으로 1년 이내 소각하도록 하고, 기존 보유분에도 경과조치를 두어 적용</td><td>2026.3.6.</td><td>2026.3.6.</td><td class="c"><span class="ox x">X</span></td></tr>
+    <tr><td>3차</td><td>자기주식 보유 · 처분 제도 개편 및 주총 승인 강화</td><td>예외적 보유 · 처분에 매년 주총 승인을 요구하고, 정관 근거 · 처분절차 · 자기주식 활용 규율 정비</td><td>2026.3.6.</td><td>2026.3.6.</td><td class="c"><span class="ox o">O</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 6 -->
+<section class="s" id="S06" data-t="새로운 방식 전자주주총회">
+  <p class="eb">의결권과 주주총회</p>
+  <h2>상장기업 : <em>New Mandate</em></h2>
+  <p class="lead">전자주주총회라는 <b>주주총회의 새로운 방식(포맷)</b> 추가</p>
+  <svg viewBox="0 0 1920 1080"><defs><marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5 0 10z" fill="#7c8696"/></marker><marker id="m6b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5 0 10z" fill="#0081cc"/></marker></defs>
+    <g stroke="#7c8696" stroke-width="2" fill="none">
+      <path d="M324 720H362" marker-end="url(#m6)"/><path d="M584 720H622" marker-end="url(#m6)"/>
+      <path d="M844 720H900V420H945" /><path d="M900 504H945"/><path d="M900 588H945"/><path d="M900 672H945"/><path d="M900 756H945"/><path d="M900 840H945"/>
+      <path d="M1215 420H1270V840H1215"/><path d="M1215 504H1270"/><path d="M1215 588H1270"/><path d="M1215 672H1270"/><path d="M1215 756H1270"/>
+      <path d="M1270 504H1514" marker-end="url(#m6)"/>
+    </g>
+    <path d="M1270 720H1330" stroke="#0081cc" stroke-width="2.5" fill="none" marker-end="url(#m6b)"/>
+    <path d="M1550 720H1574" stroke="#0081cc" stroke-width="2.5" fill="none" marker-end="url(#m6b)"/>
+  </svg>
+  <p class="ph" style="left:104px">사전준비</p><p class="ph" style="left:945px">사전투표</p><p class="ph" style="left:1580px">본주주총회</p>
+  <div class="bx" style="left:104px;top:688px;width:220px">주주명부</div>
+  <div class="bx" style="left:364px;top:688px;width:220px">주총의안</div>
+  <div class="bx" style="left:624px;top:688px;width:220px">소집결의 / 공고</div>
+  <div class="bx v" style="left:945px;top:388px;width:270px">전자투표</div>
+  <div class="bx v" style="left:945px;top:472px;width:270px">전자위임장</div>
+  <div class="bx v" style="left:945px;top:556px;width:270px">서면투표</div>
+  <div class="bx v" style="left:945px;top:640px;width:270px">서면위임장 (자사 / 대행)</div>
+  <div class="bx v" style="left:945px;top:724px;width:270px">서면위임장 (자사 외)</div>
+  <div class="bx v" style="left:945px;top:808px;width:270px">외국인 의결권 행사내역</div>
+  <div class="bx" style="left:1518px;top:472px;width:298px">일반주주총회</div>
+  <div class="bx nw2" style="left:1334px;top:688px;width:216px">사전신청</div>
+  <div class="bx new" style="left:1578px;top:688px;width:238px">전자주주총회</div>
+  <span class="tag" style="left:1578px;top:652px">NEW · 2027</span>
+</section>
+
+<!-- 7 -->
+<section class="s" id="S07" data-t="Power of Equity">
+  <p class="eb">자본시장의 대변혁, 그리고 IR과 SR</p>
+  <h2>주주 : <em>Power of Equity</em>의 시대</h2>
+  <p class="lead">한 표, 한 표가 중요하고, <b>의결권이 어느 때보다 힘 있는 시대</b> 도래</p>
+  <div class="cir" style="top:300px">
+    <div>행동주의<br>펀드</div><div>소액주주<br>연대</div><div class="hl">경영권<br>분쟁</div><div>스튜어드십<br>코드</div><div><span>대법원 판결</span><small>이사보수한도</small></div><div><span>중복상장</span><small>주주동의</small></div><div><span>우리사주조합</span><small>임직원</small></div>
+  </div>
+  <img class="pp" src="img/people.webp" alt="">
+  <div class="fade"></div>
+</section>
+
+<!-- 8 -->
+<section class="s" id="S08" data-t="패러다임의 변화">
+  <p class="pv">패러다임의 변화</p>
+  <div class="pair"><div><b>IR</b><span>Investor Relations</span></div><i>→</i><div class="to"><b>SR</b><span>Shareholder Relations</span></div></div>
+</section>
+
+<!-- 9 간지 -->
+<section class="s cv" id="S09" data-t="Hidden Hurdles">
+  <p class="no">PART 2</p><h1>Hidden Hurdles</h1><p class="sb">보이지 않는 걸림돌</p><div class="ln"></div>
+</section>
+
+<!-- 10 -->
+<section class="s" id="S10" data-t="주주우대제도">
+  <p class="eb">Hidden Hurdles</p>
+  <h2>장기적 · 우호적 주주관계 형성을 위한 문화 및 수단 부족</h2>
+  <p class="lead">현금배당, 자사주 매입 및 소각 외 다양한 주주환원 수단 필요 — <b>우호주주 확보라는 오래된 과제, 새로운 답 필요</b></p>
+  <div class="lft">
+    <div class="def"><b>일본의 주주우대제도</b><p>일정한 주식수 이상을 보유하고 있는 자사 주주에게 1년에 1~2회, 배당금 이외의 자사 혹은 타사의 제품이나 서비스를 증정 및 할인해주는 주주환원정책</p></div>
+    <div class="chart"><h5>일본 상장기업 주주우대 도입 현황</h5>
+      <div class="lg"><span><i style="background:#c9d3de"></i>실시기업 수</span><span><i style="background:var(--blue);height:3px"></i>실시기업 비중(%)</span></div>
+      <svg id="c10" viewBox="0 0 520 250" style="width:100%;height:calc(100% - 30px)"></svg></div>
+    <div class="bg2"><p><b>배경</b>개인주주 비중 증가에 따른 영향력 확대</p><p><b>목적</b>주가변동성 감소 및 우호적 주주 확보</p></div>
+  </div>
+  <div class="rt">
+    <p class="h">시장 구분별 효과</p><p class="h">시가총액별 효과</p>
+    <div class="m"><p>1. 주주 수 평균</p><table class="t"><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr>
+      <tr><td>프라임 시장</td><td class="r">9,890명</td><td class="r">19,430명</td><td class="r up">+96.5%</td></tr><tr><td>스탠다드 시장</td><td class="r">3,040명</td><td class="r">5,937명</td><td class="r up">+95.1%</td></tr><tr><td>일본 시장 전체</td><td class="r">4,913명</td><td class="r">10,327명</td><td class="r up">+110.2%</td></tr></table></div>
+    <div class="m"><p>1. 주주 수</p><table class="t"><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr>
+      <tr><td>1천억원 미만</td><td class="r">2,319명</td><td class="r">3,997명</td><td class="r up">+72.3%</td></tr><tr><td>1천억원~1조원</td><td class="r">5,960명</td><td class="r">11,580명</td><td class="r up">+94.3%</td></tr><tr><td>1조원 이상</td><td class="r">16,202명</td><td class="r">31,042명</td><td class="r up">+91.6%</td></tr></table></div>
+    <div class="m"><p>2. 주가 변동성 평균</p><table class="t"><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr>
+      <tr><td>프라임 시장</td><td class="r">43.9%</td><td class="r">36.7%</td><td class="r dn">-16.4%</td></tr><tr><td>스탠다드 시장</td><td class="r">44.3%</td><td class="r">57.0%</td><td class="r dn">-23.7%</td></tr><tr><td>일본 시장 전체</td><td class="r">46.9%</td><td class="r">36.5%</td><td class="r dn">-22.2%</td></tr></table></div>
+    <div class="m"><p>2. 주가 변동성</p><table class="t"><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr>
+      <tr><td>1천억원 미만</td><td class="r">50.0%</td><td class="r">36.5%</td><td class="r dn">-26.9%</td></tr><tr><td>1천억원~1조원</td><td class="r">46.9%</td><td class="r">36.6%</td><td class="r dn">-22.1%</td></tr><tr><td>1조원 이상</td><td class="r">43.0%</td><td class="r">36.0%</td><td class="r dn">-16.3%</td></tr></table></div>
+    <div class="m"><p>3. 밸류에이션(PER) 평균</p><table class="t"><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr>
+      <tr><td>프라임 시장</td><td class="r">14.01배</td><td class="r">14.77배</td><td class="r up">+5.4%</td></tr><tr><td>스탠다드 시장</td><td class="r">11.03배</td><td class="r">13.37배</td><td class="r up">+21.2%</td></tr><tr><td>일본 시장 전체</td><td class="r">13.17배</td><td class="r">14.32배</td><td class="r up">+8.8%</td></tr></table></div>
+    <div class="m"><p>3. 밸류에이션(PER)</p><table class="t"><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr>
+      <tr><td>1천억원 미만</td><td class="r">12.10배</td><td class="r">13.92배</td><td class="r up">+15.0%</td></tr><tr><td>1천억원~1조원</td><td class="r">12.90배</td><td class="r">13.78배</td><td class="r up">+6.9%</td></tr><tr><td>1조원 이상</td><td class="r">15.32배</td><td class="r">15.83배</td><td class="r up">+3.4%</td></tr></table></div>
+  </div>
+  <div class="bot"><div class="call">현금배당 및 자사주 외 <b>&nbsp;주주환원과 우호주주 확보의 수단&nbsp;</b>으로 시도</div><p class="src">자료 : Nezu Asia Capital Management</p></div>
+</section>
+
+<!-- 11 -->
+<section class="s" id="S11" data-t="해외 실질주주 파악 불가">
+  <p class="eb">Hidden Hurdles</p>
+  <h2>해외 실질주주 · 의결권 행사 주체 파악 불가 문제</h2>
+  <p class="lead">주주명부상 명의(Custodian)만 보이고 <b>실질주주를 파악할 수 없는</b> 국내 주주명부 체계</p>
+  <div class="lft">
+    <h5>실질주주의 확인이 불가능한 구조와 현실</h5>
+    <div class="hd2"><span>주주명부상의 명의 (Custodian)</span><span>의결권을 행사하는 실질주주로서의 운용기관 (+ 운용 · 의결권 담당자)</span></div>
+    <div class="grp"><p class="gl">국내 신탁계정 명의</p>
+      <div class="cus"><div>XX은행</div><div>△△은행</div><div>□□은행</div></div>
+      <div class="own"><div>국내 자산운용사<b>X,XXX,XXX주</b></div><div>국내 자산운용사<b>X,XXX,XXX주</b></div><div>국내 투자자문사 · 국내 보험(자산운용부)<b>X,XXX,XXX주</b></div></div></div>
+    <div class="grp"><p class="gl">해외 외국인 명의</p>
+      <div class="cus"><div>J.P.MORGAN</div><div>Citi</div><div>BNP PARIBAS</div></div>
+      <div class="own hid"><div>ex) The Vanguard Group<b>X,XXX,XXX주</b></div><div>ex) BlackRock Fund Advisors<b>XX,XXX주</b></div><div>ex) SSgA Funds Management<b>X,XXX주</b></div></div></div>
+  </div>
+  <div class="rt">
+    <h5>해외의 실질주주 확인 법규 및 제도</h5>
+    <table class="t"><thead><tr><th>국가 / 지역</th><th>제도 및 법적 근거</th></tr></thead><tbody>
+      <tr><td>미국</td><td>NOBO / OBO에 따른 실질주주 명단 제공 (SEC Rules 14b-1, 14b-2)</td></tr>
+      <tr><td>EU</td><td>SRD II에 따른 주주 식별 제도 (SRD II 제3a조 및 시행규칙 2018/1212)</td></tr>
+      <tr><td>영국</td><td>발행회사의 법정 주주정보 요구권 (Companies Act 2006 제793조, 제820조 등)</td></tr>
+      <tr><td>호주</td><td>실질 보유관계 추적조회 제도 (Corporations Act 2001, Part 6C.2)</td></tr>
+      <tr><td>일본</td><td>기관투자자의 보유현황 설명 원칙 및 실질주주확인제도 (스튜어드십코드 지침 4-2, 회사법 개정 중)</td></tr>
+      <tr class="kr"><td>한국</td><td>✕ &nbsp;<span style="font-size:17px;color:var(--sub);font-weight:500">발행회사가 실질주주를 확인할 수 있는 권리 및 방법 미존재</span></td></tr>
+    </tbody></table>
+  </div>
+  <div class="bot"><div class="call">해외 주주의 <b>&nbsp;90% 이상&nbsp;</b>이 Global Custodian 뒤에 숨겨져 식별 불가능</div><div class="call">해외 주요국은 실질주주 확인체계 보유, 국내도 제도적 기반 강화 필요</div></div>
+</section>
+
+<!-- 12 -->
+<section class="s" id="S12" data-t="외국인 의결권 행사 프로세스">
+  <p class="eb">Hidden Hurdles</p>
+  <h2>외국인 의결권 행사 프로세스 간 문제</h2>
+  <p class="lead">다단계 수탁구조로 인한 <b>촉박한 의결권 행사 기간</b> 및 의안 검토를 위한 정보제공 부재 + 집중투표 의결권 배수 미반영</p>
+  <div class="pr" style="top:300px">
+    <div><b><span class="num">1</span>다단계 수탁구조의 병목현상</b>외국인 → 의결권 행사 플랫폼 → 상임대리인 → 한국예탁원으로 이어지는 복잡한 릴레이 체계로 심각한 정보 전달 지연 발생</div>
+    <div><b><span class="num">2</span>의안 검토 및 의사결정 시간 부족</b>발행사 공지(D-15) 후 최종 투표 취합(D-3)까지 물리적 단계가 많아 실질적인 안건 분석 및 투표 시간이 며칠에 불과</div>
+    <div><b><span class="num">3</span>수동 처리로 인한 데이터 오류 리스크</b>각 기관별 데이터를 전달하고 수기로 대조하는 과정에서 핵심 데이터 누락 및 의결권 불일치 발생</div>
+    <div class="hl"><b><span class="num">4</span>집중투표 의결권 배수 미반영</b>선임할 이사 수에 따른 의결권 배수가 전달 · 처리 시스템에 반영되지 않아 의결권 전량을 배분 · 행사할 수 없는 문제</div>
+  </div>
+  <div class="flow"><h5>단계별 병목 소요 기간<span>최대 10일 이상 소요</span></h5>
+    <svg style="position:absolute;left:0;top:0;width:1250px;height:300px" viewBox="0 0 1250 300"><defs><marker id="m12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5 0 10z" fill="#0d1420"/></marker></defs>
+      <g stroke="#0d1420" stroke-width="2" fill="none"><path d="M176 118H268" marker-end="url(#m12)"/><path d="M444 118H536" marker-end="url(#m12)"/><path d="M712 118H804" marker-end="url(#m12)"/><path d="M980 118H1072" marker-end="url(#m12)"/></g>
+      <path d="M1160 166V270H88V246" stroke="#7c8696" stroke-width="1.6" fill="none" stroke-dasharray="6 6" marker-end="url(#m12)"/></svg>
+    <div class="nd" style="left:0">외국인 주주</div><div class="dd" style="left:176px">D-10</div>
+    <div class="nd" style="left:268px">Voting<br>Agency</div><div class="dd" style="left:444px">D-8</div>
+    <div class="nd" style="left:536px">상임대리인<br><small style="font-weight:500;font-size:15px">Global → Sub</small></div><div class="dd" style="left:712px">D-5</div>
+    <div class="nd" style="left:804px">한국예탁<br>결제원</div><div class="dd" style="left:980px">D-3</div>
+    <div class="nd last" style="left:1072px">발행회사<br><small style="font-weight:500;font-size:15px;opacity:.7">Issuer</small></div>
+    <div class="win" style="top:192px">의결권 행사 가능기간 약 5일</div>
+    <p class="first" style="top:280px;left:110px">최초 의결권행사 안내 기간 D-15</p>
+  </div>
+  <div class="ex"><h5>예시 · 집중투표</h5>
+    <div class="in">100주 보유 · 이사 3명 선임</div>
+    <div class="rw"><span>정상</span><div class="ok">300표를 후보자에게<br>배분 및 행사</div></div>
+    <p class="pro">Pro rata</p>
+    <div class="rw" style="margin-top:4px"><span>현재</span><div class="ng">100표만 배분 및 행사<br><small style="font-weight:500">(200표 미행사)</small></div></div>
+  </div>
+  <div class="bot"><div class="call">현행 다단계 구조에서는 물리적 지연으로 인해 실제 외국인 주주가 의안을 검토할 수 있는 기간이 <b>&nbsp;약 5일&nbsp;</b>에 불과</div></div>
+</section>
+
+<!-- 13 -->
+<section class="s" id="S13" data-t="의결권 대리행사 권유 시장의 문제점">
+  <p class="eb">Hidden Hurdles</p>
+  <h2>의결권 대리행사 권유(대행) 시장의 문제점</h2>
+  <p class="lead">위임장 대행업체 약 50개 난립 중 — <b>대리 과정에서 개인정보 유출, 위임장 위변조 등 심각한 문제</b> 다수 존재</p>
+  <div class="lft">
+    <div class="def"><b>위임장 대행</b>자본시장법 제152조 ~ 158조에 근거하여 회사를 대신하여 주주로부터 의결권 위임장을 직접 수거하고 관련 사무를 처리하는 업무</div>
+    <div class="fl">
+      <div><div class="n">상장기업</div><h6>의결권 대리행사 권유 위탁</h6><p>주민등록번호가 포함된 주주명부 제공</p></div>
+      <div class="bad"><div class="n m">대행업체</div><h6>위임장 권유</h6><p>주주의 집으로 찾아간 뒤 주주 신분증을 개인 휴대폰으로 촬영 및 서명 수취</p>
+        <ol><li><i>1</i>개인정보 동의 절차 없음</li><li><i>2</i>스마트폰 내 개인정보(신분증) 파기 확인 불가</li><li><i>3</i>실시간 추적 불가로 실제 이행 여부 확인 불가</li><li><i>4</i>주주 연락처 부재로 진위 여부 확인 불가</li></ol></div>
+      <div class="bad"><div class="n">주주</div><h6>주주권 침해 및 개인정보 유출</h6>
+        <ol><li><i>1</i>위임장 위변조 시 개인 주주의 권리 침해</li><li><i>2</i>신분증, 주민등록번호, 주소 정보 유출 사고</li></ol></div>
+    </div>
+    <div class="stat"><div class="s1">연간 약 <b>300개</b> 기업이 위임장 대행 위탁 중 &nbsp;/&nbsp; 약 <b>50개</b>의 위임장 대행업체 존재</div><div class="call">연간 300개 기업의 수백만 주주의 개인정보가 유출 위험에 노출</div></div>
+  </div>
+  <img class="man" src="img/man-phone.webp" alt="">
+</section>
+
+<!-- 14 -->
+<section class="s" id="S14" data-t="분산된 서비스 체계">
+  <p class="eb">Hidden Hurdles</p>
+  <h2>주주총회 단계별 분산된 서비스 체계</h2>
+  <p class="lead">단계마다 사업자가 파편화되어 <b>데이터 단절, 의결권 계산 오류, 중복 비용, 책임 불명확</b> 발생</p>
+  <div class="st">
+    <div><div class="tt"><b>사전준비</b><span>약 D-60~16</span></div><div class="sv">
+      <div class="it"><b>전략수립 등</b><span>컨설팅펌, 법무법인 등</span><em class="many">다수</em></div>
+      <div class="it"><b>실질주주식별</b><span>SID 전문 업체</span><em>소수</em></div></div></div>
+    <div><div class="tt"><b>소집통지</b><span>약 D-15</span></div><div class="sv">
+      <div class="it"><b>주주명부 / 소집통지</b><span>명의개서대행기관</span><em>3개사</em></div></div></div>
+    <div><div class="tt"><b>사전투표</b><span>약 D-14~1</span></div><div class="sv">
+      <div class="it"><b>전자투표 / 전자위임장</b><span>전자투표관리기관</span><em>3개사</em></div>
+      <div class="it"><b>서면위임장</b><span>의결권 대행 업체</span><em class="many">약 50개사</em></div></div></div>
+    <div><div class="tt"><b>주주총회</b><span>D-day</span></div><div class="sv two">
+      <div class="it"><b>현장주주총회</b><span>주총 대행 업체</span><em>소수</em></div>
+      <div class="it"><b>주주총회 생중계</b><span>생중계 업체</span><em>3개사</em></div>
+      <div class="it"><b>현장전자표결</b><span>전자표결 솔루션 업체</span><em>2개사</em></div>
+      <div class="it"><b>전자주주총회</b><span>전자주주총회관리기관</span><em>2개사</em></div></div></div>
+  </div>
+  <div class="pb">
+    <div><b>주주총회 단계별 구조적 문제</b><p>각 단계마다 고유의 구조적 문제가 산재해 있으며, 단계별 사업자가 파편화되어 있어 데이터 단절, 의결권 계산 오류, 중복 비용, 책임 불명확 발생</p></div>
+    <div><b>통합솔루션 사업자 부재 문제</b><p>현재 시장에 전 과정을 통합 제공하는 사업자 부재 — 상장기업은 단계마다 별도 개별 업체와 계약 필요</p></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="s" id="S15" data-t="전자주총 의무화 대비 체계">
+  <p class="eb">Hidden Hurdles</p>
+  <h2>전자주총 의무화 대비 체계</h2>
+  <p class="lead">기업의 전자주총 준비 기간 촉박 — <b>시스템과 운영역량을 동시에 갖춘 관리기관</b> 필요</p>
+  <div class="sys">
+    <div class="gh"><span class="chip d">전자주주총회 = 고난이도의 시스템 설계 및 서비스 제공 능력</span><span style="font-size:17px;color:var(--mut);font-weight:500">사전투표 ~ 온 · 오프라인 주주총회, 법령 준수, 보안 · 안정성, 전 과정 인력지원</span></div>
+    <div class="rq"><h6>사전 의결권 통합<span>사전투표 단계</span></h6><ol><li><i>1</i>전자투표 / 위임 내역, 외국인 행사내역 통합 DB화</li><li><i>2</i>사전투표 vs. 자사 서면위임장 중복 체크 &amp; 표결인정처리</li><li><i>3</i>자사 vs. 타사 위임장 중복 체크 &amp; 표결인정처리</li><li><i>4</i>자사 · 타사 위임장 집중투표 표분배 처리</li></ol></div>
+    <div class="rq"><h6>현장 · 온라인 출석<span>주주총회 당일</span></h6><ol><li><i>5</i>현장출석 · 전자출석 중 한 곳만 출석인정 처리</li></ol>
+      <p style="margin-top:14px;font-size:16px;color:var(--mut);line-height:1.5">현장출석 · 현장서면투표 · 현장전자투표<br>전자출석 · 온라인투표 · 실시간 중계 / 양방향 의사</p></div>
+    <div class="rq"><h6>표결 · 집계<span>실시간 처리</span></h6><ol><li><i>6</i>표결 데이터 실시간 집계</li><li><i>7</i>의안별 출석집계 · 표결내역 연동</li></ol></div>
+    <div class="op"><b>운영<br><small style="font-weight:500;font-size:14px;opacity:.75">인력 · 생중계 · 보안</small></b><span>사전단계부터 주주총회 당일까지의 운영</span><span>현장운영 · 기술인력지원</span><span>전자주주총회의 필수 요소 ‘생중계’</span><span>생중계 현장지원</span><span>시스템 안정성 · 신뢰성, 보안 / 인프라</span></div>
+  </div>
+  <div class="tl"><h5>촉박한 준비 일정</h5><ul>
+    <li class="ok"><b>상법</b>개정 (O)</li><li class="ok"><b>시행령</b>개정 (O)</li><li class="no"><b>법무부</b>고시 (X)</li><li class="gap"></li>
+    <li><b>09/17</b>한국상장회사협의회 전자주주총회 운영실무 매뉴얼</li><li><b>11/25</b>법무부 전자주주총회 가이드라인</li><li class="me"><b>11/30</b>IR큐더스 전자주총 플랫폼 시연 설명회</li><li><b>12/15</b>한국예탁결제원 전자주총 플랫폼 시연 설명회</li><li class="end"><b>01/01</b>전자주주총회 제도 시행</li></ul></div>
+</section>
+
+<!-- 16 간지 -->
+<section class="s cv" id="S16" data-t="앞으로의 주주총회">
+  <p class="no">PART 3</p><h1>앞으로의 주주총회</h1><p class="sb">대규모 · 장시간 · 건설적 대화의 장</p><div class="ln"></div>
+</section>
+
+<!-- 17 -->
+<section class="s" id="S17" data-t="대규모 · 장시간 주총">
+  <p class="eb">앞으로의 주주총회</p>
+  <h2>대규모 · 장시간 주총에 대비한 운영 설계</h2>
+  <p class="lead">전자출석에 의한 <b>참여자 확대</b> 및 아젠다 복잡화에 따른 <b>진행시간 증가</b> 예상</p>
+  <div class="two">
+    <div><h5>일본 주주총회 참석자 Top 15</h5><table class="t" id="t17a"></table></div>
+    <div><h5>일본 주주총회 진행시간 Top 15</h5><table class="t" id="t17b"></table></div>
+  </div>
+  <p class="src">주 : 2018년 기준 · 자료 : 東洋経済新報社</p>
+</section>
+
+<!-- 18 -->
+<section class="s" id="S18" data-t="참여자 · 진행시간 증가">
+  <p class="eb">앞으로의 주주총회</p>
+  <h2>참여자 · 진행시간 ↑</h2>
+  <p class="lead">대규모 참석에 대비한 <b>출석 · 질의 · 표결 체계</b> 운영 필요</p>
+  <div class="grid"><div style="background-image:url(img/agm1.webp)"></div><div style="background-image:url(img/agm2.webp)"></div><div style="background-image:url(img/agm3.webp)"></div><div style="background-image:url(img/agm4.webp)"></div><div style="background-image:url(img/agm5.webp)"></div><div style="background-image:url(img/agm6.webp)"></div></div>
+</section>
+
+<!-- 19 -->
+<section class="s" id="S19" data-t="주주총회 ≠ 행사">
+  <p class="eb">앞으로의 주주총회</p>
+  <h2>주주총회 ≠ 행사</h2>
+  <p class="lead">기업과 주주 간의 <b>건설적인 대화의 장</b>으로 진화 (혹은 창과 방패 간 대결의 장)</p>
+  <div class="grp" style="left:104px;width:560px"><p class="gt">주주관리 및 전략</p><h5>사전준비 및 관계관리</h5><div class="row" style="grid-template-columns:repeat(3,1fr)">
+    <div class="cd"><i>1</i><b>컨설팅 / 자문</b><p>전략 수립, 법규 대응, 주총 시나리오</p></div>
+    <div class="cd"><i>2</i><b>SID</b><p>실질주주확인 및 사전 SR 활동</p></div>
+    <div class="cd"><i>3</i><b>주주우대</b><p>주주 로열티 강화 혜택 프로그램</p></div></div></div>
+  <div class="grp" style="left:704px;width:390px"><p class="gt">의결권</p><h5>사전투표 및 의결권 확보</h5><div class="row" style="grid-template-columns:repeat(2,1fr)">
+    <div class="cd"><i>4</i><b>전자투표 /<br>전자위임장</b><p>사전투표 독려</p></div>
+    <div class="cd"><i>5</i><b>의결권 대리<br>행사 권유</b><p>정직하고 안전한 업체 이용</p></div></div></div>
+  <div class="grp" style="left:1134px;right:104px"><p class="gt">주주총회</p><h5>주주총회 개최 및 운영</h5><div class="row" style="grid-template-columns:repeat(3,1fr)">
+    <div class="cd"><i>6</i><b>현장<br>주주총회</b><p>전자적 방식의 현장투표 도입</p></div>
+    <div class="cd"><i>7</i><b>주주총회<br>생중계</b><small>의무화 X</small><p>실시간 온라인 주주 참관</p></div>
+    <div class="cd e"><i>8</i><b>전자<br>주주총회</b><small style="color:var(--blue)">의무화</small><p>관리기관과의 철저한 준비 및 협업</p></div></div></div>
+  <span class="arr" style="left:668px"></span><span class="arr" style="left:1098px"></span>
+  <div class="one"><div class="br"></div><div class="call">하나의 컴플라이언스, 하나의 통합된 시스템, 하나의 DB 체계</div></div>
+</section>
+
+<!-- 20 간지 -->
+<section class="s cv" id="S20" data-t="주주총회는 IR큐더스">
+  <p class="no">PART 4</p><h1>주주총회는 IR큐더스</h1><p class="sb">주주관리부터 전자주주총회까지</p><div class="ln"></div>
+</section>
+
+<!-- 21 -->
+<section class="s" id="S21" data-t="주주관리 및 주주총회를 위한 A to Z">
+  <p class="eb">주주총회는 IR큐더스</p>
+  <h2>주주관리 및 주주총회를 위한 A to Z</h2>
+  <p class="lead">주주관리 및 주주총회의 전 주기를 포괄하는 하나의 마스터솔루션 — <b>실질주주분석부터 의결권, 전자주주총회까지 국내 유일의 End-to-End 통합 인프라</b></p>
+  <div class="th">
+    <div><small>Theme 1.</small><span>데이터 기반 전략</span><b>전략 / 진단</b></div>
+    <div><small>Theme 2.</small><span>로열티 구축</span><b>우호주주 확보</b></div>
+    <div><small>Theme 3.</small><span>신뢰 기반 다채널</span><b>사전 의결권 확보</b></div>
+    <div><small>Theme 4.</small><span>하이브리드 운영</span><b>디지털 전환</b></div>
+    <div><small>Theme 5.</small><span>차세대 인프라</span><b>법규 준수</b></div>
+  </div>
+  <div class="band"><div class="lb"><span>8대 핵심서비스</span><span>All-in-One Digital SR Service</span></div>
+    <div class="sv">
+      <div><p><i>1</i>컨설팅 / 자문</p><p><i>2</i>SID</p></div>
+      <div><p><i>3</i>주주우대</p></div>
+      <div><p><i>4</i>전자투표 / 전자위임장</p><p><i>5</i>의결권 대리행사 권유</p></div>
+      <div><p><i>6</i>현장주주총회</p><p><i>7</i>주주총회 생중계</p></div>
+      <div><p><i>8</i>전자주주총회</p></div>
+    </div></div>
+  <p class="fb">Feedback</p>
+  <div class="pl">
+    <div><h6>하나의 디지털 플랫폼</h6><ul><li>단일 플랫폼에서 End-to-End 운영</li><li>추가 시스템 도입 없이 하나의 시스템으로 이용</li><li>이용 서비스 간 자동 연계로 업무 효율 극대화</li></ul></div>
+    <div><h6>하나의 통합 데이터</h6><ul><li>전 과정 데이터를 실시간 연동 및 통합관리</li><li>데이터 중복 · 불일치 원천 제거</li><li>축적 데이터 기반 차기 전략 수립에 즉시 활용</li></ul></div>
+    <div><h6>하나의 컴플라이언스</h6><ul><li>전자주총 · 집중투표 등 급변하는 규제 간편 대응</li><li>개별 사업자로는 불가능한 법규 준수 체계 완비</li><li>중앙 업데이트로 기업의 대응 부담 제거</li></ul></div>
+  </div>
+</section>
+
+<!-- 22~45 세션 4 장표(화이트) -->
+<section class="s k" data-k="K17k" data-t="KOSMOS"></section>
+<section class="s k" data-k="K17" data-t="IR큐더스의 통합 서비스 체계"></section>
+<section class="s k" data-k="K18a" data-t="KISM"></section>
+<section class="s k" data-k="K18c" data-t="KOSMOS admin"></section>
+<section class="s k" data-k="K18b" data-t="KOSMOS"></section>
+<section class="s k" data-k="K19k" data-t="KOSMOS Club"></section>
+<section class="s k" data-k="K21" data-t="A to Z"></section>
+<section class="s k" data-k="K21b" data-t="시스템"></section>
+<section class="s k" data-k="K22s" data-t="시스템 구성도"></section>
+<section class="s k" data-k="K23" data-t="기업용 관리자 시스템"></section>
+<section class="s k" data-k="K23b" data-t="사전 의결권 통합"></section>
+<section class="s k" data-k="K24a" data-t="의결권 대리행사 권유"></section>
+<section class="s k" data-k="K24b" data-t="현장 출석 · 전자표결"></section>
+<section class="s k" data-k="K24c" data-t="생중계"></section>
+<section class="s k" data-k="K25" data-t="온 · 오프라인 제어"></section>
+<section class="s k" data-k="K25b" data-t="사회자 · 의장 화면"></section>
+<section class="s k" data-k="K26" data-t="주주용 서비스"></section>
+<section class="s k" data-k="K28b" data-t="테스트 모드"></section>
+<section class="s k" data-k="K28p" data-t="특허"></section>
+<section class="s k" data-k="K27" data-t="운영지원"></section>
+<section class="s k" data-k="K28a" data-t="온보딩"></section>
+<section class="s k" data-k="K28c" data-t="사전점검 · 현장지원"></section>
+<section class="s k" data-k="K28d" data-t="장애대응"></section>
+<section class="s k" data-k="K29" data-t="믿고 맡길 수 있는 기반"></section>
+
+<!-- 46 -->
+<section class="s cv" id="S46" data-t="감사합니다">
+  <h1>감사합니다.</h1><p class="sb">IR큐더스 · 박성용 본부장</p><div class="ln"></div>
+</section>
+
+<div class="pg" id="pg"></div>
+</div>
+<div id="hint">← → · Space 넘기기 &nbsp;·&nbsp; F 전체화면 &nbsp;·&nbsp; 번호 + Enter 이동</div>
+
+<script>
+(()=>{
+/* 17p 표 · 10p 차트 데이터 */
+const A=[[1,'2914','일본담배산업','6,020','1:59'],[2,'6752','파나소닉','5,672','1:58'],[3,'7203','도요타자동차','5,258','1:58'],[4,'9437','NTT도코모','4,209','1:53'],[5,'7201','닛산자동차','4,188','1:53'],[6,'8002','마루베니','3,794','2:06'],[7,'4921','팬클','3,609','1:52'],[8,'4912','라이온','3,540','2:01'],[9,'7829','사만사타바사재팬','3,356','1:58'],[10,'8601','다이와증권그룹','3,192','1:58'],[11,'3099','미쓰코시이세탄홀딩스','3,187','2:09'],[12,'2502','아사히그룹홀딩스','3,167','1:55'],[13,'4502','다케다약품공업','3,091','2:41'],[14,'2802','아지노모토','2,942','1:49'],[15,'8001','이토추상사','2,549','1:57']];
+const B=[[1,'9503','간사이전력','3:23','714'],[2,'8358','스루가은행','3:15','406'],[3,'8848','레오팔레스21','3:13','181'],[4,'9506','도호쿠전력','2:58','735'],[5,'9508','규슈전력','2:46','549'],[6,'9507','시코쿠전력','2:44','238'],[7,'7832','반다이남코홀딩스','2:42','2,476'],[8,'9501','도쿄전력홀딩스','2:42','1,496'],[9,'9504','주고쿠전력','2:42','389'],[10,'3001','가타쿠라공업','2:32','301'],[11,'9041','긴테쓰그룹홀딩스','2:31','1,492'],[12,'8306','미쓰비시UFJ파이낸셜그룹','2:30','1,315'],[13,'6702','후지쓰','2:29','2,133'],[14,'4583','카이오무바이오사이언스','2:28','81'],[15,'9513','J-POWER','2:28','639']];
+const tb=(id,h,rows,k)=>{document.getElementById(id).innerHTML='<thead><tr>'+h.map((x,i)=>`<th class="${i>2?'r':''}">${x}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((x,i)=>`<td class="${i>2?'r':''} ${i===k?'k':''} ${i<2?'mu':''}">${x}</td>`).join('')+'</tr>').join('')+'</tbody>';};
+tb('t17a',['순위','종목코드','기업명','참석자(명)','진행시간(분)'],A,3);
+tb('t17b',['순위','종목코드','기업명','진행시간(분)','참석자(명)'],B,3);
+{const n=[570,632,748,807,868,952,1008,1081,1089,1038,1018,1038,1060,1094,1150,1227,1307,1368,1450,1521],p=[16.9,18,20.7,22.3,23.6,25.3,26.1,27.1,28.2,27.3,27.3,28.5,29.7,30.6,31.9,33.5,35.5,36.7,38.5,39.9];
+ const W=520,H=250,L=44,R=40,T=14,Bt=34,cw=(W-L-R)/n.length,y1=v=>T+(H-T-Bt)*(1-v/2000),y2=v=>T+(H-T-Bt)*(1-v/45);let s='';
+ [0,500,1000,1500,2000].forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${y1(v)}" y2="${y1(v)}" stroke="#e3e8ef"/><text x="${L-8}" y="${y1(v)+4}" font-size="11" fill="#7c8696" text-anchor="end">${v.toLocaleString()}</text>`);
+ [0,15,30,45].forEach(v=>s+=`<text x="${W-R+8}" y="${y2(v)+4}" font-size="11" fill="#0081cc">${v}</text>`);
+ n.forEach((v,i)=>{const x=L+i*cw+cw*.18;s+=`<rect x="${x}" y="${y1(v)}" width="${cw*.64}" height="${H-Bt-y1(v)}" rx="2" fill="#c9d3de"/>`;if(i%3===0||i===19)s+=`<text x="${x+cw*.32}" y="${H-Bt+18}" font-size="11" fill="#7c8696" text-anchor="middle">'${String(i).padStart(2,'0')}</text>`;});
+ s+=`<polyline fill="none" stroke="#0081cc" stroke-width="2.5" points="${p.map((v,i)=>`${L+i*cw+cw/2},${y2(v)}`).join(' ')}"/>`;
+ s+=`<circle cx="${L+19*cw+cw/2}" cy="${y2(39.9)}" r="4.5" fill="#0081cc"/><text x="${L+19*cw+cw/2-6}" y="${y2(39.9)-10}" font-size="13" font-weight="700" fill="#0081cc" text-anchor="end">39.9%</text>`;
+ document.getElementById('c10').innerHTML=s;}
+
+/* 무대 맞춤 */
+const st=document.getElementById('stage');
+const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`;st.style.transformOrigin='50% 50%';st.style.left='50%';st.style.top='50%';st.style.marginLeft='0';};
+st.style.transformOrigin='50% 50%';addEventListener('resize',fit);fit();
+
+/* 진행 */
+const S=[...document.querySelectorAll('.s')],kn=document.getElementById('kn'),pg=document.getElementById('pg');
+let i=-1,K=null,kReady=null;
+const s4=()=>{try{return kn.contentWindow.S4||null;}catch(e){return null;}};
+const loadK=()=>kReady||(kReady=new Promise(r=>{kn.onload=()=>{const t=setInterval(()=>{if(s4()){clearInterval(t);r();}},50);};kn.src='../session4.html?embed=1&a=16x9&lt=1';}));
+async function show(n,back){n=Math.max(0,Math.min(S.length-1,n));const s=S[n];
+  S.forEach(x=>x.classList.toggle('on',x===s));i=n;
+  pg.innerHTML=n===0?'':`<b>${n+1}</b> / ${S.length}`;
+  history.replaceState(null,'','#'+(n+1));
+  if(s.dataset.k){await loadK();const a=s4();if(!a)return;const j=a.find(s.dataset.k);a.enter(j,0);if(back){const m=a.steps;if(m)a.enter(j,m);}kn.classList.add('on');}
+  else{kn.classList.remove('on');const a=s4();if(a)try{kn.contentWindow.document.querySelectorAll('video').forEach(v=>v.pause());}catch(e){}}}
+function next(){const s=S[i];if(s&&s.dataset.k){const a=s4();if(a&&a.step<a.steps){a.next();return;}}if(i<S.length-1)show(i+1);}
+function prev(){const s=S[i];if(s&&s.dataset.k){const a=s4();if(a&&a.step>0){a.prev();return;}}if(i>0)show(i-1,true);}
+let buf='',bt;
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)&&!(k==='Enter'&&buf)){e.preventDefault();next();}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev();}
+  else if(k==='Home')show(0);else if(k==='End')show(S.length-1);
+  else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}
+  else if(/^[0-9]$/.test(k)){buf+=k;clearTimeout(bt);bt=setTimeout(()=>buf='',1500);}
+  if(k==='Enter'&&buf){show(+buf-1);buf='';}});
+addEventListener('click',e=>{if(e.target.closest('a,button'))return;(e.clientX>innerWidth/3)?next():prev();});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)(d<0?next:prev)();tx=null;},{passive:true});
+let mt;addEventListener('mousemove',()=>{document.body.classList.add('mv');clearTimeout(mt);mt=setTimeout(()=>document.body.classList.remove('mv'),1800);});
+loadK();
+show(Math.max(0,(+location.hash.slice(1)||1)-1));
+window.DECK={show,next,prev,get i(){return i},get n(){return S.length}};
+})();
+</script>
+</body>
+</html>
