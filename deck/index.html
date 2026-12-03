@@ -592,6 +592,7 @@ body.mv #hint{opacity:1}
       <path d="M1136 556H1292"/><path class="bl" d="M1136 796H1292"/><path class="bl" d="M1490 796H1524"/>
       <path d="M324 544V600"/><path d="M324 684V740"/>
     </g>
+    <g class="hd6" fill="none" stroke="none" stroke-width="2.4"><path d="M324 544V606" marker-end="url(#m6)"/><path d="M324 684V746" marker-end="url(#m6)"/><path d="M1136 556H1300" marker-end="url(#m6)"/><path d="M1136 796H1300" stroke-width="2.6" marker-end="url(#m6b)"/><path d="M1490 796H1532" stroke-width="2.6" marker-end="url(#m6b)"/></g>
 </svg>
   <div class="bx" style="left:144px;top:470px;width:360px">주주명부</div>
   <div class="bx" style="left:144px;top:610px;width:360px">주총의안</div>
@@ -997,5 +998,7 @@ window.DECK={show,next,prev,get i(){return i},get n(){return S.length}};
 <script>(()=>{const f=()=>{const l=document.querySelector('#S11 .lft'),b=l&&l.querySelector('.cbx');if(!b)return;const g=l.querySelectorAll('.grp'),L=l.getBoundingClientRect(),k=L.width/l.offsetWidth||1;
  const t=(g[0].getBoundingClientRect().top-L.top)/k-24,bt=(g[1].getBoundingClientRect().bottom-L.top)/k+12;b.style.top=t+'px';b.style.height=(bt-t)+'px';};
  if(document.fonts)document.fonts.ready.then(f);addEventListener('load',f);addEventListener('resize',f);})();</script>
+<script>/* 12/03 흐르는 선(.m)이 화살표 머리(.h) 위로 지나가지 않게: 머리를 각 svg 맨 위로 */
+document.querySelectorAll('#S12 svg.ln,#S14 svg.ln,#S21 svg.fl').forEach(sv=>{sv.querySelectorAll('.h').forEach(h=>{const c=getComputedStyle(h);['--d','--hd'].forEach(v=>{const x=c.getPropertyValue(v).trim();if(x)h.style.setProperty(v,x);});sv.appendChild(h);});});</script>
 </body>
 </html>
