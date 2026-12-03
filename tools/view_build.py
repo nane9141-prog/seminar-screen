@@ -26,23 +26,24 @@ SKIP_FILES = {'sw.js', 'CNAME', '.gitignore', '.nojekyll'}
 SKIP_EXT = {'.py', '.bat', '.md', '.zip', '.psd', '.ai', '.pptx', '.xlsx'}
 PLAIN_EXT = {'.mp4', '.webm', '.mov', '.m4v', '.mp3', '.wav', '.m4a', '.ogg'}
 
-# 목록에 보일 자료 (경로, 제목, 설명)
+# 목록에 보일 자료: (분류, 소분류, [(경로, 제목, 설명, 썸네일)])
 LIST = [
-    ('발표자료', [
-        ('deck/index.html', '전자주총 실무 관리', '16:9 발표자료 · IR큐더스'),
-        ('session1.html', '세션 1', '전자주주총회 제도 도입 및 진행 관련 주요 실무 쟁점'),
-        ('session2.html', '세션 2', '상법 개정과 전자주총이 몰고 올 기업 경영의 지각변동'),
-        ('session4.html', '세션 4', '전자주주총회 도입 · 운영 방안 및 통합 솔루션 소개'),
-        ('session4.html?a=16x9', '세션 4 · 16:9', '빔프로젝터 비율'),
-        ('session0.html', '한국주주총회연구소 소개', '연구소장 소개 + 소개 발표'),
+    ('제안서 · 설명자료', '', [
+        ('deck/index.html', '전자주총 실무 관리', '현장에서의 의결권 취합 및 의결권 대리행사 권유 전략 · 16:9', 'deck/thumb/01.webp'),
     ]),
-    ('현장 스크린', [
-        ('index.html', '메인 스크린', '21:8 · 시나리오 송출'),
-        ('control.html', '운영 입력', '메인 스크린 조작'),
-        ('mc.html', '사회자 대본', ''),
-        ('led.html', '양쪽 LED', '4:3 · 메인 연동'),
-        ('led.html?a=16x9', '빔프로젝터', '16:9 · 메인 연동'),
-        ('lobby/index.html', '로비 스크린', '16:9 롤링'),
+    ('세미나 자료', '세션별 발표자료', [
+        ('session1.html', '세션 1', '전자주주총회 제도 도입 및 진행 관련 주요 실무 쟁점', ''),
+        ('session2.html', '세션 2', '상법 개정과 전자주총이 몰고 올 기업 경영의 지각변동', ''),
+        ('session4.html', '세션 4', '전자주주총회 도입 · 운영 방안 및 통합 솔루션 소개', ''),
+        ('session4.html?a=16x9', '세션 4 · 16:9', '빔프로젝터 비율', ''),
+        ('session0.html', '한국주주총회연구소 소개', '연구소장 소개 + 소개 발표', ''),
+    ]),
+    ('세미나 자료', '현장 스크린', [
+        ('index.html', '메인 스크린', '21:8 · 시나리오 송출', ''),
+        ('control.html', '운영 입력', '메인 스크린 조작', ''),
+        ('mc.html', '사회자 대본', '진행 순서 · 대본', ''),
+        ('led.html', '양쪽 LED', '4:3 · 메인 연동', ''),
+        ('led.html?a=16x9', '빔프로젝터', '16:9 · 메인 연동', ''),
     ]),
 ]
 
@@ -60,14 +61,28 @@ def mime(p):
 
 
 def main():
+    # 같은 비밀번호로 다시 빌드하면 솔트를 유지하고, 내용이 안 바뀐 파일은 이전 암호문을 그대로 재사용한다(저장소 용량 절약).
+    prev, salt = {}, None
+    try:
+        cfg = json.load(open(os.path.join(OUT, 'salt.json')))
+        s0 = bytes.fromhex(cfg['salt'])
+        k0 = hashlib.pbkdf2_hmac('sha256', PW.encode(), s0, cfg['iter'], 32)
+        b = open(os.path.join(OUT, 'enc', 'm.bin'), 'rb').read()
+        m0 = json.loads(AESGCM(k0).decrypt(b[:12], b[12:], None))
+        if cfg['iter'] == ITER:
+            salt, prev = s0, {k: v for k, v in m0['files'].items() if 'e' in v and 'h' in v}
+    except Exception:
+        pass
     if os.path.isdir(OUT):
-        for n in os.listdir(OUT):  # 이전 빌드 결과만 지움 (.git 은 남김)
+        for n in os.listdir(OUT):  # 이전 빌드 결과 정리 (.git 과 재사용 후보 암호문은 남김)
             if n == '.git':
                 continue
             q = os.path.join(OUT, n)
+            if n == 'enc' and prev:
+                continue
             shutil.rmtree(q) if os.path.isdir(q) else os.remove(q)
     os.makedirs(os.path.join(OUT, 'enc'), exist_ok=True)
-    salt = secrets.token_bytes(16)
+    salt = salt or secrets.token_bytes(16)
     key = hashlib.pbkdf2_hmac('sha256', PW.encode(), salt, ITER, 32)
     aes = AESGCM(key)
 
@@ -91,15 +106,24 @@ def main():
                 files[rel] = {'p': rel, 't': mime(rel)}
                 n_plain += 1
             else:
-                fid = secrets.token_hex(10)
                 data = open(ap, 'rb').read()
-                open(os.path.join(OUT, 'enc', fid + '.bin'), 'wb').write(enc(data))
-                files[rel] = {'e': fid, 't': mime(rel)}
-                n_enc += 1
-                sz += len(data)
+                h = hashlib.sha256(data).hexdigest()[:24]
+                pv = prev.get(rel)
+                if pv and pv['h'] == h and os.path.exists(os.path.join(OUT, 'enc', pv['e'] + '.bin')):
+                    fid = pv['e']
+                else:
+                    fid = secrets.token_hex(10)
+                    open(os.path.join(OUT, 'enc', fid + '.bin'), 'wb').write(enc(data))
+                    n_enc += 1
+                    sz += len(data)
+                files[rel] = {'e': fid, 't': mime(rel), 'h': h}
 
-    lst = [{'g': g, 'items': [{'u': u, 'h': h, 's': s} for (u, h, s) in it if u.split('?')[0] in files]} for g, it in LIST]
+    lst = [{'g': g, 'sg': sg, 'items': [{'u': u, 'h': h, 's': s, 'th': th if th in files else ''} for (u, h, s, th) in it if u.split('?')[0] in files]} for g, sg, it in LIST]
     man = {'v': 1, 'files': files, 'list': lst}
+    used = {v['e'] + '.bin' for v in files.values() if 'e' in v}
+    for n in os.listdir(os.path.join(OUT, 'enc')):
+        if n != 'm.bin' and n not in used:
+            os.remove(os.path.join(OUT, 'enc', n))
     open(os.path.join(OUT, 'enc', 'm.bin'), 'wb').write(enc(json.dumps(man, ensure_ascii=False).encode()))
     json.dump({'salt': salt.hex(), 'iter': ITER}, open(os.path.join(OUT, 'salt.json'), 'w'))
 
@@ -109,8 +133,11 @@ def main():
     logo = os.path.join(SRC, 'assets', 'irk-wordmark-white.svg')
     if os.path.exists(logo):
         shutil.copy2(os.path.join(SRC, 'assets', 'irk-white.svg'), os.path.join(OUT, 'logo.svg'))
+    bg = os.path.join(SRC, 'deck', 'img', 'back2.webp')   # 게이트 배경(내용 없는 그라데이션 이미지라 공개)
+    if os.path.exists(bg):
+        shutil.copy2(bg, os.path.join(OUT, 'bg.webp'))
     open(os.path.join(OUT, '.nojekyll'), 'w').close()
-    print(f'암호화 {n_enc}개 ({sz/1e6:.1f}MB) · 공개 미디어 {n_plain}개 → {OUT}')
+    print(f'새로 암호화 {n_enc}개 ({sz/1e6:.1f}MB) · 공개 미디어 {n_plain}개 → {OUT}')
 
 
 if __name__ == '__main__':
