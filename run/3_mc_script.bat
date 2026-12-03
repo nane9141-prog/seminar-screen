@@ -5,7 +5,7 @@ rem MC script screen (tablet/laptop for the MC).
 set "CHROME=C:\Program Files\Google\Chrome\Application\chrome.exe"
 if not exist "%CHROME%" set "CHROME=C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
 if not exist "%CHROME%" set "CHROME=%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe"
-set "BASE=https://nane9141-prog.github.io/seminar-screen"
+set "BASE=https://nane9141-prog.github.io/document-view/v"
 set "PROFILE=C:\seminar-chrome"
 rem ---- first run: preset profile (notifications/translate/password/default-browser OFF) ----
 if not exist "%PROFILE%\Default\Preferences" (
