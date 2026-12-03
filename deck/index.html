@@ -373,12 +373,26 @@ table.t .c{text-align:center}
 #S21 .band .sv div:not(:last-child):after{content:"";position:absolute;right:-15px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:10px solid #5fd0ff;border-right:0}
 #S21 .band .sv p{color:#fff;font-size:18.5px;font-weight:650;display:flex;align-items:center;gap:8px}
 #S21 .band .sv p i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#2e8bff;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
-#S21 .fb{position:absolute;left:104px;right:104px;top:676px;text-align:center;font-size:16px;color:var(--mut);font-weight:600}
-#S21 .fb:before,#S21 .fb:after{content:"";display:inline-block;width:560px;border-top:1.5px dashed var(--line2);vertical-align:middle;margin:0 18px}
-#S21 .pl{position:absolute;left:104px;right:104px;top:724px;bottom:96px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-#S21 .pl div{border-radius:18px;background:var(--card);padding:22px 26px}
+#S21 svg.fl{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible;pointer-events:none}
+#S21 svg.fl path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#S21 svg.fl .b{stroke:var(--blue);stroke-width:2.6;stroke-dasharray:1;stroke-dashoffset:1}
+#S21 svg.fl .b.c{stroke-width:2}
+#S21 svg.fl .m{stroke:#5fd0ff;stroke-width:5;stroke-dasharray:6 34;opacity:0}
+#S21 svg.fl .h{fill:var(--blue);stroke:none;opacity:0}
+#S21 .fbk{position:absolute;left:50%;top:712px;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;height:44px;padding:0 22px;border-radius:22px;background:#fff;border:2px solid var(--blue);color:var(--blue);font-size:19px;font-weight:750;white-space:nowrap}
+#S21 .fbk svg{width:22px;height:22px}
+#S21 .fbk span{color:var(--sub);font-weight:600}
+#S21.on .fbk svg{animation:s21R 2.4s linear infinite}
+#S21.on svg.fl .b{animation:s12D 1.4s cubic-bezier(.45,0,.25,1) .4s both}
+#S21.on svg.fl .b.c{animation:s12D .5s cubic-bezier(.4,0,.2,1) var(--d) both}
+#S21.on svg.fl .h{animation:s12F .2s ease var(--hd) both}
+#S21.on svg.fl .m{animation:s12F .4s ease 1.8s both,s12M 1.6s linear 1.8s infinite}
+@keyframes s21R{to{transform:rotate(-360deg)}}
+@media (prefers-reduced-motion:reduce){#S21 svg.fl *,#S21 .fbk svg{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}#S21 svg.fl .m{display:none}}
+#S21 .pl{position:absolute;left:104px;right:104px;top:772px;bottom:96px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+#S21 .pl div{border-radius:18px;background:var(--card);padding:22px 26px;border-top:3px solid var(--blue)}
 #S21 .pl h6{font-size:23px;font-weight:750;color:var(--blue)}
-#S21 .pl ul{margin-top:16px;list-style:none;display:flex;flex-direction:column;gap:12px}
+#S21 .pl ul{margin-top:14px;list-style:none;display:flex;flex-direction:column;gap:10px}
 #S21 .pl li{position:relative;padding-left:16px;font-size:20.5px;color:var(--sub);line-height:1.4}
 #S21 .pl li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--teal)}
 #S21 .aio{position:absolute;right:132px;top:486px;font-size:15px;color:#8fa1bb;font-weight:600}
@@ -789,7 +803,7 @@ body.mv #hint{opacity:1}
       <div><p><i>6</i>현장주주총회</p><p><i>7</i>주주총회 생중계</p></div>
       <div><p><i>8</i>전자주주총회</p></div>
     </div></div>
-  <p class="fb">Feedback</p>
+  <svg class="fl" viewBox="0 0 1920 1080"><path class="b" pathLength="1" d="M1760 666V694Q1760 712 1742 712H178Q160 712 160 694V676"/><path class="m" d="M1760 666V694Q1760 712 1742 712H178Q160 712 160 694V676"/><path class="h" style="--hd:1.75s" d="M153 680L160 667 167 680z"/><g style="--d:1.60s;--hd:2.05s"><path class="b c" pathLength="1" d="M382 712V760"/><path class="h" d="M376 758L382 769 388 758z"/></g><g style="--d:1.75s;--hd:2.20s"><path class="b c" pathLength="1" d="M1538 712V760"/><path class="h" d="M1532 758L1538 769 1544 758z"/></g><g style="--d:1.90s;--hd:2.35s"><path class="b c" pathLength="1" d="M960 734V760"/><path class="h" d="M954 758L960 769 966 758z"/></g></svg><div class="fbk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>Feedback<span>· 결과가 다음 주기의 전략으로 순환</span></div>
   <div class="pl">
     <div><h6>하나의 디지털 플랫폼</h6><ul><li>단일 플랫폼에서 End-to-End 운영</li><li>추가 시스템 도입 없이 하나의 시스템으로 이용</li><li>이용 서비스 간 자동 연계로 업무 효율 극대화</li></ul></div>
     <div><h6>하나의 통합 데이터</h6><ul><li>전 과정 데이터를 실시간 연동 및 통합관리</li><li>데이터 중복 · 불일치 원천 제거</li><li>축적 데이터 기반 차기 전략 수립에 즉시 활용</li></ul></div>
