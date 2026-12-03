@@ -3629,10 +3629,10 @@ html.dk #K24c .strip{height:1380px!important}html.dk #K24c .strip figure{height:
 html.dk #K24a .h{white-space:normal!important;max-width:1060px}
 html.dk.lt #K24b .k24fl .cl{filter:invert(1) hue-rotate(180deg)}html.dk.lt #K24b .k24fl .cl path{fill:#dcecfa;stroke:#9fcbec;stroke-width:3;filter:drop-shadow(0 10px 24px rgba(0,129,204,.18))}
 html.dk #K24c .strip{top:680px!important}
-html.dk #K26 .k26r{width:2480px!important}
+html.dk #K26 .k26r{width:2860px!important}
 html.dk #K26 .k26p{padding:13px!important;background:#2c343e!important;border-radius:64px!important;box-sizing:content-box}
 html.dk #K26 .k26p .sc{border-radius:52px!important}
-html.dk #K26 .k26s{left:300px!important;right:auto!important;width:2306px!important;top:1500px!important;height:250px!important;border-radius:28px!important;padding:0 80px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:50px}
+html.dk #K26 .k26s{left:0!important;right:0!important;width:auto!important;top:auto!important;bottom:0!important;height:300px!important;border-radius:0!important;padding:0 173px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:50px}
 html.dk #K26 .k26s b br{display:none}html.dk #K26 .k26s b{font-size:60px!important}html.dk #K26 .k26s small{margin:0!important;font-size:42px!important}
 html.dk #K26 .k26s i{background-position:70% 30%!important}
 html.dk #K26 .k26s::after{background:linear-gradient(90deg,rgba(12,18,26,.95) 0%,rgba(12,18,26,.8) 45%,rgba(12,18,26,.1) 80%)!important}
@@ -3640,8 +3640,14 @@ html.dk #K26 canvas.viz{display:none!important}
 html.dk #K28p .k28pl li{height:96px!important;font-size:40px!important}html.dk #K28p .k28pl .pc{font-size:32px!important}html.dk #K28p .k28pl .pa{font-size:33px!important}html.dk #K28p .k28pl li{grid-template-columns:72px 200px minmax(0,1fr) auto!important}
 html.dk .s#K27 .photo,html.dk .s.cur#K27[data-step] .photo{opacity:.85!important;animation:none!important}html.dk .s.cur#K27[data-step] .shade,html.dk .s#K27 .shade{opacity:.55!important;animation:none!important}
 html.dk #K28c .k28t{column-gap:60px}html.dk #K28c .k28t li{padding:64px 40px 0 0!important}html.dk #K28c .k28t em{font-size:42px!important;top:-104px!important}html.dk #K28c .k28t b{font-size:72px!important;margin-bottom:30px!important}html.dk #K28c .k28t b i{font-size:72px!important}html.dk #K28c .k28t p{font-size:42px!important;margin-bottom:16px!important}
-html.dk #K28d .k28f li{padding-top:120px!important}html.dk #K28d .k28f i{font-size:210px!important;margin-bottom:60px!important}html.dk #K28d .k28f b{font-size:92px!important;margin-bottom:36px!important}html.dk #K28d .k28f p{font-size:62px!important}`;document.head.append(st);
- const SW=3200,SH=1800,L=173,T=140,R=3027,B=1617;
+html.dk #K28d .k28f li{padding-top:120px!important}
+html.dk.lt #K19k .cd{background:#000!important}html.dk.lt #K19k .cd::before{opacity:.5}html.dk #K19k .kcg{grid-auto-rows:400px!important}html.dk body #K19k .kct{top:1500px!important}html.dk body #K19k .kcf{top:1580px!important}html.dk #K19k .cd li{font-size:36px!important}html.dk #K19k .cd ul{gap:20px!important}
+html.dk #K21 .cd.ph i{opacity:1!important}html.dk #K21 .cd.ph::after{background:linear-gradient(180deg,rgba(12,18,26,0) 38%,rgba(12,18,26,.88) 74%)!important}
+html.dk.lt #K21 .cd:not(.ph){background:#000!important;box-shadow:inset 0 0 0 2px rgba(242,245,250,.16),0 20px 50px rgba(255,255,255,.07)!important}
+html.dk .s.cur#K21[data-step="0"] .k21t{animation:k21T0d .6s ease both}html.dk .s.cur#K21[data-step="1"] .k21t{animation:k21T1d .75s cubic-bezier(.6,0,.2,1) both}
+@keyframes k21T0d{from{opacity:0;transform:translateY(728px) scale(1.55)}to{opacity:1;transform:translateY(728px) scale(1.55)}}
+@keyframes k21T1d{from{opacity:1;transform:translateY(728px) scale(1.55)}to{opacity:1;transform:none}}html.dk #K28d .k28f i{font-size:210px!important;margin-bottom:60px!important}html.dk #K28d .k28f b{font-size:92px!important;margin-bottom:36px!important}html.dk #K28d .k28f p{font-size:62px!important}`;document.head.append(st);
+ const SW=3200,SH=1800,L=173,T=140,R=3027,B0=1617;
  const FIT=['K17','K19','K19k','K22s','K23','K23b','K24a','K24b','K25','K25b','K26','K28b','K28p','K28a','K28d','K29'];
  /* 12/03 좌우 분할 장 중 원래대로 세로 가운데 두는 장: 배율 1, 가로 위치만 맞춤 */
  const CEN=['K23','K23b','K24a','K24b','K25','K25b','K28b','K28p'];
@@ -3655,8 +3661,10 @@ html.dk #K28d .k28f li{padding-top:120px!important}html.dk #K28d .k28f i{font-si
    return x1>x0?{x:x0,y:y0,w:x1-x0,h:y1-y0}:null;};
  const fit=()=>{const ms=document.createElement('style');ms.textContent='.fu,[data-b]{transform:none!important;transition:none!important}.s{transition:none!important;animation:none!important}';document.head.append(ms);
   FIT.forEach(id=>{const sec=document.getElementById(id);if(!sec)return;const top=sec.querySelector(':scope>.top');
+   if(id==='K26'){const band=sec.querySelector('.k26s');if(band)sec.appendChild(band);}   /* 고객센터 띠: 화면 좌우·아래 끝까지 */
+   const B=id==='K26'?1450:B0;
    if(top){const w=document.createElement('div');w.className='dkw';w.style.cssText='position:absolute;left:0;top:0;width:3200px;height:1800px;transform-origin:0 0';
-     [...sec.children].forEach(c=>{if(c!==top&&!/^(svg)$/i.test(c.tagName)||c.tagName==='svg'&&c.getAttribute('width')!=='0')w.appendChild(c);});sec.appendChild(w);
+     [...sec.children].forEach(c=>{if(c.classList.contains('k26s'))return;if(c!==top&&!/^(svg)$/i.test(c.tagName)||c.tagName==='svg'&&c.getAttribute('width')!=='0')w.appendChild(c);});sec.appendChild(w);
      const tb=top.getBoundingClientRect(),b0=sec.getBoundingClientRect(),y=tb.bottom-b0.top+90,bb=box(w,null,sec);if(!bb)return;
      const k=Math.max(.8,Math.min((R-L)/bb.w,(B-y)/bb.h,1.5)),tx=L+((R-L)-k*bb.w)/2-k*bb.x,ty=y+((B-y)-k*bb.h)/2-k*bb.y;
      w.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;w.dataset.k=k.toFixed(3);}
@@ -3692,7 +3700,7 @@ const R169=document.documentElement.classList.contains('r169'),SW=R169?3200:4200
 /* 16:9 재배치를 마친 장 */
 const R169OK='K19k K17k K00 K01 K03 K12 K16 K21b K20 K27 K04 K09 K05 K06 K07 K08 K13 K13b K14 K09b K10 K11 K28e K17 K18a K18c K18b K19 K23 K23b K25 K25b K28b K24a K24b K24c K26 K28c K15 K19c K19b K21 K22s K28p K29 K28d K28a K02'.split(' ');if(R169)R169OK.forEach(k=>{const e=document.getElementById(k);if(e)e.dataset.r=1;});
 /* 16:9: 큰 도식 장은 제목(.top) 외 요소를 한 묶음(.zr)으로 감싸 폭 2760에 맞게 줄이고 제목 아래 세로 공간을 씀. [배율, 원본 내용 왼쪽, 원본 내용 위, 16:9 내용 위, 제외 선택자] */
-window.R169Z={K02:[.9,'.top'],K19k:[.767,'.top'],K13b:[.767,'.top'],K24a:[.82,'.ab,.k24map',1480,3120],K24b:[.82,'.k24bt,.k24bi',1480,3120],K19b:[.767,'.top,.k19i'],K19c:[.767,'.top'],K21:[.767,'.k21t,.k21bg'],K22s:[.767,'.top'],K28p:[.767,'.ab:first-child,.k28bg'],K29:[.767,'.top'],K28d:[.767,'.top'],K28a:[.767,'.top'],K28c:[.767,'.top,.k28ph',null,null,Q.has('dk')?-80:-290],K24c:[.767,'.top',null,null,-80],K26:[.767,'.top'],K15:[.767,'.top']};
+window.R169Z={K02:[.9,'.top'],K19k:[.767,'.top'],K13b:[.767,'.top'],K24a:[.82,'.ab,.k24map',1480,3120],K24b:[.82,'.k24bt,.k24bi',1480,3120],K19b:[.767,'.top,.k19i'],K19c:[.767,'.top'],K21:[Q.has('dk')?.86:.767,'.k21t,.k21bg'],K22s:[.767,'.top'],K28p:[.767,'.ab:first-child,.k28bg'],K29:[.767,'.top'],K28d:[.767,'.top'],K28a:[.767,'.top'],K28c:[.767,'.top,.k28ph',null,null,Q.has('dk')?-80:-290],K24c:[.767,'.top',null,null,-80],K26:[.767,Q.has('dk')?'.top,.k26s':'.top'],K15:[.767,'.top']};
 /* 묶음을 줄인 뒤 실제 내용 범위를 재서 제목 아래 남는 공간의 가운데(가로는 화면 가운데)에 놓음 */
 window.r169wrap=function(){const st=document.getElementById('stage');for(const id in R169Z){const S=document.getElementById(id);if(!S)continue;const [z,skip,X0,X1,DY]=R169Z[id];const w=document.createElement('div');w.className='zr';[...S.children].filter(c=>!(skip&&c.matches(skip))).forEach(c=>w.appendChild(c));S.appendChild(w);S.dataset.r=1;w.dataset.z=z;if(X0!=null){w.dataset.x0=X0;w.dataset.x1=X1;}w.dataset.dy=DY||0;}
  const place=()=>{const sr=st.getBoundingClientRect(),k=sr.width/3200;document.querySelectorAll('.zr').forEach(w=>{const z=+w.dataset.z;w.style.transform=`scale(${z})`;let L=1e9,T=1e9,R=-1e9,B=-1e9;
