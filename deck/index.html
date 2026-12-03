@@ -136,6 +136,10 @@ table.t .c{text-align:center}
 #S06 .bx{z-index:2}
 #S06 .tag{position:absolute;font-size:18px;font-weight:700;color:var(--mut)}
 #S06 .tag.n{color:var(--blue)}
+#S06 .m6 path{fill:none;stroke:#3aa0e6;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:4 28;opacity:0}
+#S06.on .m6 path{animation:s12F .5s ease .4s both,s6M 1.4s linear .4s infinite}
+@keyframes s6M{to{stroke-dashoffset:-32}}
+@media (prefers-reduced-motion:reduce){#S06 .m6{display:none}}
 
 /* 7 주주 */
 #S07 .cir{position:absolute;left:104px;right:104px;top:286px;display:flex;justify-content:space-between}
@@ -185,12 +189,12 @@ table.t .c{text-align:center}
 #S11 .lft{position:absolute;left:104px;top:296px;width:860px;bottom:180px}
 #S11 .rt{position:absolute;left:1020px;right:104px;top:296px;bottom:180px;display:flex;flex-direction:column}
 #S11 h5{font-size:22px;font-weight:700;margin-bottom:14px}
-#S11 .hd2{display:grid;grid-template-columns:250px 46px 1fr;font-size:16.5px;color:var(--mut);margin-bottom:10px;font-weight:600;line-height:1.35}
-#S11 .grp{position:relative;display:grid;grid-template-columns:250px 46px 1fr;row-gap:10px;margin-bottom:22px}
+#S11 .hd2{display:grid;grid-template-columns:250px 46px 1fr;font-size:16.5px;color:var(--mut);margin-bottom:52px;font-weight:600;line-height:1.35}
+#S11 .grp{position:relative;display:grid;grid-template-columns:250px 46px 1fr;row-gap:10px;margin-bottom:18px}
 #S11 .grp .gl{grid-column:1/-1;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:2px}
 #S11 .cus{height:54px;border-radius:12px;border:2px solid var(--line2);background:#fff;display:flex;align-items:center;padding:0 18px;font-size:20px;font-weight:650}
 #S11 .ar{position:relative;height:54px}
-#S11 .ar:before{content:"";position:absolute;left:6px;right:8px;top:50%;border-top:2px solid var(--mut)}
+#S11 .ar:before{content:"";position:absolute;left:14px;right:8px;top:50%;border-top:2px solid var(--mut)}
 #S11 .ar:after{content:"";position:absolute;right:2px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:9px solid var(--mut);border-right:0}
 #S11 .own{height:54px;border-radius:12px;background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:19px;color:var(--sub)}
 #S11 .own b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:650}
@@ -199,7 +203,8 @@ table.t .c{text-align:center}
 #S11 .grp.fx .own{background:#fff;border:2px dashed #f0b4b6;color:var(--mut)}
 #S11 .grp.fx .own b{color:var(--mut)}
 #S11 .blk{position:absolute;left:296px;right:-12px;top:30px;bottom:-12px;border-radius:16px;background:rgba(224,70,75,.05);pointer-events:none}
-#S11 .tgx{position:absolute;right:0;top:-6px;padding:6px 16px;border-radius:16px;background:var(--red);color:#fff;font-size:17px;font-weight:700}
+#S11 .cbx{position:absolute;left:-10px;width:266px;border:2px dashed var(--red);border-radius:18px;pointer-events:none}
+#S11 .tgx{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:6px 18px;border-radius:16px;background:var(--red);color:#fff;font-size:17px;font-weight:700;white-space:nowrap}
 #S11 table.t td:first-child{font-weight:700;width:96px}
 #S11 table.t td{font-size:19px;line-height:1.45;padding:14px 14px}
 #S11 tr.kr td{background:#fdf0f0;border-bottom:0}
@@ -517,11 +522,19 @@ body.mv #hint{opacity:1}
   <svg viewBox="0 0 1920 1080"><defs><marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5 0 10z" fill="#3f4a5a"/></marker><marker id="m6b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5 0 10z" fill="#0081cc"/></marker></defs>
     <g stroke="#3f4a5a" stroke-width="2.2" fill="none">
       <path d="M324 544V606" marker-end="url(#m6)"/><path d="M324 684V746" marker-end="url(#m6)"/>
-      <path d="M504 786H652"/><path d="M652 476V888"/>
+      <path d="M504 786H652"/><path d="M652 476V896"/>
       <path d="M652 476H684"/><path d="M652 560H684"/><path d="M652 644H684"/><path d="M652 728H684"/><path d="M652 812H684"/><path d="M652 896H684"/>
       <path d="M1104 476H1136"/><path d="M1104 560H1136"/><path d="M1104 644H1136"/><path d="M1104 728H1136"/><path d="M1104 812H1136"/><path d="M1104 896H1136"/>
       <path d="M1136 476V896"/>
       <path d="M1136 556H1300" marker-end="url(#m6)"/>
+    </g>
+    <g class="m6">
+      <path d="M504 786H652"/><path d="M652 786V476"/><path d="M652 786V896"/>
+      <path d="M652 476H684"/><path d="M652 560H684"/><path d="M652 644H684"/><path d="M652 728H684"/><path d="M652 812H684"/><path d="M652 896H684"/>
+      <path d="M1104 476H1136"/><path d="M1104 560H1136"/><path d="M1104 644H1136"/><path d="M1104 728H1136"/><path d="M1104 812H1136"/><path d="M1104 896H1136"/>
+      <path d="M1136 476V556"/><path d="M1136 896V796"/><path d="M1136 556V796"/>
+      <path d="M1136 556H1292"/><path d="M1136 796H1292"/><path d="M1490 796H1524"/>
+      <path d="M324 544V600"/><path d="M324 684V740"/>
     </g>
     <path d="M1136 796H1300" stroke="#0081cc" stroke-width="2.6" fill="none" marker-end="url(#m6b)"/>
     <path d="M1490 796H1532" stroke="#0081cc" stroke-width="2.6" fill="none" marker-end="url(#m6b)"/>
@@ -592,11 +605,12 @@ body.mv #hint{opacity:1}
   <div class="lft">
     <h5>실질주주의 확인이 불가능한 구조와 현실</h5>
     <div class="hd2"><span>주주명부상의 명의<br>(Custodian)</span><span></span><span>의결권을 행사하는 실질주주로서의 운용기관<br>(+ 운용 · 의결권 담당자)</span></div>
+    <div class="cbx"><span class="tgx">주주명부로 파악불가</span></div>
     <div class="grp"><p class="gl">국내 신탁계정 명의</p>
       <div class="cus">XX은행</div><div class="ar"></div><div class="own">국내 자산운용사<b>X,XXX,XXX주</b></div>
       <div class="cus">△△은행</div><div class="ar"></div><div class="own">국내 자산운용사<b>X,XXX,XXX주</b></div>
       <div class="cus">□□은행</div><div class="ar"></div><div class="own">국내 투자자문사 · 국내 보험(자산운용부)<b>X,XXX,XXX주</b></div></div>
-    <div class="grp fx"><p class="gl">해외 외국인 명의</p><span class="blk"></span><span class="tgx">주주명부로 파악불가</span>
+    <div class="grp fx"><p class="gl">해외 외국인 명의</p><span class="blk"></span>
       <div class="cus">J.P.MORGAN</div><div class="ar"></div><div class="own">ex) The Vanguard Group<b>X,XXX,XXX주</b></div>
       <div class="cus">Citi</div><div class="ar"></div><div class="own">ex) BlackRock Fund Advisors<b>XX,XXX주</b></div>
       <div class="cus">BNP PARIBAS</div><div class="ar"></div><div class="own">ex) SSgA Funds Management<b>X,XXX주</b></div></div>
@@ -902,5 +916,8 @@ show(Math.max(0,(+location.hash.slice(1)||1)-1));
 window.DECK={show,next,prev,get i(){return i},get n(){return S.length}};
 })();
 </script>
+<script>(()=>{const f=()=>{const l=document.querySelector('#S11 .lft'),b=l&&l.querySelector('.cbx');if(!b)return;const g=l.querySelectorAll('.grp'),L=l.getBoundingClientRect(),k=L.width/l.offsetWidth||1;
+ const t=(g[0].getBoundingClientRect().top-L.top)/k-24,bt=(g[1].getBoundingClientRect().bottom-L.top)/k+12;b.style.top=t+'px';b.style.height=(bt-t)+'px';};
+ if(document.fonts)document.fonts.ready.then(f);addEventListener('load',f);addEventListener('resize',f);})();</script>
 </body>
 </html>
