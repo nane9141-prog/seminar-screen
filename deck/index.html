@@ -215,49 +215,52 @@ table.t .c{text-align:center}
 #S11 .bot{position:absolute;left:104px;right:104px;bottom:96px;display:grid;grid-template-columns:860px 1fr;gap:56px}
 #S11 .bot .call{font-size:21px;height:58px;padding:0 24px}
 
-/* 12 외국인 의결권 */
-#S12 .pr{position:absolute;left:104px;right:104px;top:290px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-#S12 .pr div{background:var(--card);border-radius:16px;padding:20px 22px;font-size:17px;color:var(--sub);line-height:1.5}
-#S12 .pr div.hl{background:#fff1ea}
-#S12 .pr b{display:flex;gap:10px;align-items:center;font-size:20px;color:var(--ink);margin-bottom:10px;line-height:1.3}
-#S12 .pr div.hl .num{background:var(--amber)}
-#S12 .flow{position:absolute;left:104px;top:560px;width:1250px;height:300px}
-#S12 .flow h5{font-size:20px;font-weight:700}
-#S12 .flow h5 span{font-weight:500;color:var(--red);margin-left:10px}
-#S12 .nd{position:absolute;top:70px;width:176px;height:96px;border-radius:14px;background:#fff;border:2px solid var(--line2);display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;text-align:center;font-size:18.5px;font-weight:650;line-height:1.3}
-#S12 .nd small{display:block;font-size:14.5px;font-weight:500;color:var(--mut);line-height:1.2}
+/* 12 외국인 의결권 — 원본 구성: 문제점 4박스(1~3 왼쪽, 4 오른쪽) · 병목 도식 · 집중투표 예시 */
+#S12 h5.st{position:absolute;left:104px;top:280px;font-size:24px;font-weight:750}
+#S12 .pb{position:absolute;top:326px;height:174px;border-radius:16px;border:1.5px solid var(--line2);background:#fff;padding:20px 24px}
+#S12 .pb h6{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:750;line-height:1.3}
+#S12 .pb h6 i{font-style:normal;flex:none;width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center}
+#S12 .pb p{margin-top:12px;padding-left:0;font-size:16.5px;line-height:1.55;color:var(--sub);word-break:keep-all}
+#S12 .pb.q h6 i{background:var(--red)}
+#S12 .vd{position:absolute;left:1468px;top:326px;bottom:96px;width:2px;background:var(--blue);opacity:.7}
+/* 병목 도식 */
+#S12 .ft{position:absolute;left:104px;width:1330px;top:544px;text-align:center;font-size:20px;font-weight:750;z-index:3}
+#S12 .ft span{background:#fff;padding:0 16px}
+#S12 .ft em{font-style:normal;color:var(--red);margin-left:8px}
+#S12 .nd{position:absolute;top:604px;width:196px;height:134px;border-radius:18px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:19px;font-weight:650;line-height:1.3;z-index:1}
+#S12 .nd small{display:block;font-size:15px;font-weight:500;color:var(--mut)}
+#S12 .nd.last{background:var(--ink);color:#fff}
 #S12 .nd.last small{color:rgba(255,255,255,.62)}
+#S12 .dd{position:absolute;top:630px;width:88px;text-align:center;font-size:19px;font-weight:800}
+#S12 .win{position:absolute;left:186px;top:714px;width:200px;height:58px;border-radius:12px;background:var(--blue);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15.5px;line-height:1.3;font-weight:600;z-index:3}
+#S12 .win b{font-size:18px}
+#S12 .d15{position:absolute;left:104px;width:1330px;top:822px;text-align:center;font-size:17px;color:var(--sub);z-index:3}
+#S12 .d15 span{background:#fff;padding:0 14px}
+#S12 .d15 b{color:var(--ink)}
+#S12 .call.c12{position:absolute;left:104px;width:1330px;top:886px;height:56px;font-size:21px;margin:0}
+/* 화살표 */
+#S12 svg.ln{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible;pointer-events:none;z-index:2}
 #S12 svg.ln path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 #S12 svg.ln .b{stroke:#c9d0d9;stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1}
-#S12 svg.ln .b.rt{stroke:#dde2e8;stroke-width:1.8}
 #S12 svg.ln .h{fill:#0d1420;stroke:none;opacity:0}
-#S12 svg.ln .h.rt{fill:#9aa3b0}
 #S12 svg.ln .m{stroke:#0d1420;stroke-width:2.4;stroke-dasharray:14 22;opacity:0}
-#S12 svg.ln .m.rt{stroke:#7c8796;stroke-width:1.8;stroke-dasharray:6 12}
-#S12.on svg.ln .b{animation:s12D .6s cubic-bezier(.4,0,.2,1) var(--d) both}
-#S12.on svg.ln .b.rt{animation:s12D 1.2s cubic-bezier(.45,0,.25,1) var(--d) both}
-#S12.on svg.ln .h{animation:s12F .2s ease calc(var(--d) + .55s) both}
-#S12.on svg.ln .h.rt{animation:s12F .2s ease calc(var(--d) + 1.15s) both}
-#S12.on svg.ln .m{animation:s12F .4s ease calc(var(--d) + .6s) both,s12M 1.6s linear calc(var(--d) + .6s) infinite}
-#S12.on svg.ln .m.rt{animation:s12F .4s ease calc(var(--d) + 1.2s) both,s12M 1.6s linear calc(var(--d) + 1.2s) infinite}
+#S12 svg.ln .k{stroke:#0d1420;stroke-width:2}
+#S12.on svg.ln .b{animation:s12D .7s cubic-bezier(.4,0,.2,1) var(--d) both}
+#S12.on svg.ln .h{animation:s12F .2s ease calc(var(--d) + .6s) both}
+#S12.on svg.ln .m{animation:s12F .4s ease calc(var(--d) + .7s) both,s12M 1.6s linear calc(var(--d) + .7s) infinite}
 @keyframes s12D{to{stroke-dashoffset:0}}
 @keyframes s12F{from{opacity:0}to{opacity:1}}
 @keyframes s12M{to{stroke-dashoffset:-36}}
 @media (prefers-reduced-motion:reduce){#S12 svg.ln *{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}#S12 svg.ln .m{display:none}}
-#S12 .nd.last{border-color:var(--ink);background:var(--ink);color:#fff}
-#S12 .dd{position:absolute;top:78px;font-size:19px;font-weight:800;color:var(--ink);width:92px;text-align:center}
-#S12 .win{position:absolute;left:0;top:190px;width:310px;height:52px;border-radius:26px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:650}
-#S12 .first{position:absolute;left:360px;top:200px;font-size:17px;color:var(--mut)}
-#S12 .ex{position:absolute;right:104px;top:560px;width:400px}
-#S12 .ex h5{font-size:20px;font-weight:700;margin-bottom:14px}
-#S12 .ex .in{display:flex;align-items:center;justify-content:center;height:70px;border-radius:14px;background:var(--card);font-size:20px;font-weight:650;text-align:center;line-height:1.35}
-#S12 .ex .rw{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:12px;margin-top:14px}
-#S12 .ex .rw span{font-size:18px;font-weight:700;color:var(--sub)}
-#S12 .ex .rw div{height:62px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px;font-weight:700;line-height:1.3}
-#S12 .ex .ok{background:var(--blue);color:#fff}
-#S12 .ex .ng{background:var(--red);color:#fff}
-#S12 .ex .pro{text-align:center;font-size:15px;color:var(--mut);margin-top:6px;font-weight:600}
-#S12 .bot{position:absolute;left:104px;right:104px;bottom:96px}
+/* 예시 · 집중투표 */
+#S12 .ex{position:absolute;left:1500px;right:104px;top:544px;text-align:center;font-size:20px;font-weight:750}
+#S12 .hold{position:absolute;left:1500px;right:104px;top:584px;height:72px;border-radius:14px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px;color:var(--sub);line-height:1.35}
+#S12 .hold b{color:var(--ink);font-size:20px}
+#S12 .lb{position:absolute;left:1548px;font-size:18px;font-weight:750}
+#S12 .rs{position:absolute;left:1612px;right:104px;height:68px;border-radius:12px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:18px;font-weight:700;line-height:1.3}
+#S12 .rs small{font-size:15px;font-weight:600;opacity:.9}
+#S12 .rs.ok{background:var(--blue)}#S12 .rs.no{background:var(--red)}
+#S12 .pr{position:absolute;left:1612px;right:104px;top:789px;text-align:center;font-size:17px;font-weight:700;color:var(--sub)}
 
 /* 13 위임장 대행 */
 #S13 .lft{position:absolute;left:104px;top:300px;width:1120px;bottom:96px}
@@ -634,30 +637,29 @@ body.mv #hint{opacity:1}
 <section class="s" id="S12" data-t="외국인 의결권 행사 프로세스">
   <p class="eb">Hidden Hurdles</p>
   <h2>외국인 의결권 행사 프로세스 간 문제</h2>
-  <p class="lead">다단계 수탁구조로 인한 <b>촉박한 의결권 행사 기간</b> 및 의안 검토를 위한 정보제공 부재 + 집중투표 의결권 배수 미반영</p>
-  <div class="pr" style="top:300px">
-    <div><b><span class="num">1</span>다단계 수탁구조의 병목현상</b>외국인 → 의결권 행사 플랫폼 → 상임대리인 → 한국예탁원으로 이어지는 복잡한 릴레이 체계로 심각한 정보 전달 지연 발생</div>
-    <div><b><span class="num">2</span>의안 검토 및 의사결정 시간 부족</b>발행사 공지(D-15) 후 최종 투표 취합(D-3)까지 물리적 단계가 많아 실질적인 안건 분석 및 투표 시간이 며칠에 불과</div>
-    <div><b><span class="num">3</span>수동 처리로 인한 데이터 오류 리스크</b>각 기관별 데이터를 전달하고 수기로 대조하는 과정에서 핵심 데이터 누락 및 의결권 불일치 발생</div>
-    <div class="hl"><b><span class="num">4</span>집중투표 의결권 배수 미반영</b>선임할 이사 수에 따른 의결권 배수가 전달 · 처리 시스템에 반영되지 않아 의결권 전량을 배분 · 행사할 수 없는 문제</div>
-  </div>
-  <div class="flow"><h5>단계별 병목 소요 기간<span>최대 10일 이상 소요</span></h5>
-    <svg class="ln" style="position:absolute;left:0;top:0;width:1250px;height:300px;overflow:visible" viewBox="0 0 1250 300"><g style="--d:0.30s"><path class="b" pathLength="1" d="M182 118H256"/><path class="m" d="M182 118H256"/><path class="h" d="M255 112L266 118 255 124z"/></g><g style="--d:0.65s"><path class="b" pathLength="1" d="M450 118H524"/><path class="m" d="M450 118H524"/><path class="h" d="M523 112L534 118 523 124z"/></g><g style="--d:1.00s"><path class="b" pathLength="1" d="M718 118H792"/><path class="m" d="M718 118H792"/><path class="h" d="M791 112L802 118 791 124z"/></g><g style="--d:1.35s"><path class="b" pathLength="1" d="M986 118H1060"/><path class="m" d="M986 118H1060"/><path class="h" d="M1059 112L1070 118 1059 124z"/></g><g style="--d:1.75s"><path class="b rt" pathLength="1" d="M1160 172V270H88V252"/><path class="m rt" d="M1160 172V270H88V252"/><path class="h rt" d="M82 254L88 243 94 254z"/></g></svg>
-    <div class="nd" style="left:0">외국인 주주</div><div class="dd" style="left:176px">D-10</div>
-    <div class="nd" style="left:268px">Voting Agency</div><div class="dd" style="left:444px">D-8</div>
-    <div class="nd" style="left:536px">상임대리인<small>Global → Sub</small></div><div class="dd" style="left:712px">D-5</div>
-    <div class="nd" style="left:804px">한국예탁결제원</div><div class="dd" style="left:980px">D-3</div>
-    <div class="nd last" style="left:1072px">발행회사<small>Issuer</small></div>
-    <div class="win" style="top:192px">의결권 행사 가능기간 약 5일</div>
-    <p class="first" style="top:280px;left:110px">최초 의결권행사 안내 기간 D-15</p>
-  </div>
-  <div class="ex"><h5>예시 · 집중투표</h5>
-    <div class="in">100주 보유 · 이사 3명 선임</div>
-    <div class="rw"><span>정상</span><div class="ok">300표를 후보자에게<br>배분 및 행사</div></div>
-    <p class="pro">Pro rata</p>
-    <div class="rw" style="margin-top:4px"><span>현재</span><div class="ng">100표만 배분 및 행사<br><small style="font-weight:500">(200표 미행사)</small></div></div>
-  </div>
-  <div class="bot"><div class="call">현행 다단계 구조에서는 물리적 지연으로 인해 실제 외국인 주주가 의안을 검토할 수 있는 기간이 <b>&nbsp;약 5일&nbsp;</b>에 불과</div></div>
+  <p class="lead">다단계 수탁구조로 인한 <b>촉박한 의결권 행사 기간</b> 및 의안 검토를 위한 정보제공 부재 + <b>집중투표 의결권 배수 미반영</b>에 따른 의결권 행사 제약</p>
+  <h5 class="st">현재 프로세스의 문제점</h5>
+  <div class="pb" style="left:104px;width:428px"><h6><i>1</i>다단계 수탁구조의 병목현상</h6><p>외국인 → 의결권 행사 플랫폼 → 상임대리인 → 한국예탁원으로 이어지는 복잡한 릴레이 체계로 심각한 정보 전달 지연 발생</p></div>
+  <div class="pb" style="left:555px;width:428px"><h6><i>2</i>의안검토 및 의사결정 시간 부족</h6><p>발행사 공지(D-15) 후 최종 투표 취합(D-3)까지 물리적 단계가 많아 실질적인 안건 분석 및 투표 시간이 며칠에 불과함</p></div>
+  <div class="pb" style="left:1006px;width:428px"><h6><i>3</i>수동 처리로 인한 데이터 오류 리스크</h6><p>각 기관별 데이터를 전달하고 수기로 대조하는 과정에서 핵심 데이터 누락 및 의결권 불일치 발생</p></div>
+  <div class="vd"></div>
+  <div class="pb q" style="left:1500px;width:316px;padding-right:18px"><h6><i>4</i>집중투표 의결권 배수 미반영</h6><p style="font-size:15.5px">선임할 이사 수에 따른 의결권 배수가 전달 및 처리 시스템에 반영되지 않아, 주주가 행사할 수 있는 의결권 전량을 배분 · 행사할 수 없는 문제</p></div>
+  <p class="ft"><span>단계별 병목 소요 기간<em>최대 10일 이상 소요</em></span></p>
+  <svg class="ln" viewBox="0 0 1920 1080"><g style="--d:0.30s"><path class="b" pathLength="1" d="M308 688H374"/><path class="m" d="M308 688H374"/><path class="h" d="M368 682L380 688 368 694z"/></g><g style="--d:0.60s"><path class="b" pathLength="1" d="M592 688H658"/><path class="m" d="M592 688H658"/><path class="h" d="M652 682L664 688 652 694z"/></g><g style="--d:0.90s"><path class="b" pathLength="1" d="M876 688H942"/><path class="m" d="M876 688H942"/><path class="h" d="M936 682L948 688 936 694z"/></g><g style="--d:1.20s"><path class="b" pathLength="1" d="M1160 688H1226"/><path class="m" d="M1160 688H1226"/><path class="h" d="M1220 682L1232 688 1220 694z"/></g><g style="--d:.1s"><path class="b" pathLength="1" d="M486 556H1330"/><path class="m" d="M486 556H1330"/><path class="h" d="M1326 550L1338 556 1326 562z"/></g><g style="--d:1.6s"><path class="b" pathLength="1" d="M1338 738V834H202V782"/><path class="m" d="M1338 738V834H202V782"/><path class="h" d="M196 786L202 774 208 786z"/></g><g style="--d:.4s"><path class="b" pathLength="1" d="M1520 656V854"/><path class="h" d="M1534 718L1544 724 1534 730z"/><path class="h" d="M1534 848L1544 854 1534 860z"/></g><g style="--d:.6s"><path class="b" pathLength="1" d="M1520 724H1542"/><path class="b" pathLength="1" d="M1520 854H1542"/></g></svg>
+  <div class="nd" style="left:104px">외국인 주주</div>
+  <div class="nd" style="left:388px">Voting Agency</div>
+  <div class="nd" style="left:672px">상임대리인<small>Global → Sub</small></div>
+  <div class="nd" style="left:956px">한국예탁결제원</div>
+  <div class="nd last" style="left:1240px">발행회사<small>Issuer</small></div>
+  <div class="dd" style="left:300px">D-10</div><div class="dd" style="left:584px">D-8</div><div class="dd" style="left:868px">D-5</div><div class="dd" style="left:1152px">D-3</div>
+  <div class="win">의결권 행사 가능기간<b>약 5일</b></div>
+  <p class="d15"><span>최초 의결권행사 안내 기간 <b>D-15</b></span></p>
+  <div class="call c12">현행 다단계 구조에서는 물리적 지연으로 인해 실제 외국인 주주가 의안을 검토할 수 있는 기간이&nbsp;<b style="color:#5fd0ff">약 5일</b>&nbsp;에 불과</div>
+  <p class="ex">예시</p>
+  <div class="hold">100주 보유<b>이사 3명 선임</b></div>
+  <p class="lb" style="top:712px">정상</p><div class="rs ok" style="top:690px">300표를 후보자에게<br>배분 및 행사</div>
+  <p class="pr">Pro rata</p>
+  <p class="lb" style="top:842px">현재</p><div class="rs no" style="top:820px">100표만 배분 및 행사<small>(200표 미행사)</small></div>
 </section>
 
 <!-- 13 -->
