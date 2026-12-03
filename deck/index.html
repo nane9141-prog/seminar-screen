@@ -56,8 +56,8 @@ table.t .c{text-align:center}
 
 /* 1 표지 */
 #S01{padding:0;background:#061033 url(img/back2.webp) center/cover no-repeat;color:#fff}
-#S01 .wrap{position:absolute;left:104px;top:330px;z-index:2}
-#S01 .lg{position:absolute;left:104px;top:104px;height:46px;width:auto;z-index:2}
+#S01 .wrap{position:absolute;left:104px;top:50%;transform:translateY(-50%);z-index:2}
+#S01 .lg{position:absolute;left:104px;top:104px;height:68px;width:auto;z-index:2}
 #S01 h1{font-size:112px;font-weight:750;letter-spacing:-.035em;line-height:1.1}
 #S01 .sb{margin-top:30px;font-size:40px;color:rgba(255,255,255,.82);font-weight:450}
 #S01 .who{position:absolute;left:104px;bottom:104px;display:flex;align-items:baseline;gap:22px;z-index:2}
@@ -154,10 +154,10 @@ table.t .c{text-align:center}
 #S08 .pv{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:30px;color:var(--mut);font-weight:550}
 #S08 .pair{position:absolute;left:0;right:0;top:420px;display:flex;justify-content:center;align-items:center;gap:110px}
 #S08 .pair div{text-align:center}
-#S08 .pair b{display:block;font-size:180px;font-weight:300;letter-spacing:-.02em;line-height:1}
+#S08 .pair b{display:block;font-size:180px;font-weight:500;letter-spacing:-.02em;line-height:1}
 #S08 .pair span{display:block;margin-top:18px;font-size:34px;color:var(--sub)}
 #S08 .pair .to b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
-#S08 .pair i{font-style:normal;font-size:84px;color:var(--line2);font-weight:200}
+#S08 .pair canvas{width:420px;height:240px;margin-top:-60px}
 
 /* 10 주주우대 — 왼쪽 제도 · 도입 추이, 오른쪽 효과 3지표(대표 수치 + 시장별 · 시총별 표) */
 #S10 .lft{position:absolute;left:104px;top:296px;width:600px;bottom:176px;display:flex;flex-direction:column;gap:20px}
@@ -411,6 +411,23 @@ table.t .c{text-align:center}
 #S46 h1{font-size:120px}
 
 /* 컨트롤 */
+#ovb{position:fixed;right:20px;top:18px;z-index:50;display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:20px;border:1px solid #d8dde4;background:rgba(255,255,255,.94);color:#0d1420;font:600 14px/1 Pretendard,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(13,20,32,.08)}
+#ovb:hover{border-color:#0081cc;color:#0081cc}#ovb:focus-visible{outline:2px solid #0081cc;outline-offset:2px}
+#ovb svg{width:16px;height:16px}
+:fullscreen #ovb,body.fs #ovb,body.ovon #ovb{display:none}
+#ov{position:fixed;inset:0;z-index:60;background:rgba(13,20,32,.94);overflow:auto;padding:72px 48px 48px;display:none}
+#ov.on{display:block}
+#ov h3{position:fixed;left:48px;top:22px;color:#fff;font:700 20px/1 Pretendard,system-ui,sans-serif}
+#ov .x{position:fixed;right:20px;top:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
+#ov .x:hover{background:rgba(255,255,255,.22)}
+#ov ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px 18px;max-width:1800px;margin:0 auto}
+#ov li button{all:unset;display:block;width:100%;cursor:pointer}
+#ov li img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#fff;outline:2px solid transparent;outline-offset:3px;transition:outline-color .15s}
+#ov li button:hover img,#ov li button:focus-visible img{outline-color:rgba(255,255,255,.6)}
+#ov li.cur img{outline-color:#0081cc}
+#ov li p{margin-top:8px;display:flex;gap:8px;color:rgba(255,255,255,.72);font:500 13px/1.35 Pretendard,system-ui,sans-serif}
+#ov li p b{color:#fff;font-variant-numeric:tabular-nums}
+#ov li.cur p b{color:#5fd0ff}
 #pg.dk,#pg.dk b{color:rgba(255,255,255,.55)!important}
 #hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);font-size:13px;color:#7c8696;background:rgba(255,255,255,.92);border-radius:16px;padding:6px 14px;opacity:0;transition:opacity .3s;pointer-events:none}
 body.mv #hint{opacity:1}
@@ -532,7 +549,9 @@ body.mv #hint{opacity:1}
       <path d="M1136 476V896"/>
       <path d="M1136 556H1300" marker-end="url(#m6)"/>
     </g>
-    <g class="m6">
+    <path d="M1136 796H1300" stroke="#b9dcf3" stroke-width="2.6" fill="none" marker-end="url(#m6b)"/>
+    <path d="M1490 796H1532" stroke="#b9dcf3" stroke-width="2.6" fill="none" marker-end="url(#m6b)"/>
+      <g class="m6">
       <path d="M504 786H652"/><path d="M652 786V476"/><path d="M652 786V896"/>
       <path d="M652 476H684"/><path d="M652 560H684"/><path d="M652 644H684"/><path d="M652 728H684"/><path d="M652 812H684"/><path d="M652 896H684"/>
       <path d="M1104 476H1136"/><path d="M1104 560H1136"/><path d="M1104 644H1136"/><path d="M1104 728H1136"/><path d="M1104 812H1136"/><path d="M1104 896H1136"/>
@@ -540,9 +559,7 @@ body.mv #hint{opacity:1}
       <path d="M1136 556H1292"/><path class="bl" d="M1136 796H1292"/><path class="bl" d="M1490 796H1524"/>
       <path d="M324 544V600"/><path d="M324 684V740"/>
     </g>
-    <path d="M1136 796H1300" stroke="#b9dcf3" stroke-width="2.6" fill="none" marker-end="url(#m6b)"/>
-    <path d="M1490 796H1532" stroke="#b9dcf3" stroke-width="2.6" fill="none" marker-end="url(#m6b)"/>
-  </svg>
+</svg>
   <div class="bx" style="left:144px;top:470px;width:360px">주주명부</div>
   <div class="bx" style="left:144px;top:610px;width:360px">주총의안</div>
   <div class="bx" style="left:144px;top:750px;width:360px">소집결의 / 공고</div>
@@ -574,7 +591,7 @@ body.mv #hint{opacity:1}
 <!-- 8 -->
 <section class="s" id="S08" data-t="패러다임의 변화">
   <p class="pv">패러다임의 변화</p>
-  <div class="pair"><div><b>IR</b><span>Investor Relations</span></div><i>→</i><div class="to"><b>SR</b><span>Shareholder Relations</span></div></div>
+  <div class="pair"><div><b>IR</b><span>Investor Relations</span></div><canvas id="s8f" width="840" height="480" aria-hidden="true"></canvas><div class="to"><b>SR</b><span>Shareholder Relations</span></div></div>
 </section>
 
 <!-- 9 간지 -->
@@ -863,7 +880,9 @@ body.mv #hint{opacity:1}
 
 <div class="pg" id="pg"></div>
 </div>
-<div id="hint">← → · Space 넘기기 &nbsp;·&nbsp; F 전체화면 &nbsp;·&nbsp; 번호 + Enter 이동</div>
+<button id="ovb" type="button" aria-label="페이지 모아보기 (G)"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>모아보기</button>
+<div id="ov" role="dialog" aria-modal="true" aria-label="페이지 모아보기"><h3>페이지 모아보기</h3><button class="x" type="button" aria-label="닫기">✕</button><ul></ul></div>
+<div id="hint">← → · Space 넘기기 &nbsp;·&nbsp; F 전체화면 &nbsp;·&nbsp; G 모아보기 &nbsp;·&nbsp; 번호 + Enter 이동</div>
 
 <script>
 (()=>{
@@ -902,19 +921,35 @@ async function show(n,back){n=Math.max(0,Math.min(S.length-1,n));const s=S[n];
 function next(){const s=S[i];if(s&&s.dataset.k){const a=s4();if(a&&a.step<a.steps){a.next();return;}}if(i<S.length-1)show(i+1);}
 function prev(){const s=S[i];if(s&&s.dataset.k){const a=s4();if(a&&a.step>0){a.prev();return;}}if(i>0)show(i-1,true);}
 let buf='',bt;
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+/* 페이지 모아보기 — 썸네일은 deck/thumb/NN.webp (deck/thumbs.py로 다시 생성) */
+const OV=document.getElementById('ov'),OVL=OV.querySelector('ul');
+function ovOpen(){if(!OVL.children.length){OVL.innerHTML=S.map((s,n)=>`<li><button type="button" data-n="${n}"><img loading="lazy" src="thumb/${String(n+1).padStart(2,'0')}.webp" alt=""><p><b>${n+1}</b>${(s.dataset.t||'').replace(/</g,'&lt;')}</p></button></li>`).join('');}
+ [...OVL.children].forEach((li,n)=>li.classList.toggle('cur',n===i));OV.classList.add('on');document.body.classList.add('ovon');const c=OVL.children[i];c&&c.scrollIntoView({block:'center'});c&&c.querySelector('button').focus({preventScroll:true});}
+function ovClose(){OV.classList.remove('on');document.body.classList.remove('ovon');}
+document.getElementById('ovb').addEventListener('click',e=>{e.stopPropagation();ovOpen();});
+OV.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button[data-n]');if(b){ovClose();show(+b.dataset.n);}else if(e.target.closest('.x')||e.target===OV)ovClose();});
+addEventListener('fullscreenchange',()=>document.body.classList.toggle('fs',!!document.fullscreenElement));
+addEventListener('keydown',e=>{if(OV.classList.contains('on')){if(e.key==='Escape'||e.key==='g'||e.key==='G'){e.preventDefault();ovClose();}return;}if((e.key==='g'||e.key==='G')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){ovOpen();return;}},true);
+addEventListener('keydown',e=>{if(OV.classList.contains('on'))return;if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
   if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)&&!(k==='Enter'&&buf)){e.preventDefault();next();}
   else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev();}
   else if(k==='Home')show(0);else if(k==='End')show(S.length-1);
   else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}
   else if(/^[0-9]$/.test(k)){buf+=k;clearTimeout(bt);bt=setTimeout(()=>buf='',1500);}
   if(k==='Enter'&&buf){show(+buf-1);buf='';}});
-addEventListener('click',e=>{if(e.target.closest('a,button'))return;(e.clientX>innerWidth/3)?next():prev();});
+addEventListener('click',e=>{if(e.target.closest('a,button,#ov'))return;(e.clientX>innerWidth/3)?next():prev();});
 let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
-addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)(d<0?next:prev)();tx=null;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||OV.classList.contains('on'))return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)(d<0?next:prev)();tx=null;},{passive:true});
 let mt;addEventListener('mousemove',()=>{document.body.classList.add('mv');clearTimeout(mt);mt=setTimeout(()=>document.body.classList.remove('mv'),1800);});
 loadK();
 show(Math.max(0,(+location.hash.slice(1)||1)-1));
+/* 8p IR → SR 원 흐름 (세션4 K06 stream) */
+(()=>{const cv=document.getElementById('s8f');if(!cv)return;const g=cv.getContext('2d'),sec=document.getElementById('S08'),W=cv.width,H=cv.height;
+ const P=[...Array(150)].map(()=>({p:Math.random(),y:Math.random()-.5,s:.0018+Math.random()*.0026}));
+ const A=[154,163,176],B=[0,129,204],col=t=>`rgb(${A.map((a,k)=>Math.round(a+(B[k]-a)*t)).join(',')})`;
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function f(){if(sec.classList.contains('on')){g.clearRect(0,0,W,H);for(const q of P){if(!rm){q.p+=q.s;if(q.p>1)q.p=0;}const w=1-q.p*.55,x=q.p*W,y=H/2+q.y*H*.8*w;if(q.p>.88&&Math.abs(q.y)>.42)continue;g.fillStyle=col(q.p);g.globalAlpha=Math.sin(q.p*Math.PI)*.9;g.beginPath();g.arc(x,y,6,0,7);g.fill();}g.globalAlpha=1;}requestAnimationFrame(f);}
+ requestAnimationFrame(f);})();
 window.DECK={show,next,prev,get i(){return i},get n(){return S.length}};
 })();
 </script>
