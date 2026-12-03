@@ -8,7 +8,7 @@
 @font-face{font-family:"Pretendard Variable";src:url(../assets/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-display:block}
 :root{
   --bg:#fff;--ink:#0d1420;--sub:#3f4a5a;--mut:#7c8696;--line:#e3e8ef;--line2:#cfd6e0;
-  --card:#f4f6f9;--card2:#eaf3fa;--blue:#0081cc;--teal:#00ada9;--navy:#0c1a2e;--red:#e0464b;--amber:#e8930c;
+  --flow:#8a94a3;--flow-b:#6fb6e0;--card:#f4f6f9;--card2:#eaf3fa;--blue:#0081cc;--teal:#00ada9;--navy:#0c1a2e;--red:#e0464b;--amber:#e8930c;
   --grad:linear-gradient(90deg,#0081cc,#00ada9);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -58,7 +58,7 @@ table.t .c{text-align:center}
 #S01{padding:0;background:#061033 url(img/back2.webp) center/cover no-repeat;color:#fff}
 #S01 .wrap{position:absolute;left:104px;top:50%;transform:translateY(-50%);z-index:2}
 #S01 .lg{position:absolute;left:104px;top:104px;height:68px;width:auto;z-index:2}
-#S01 h1{font-size:112px;font-weight:750;letter-spacing:-.035em;line-height:1.1}
+#S01 h1{font-size:100px;font-weight:750;letter-spacing:-.035em;line-height:1.1}
 #S01 .sb{margin-top:30px;font-size:40px;color:rgba(255,255,255,.82);font-weight:450}
 #S01 .who{position:absolute;left:104px;bottom:104px;display:flex;align-items:baseline;gap:22px;z-index:2}
 #S01 .who b{font-size:34px;font-weight:700;letter-spacing:.02em}
@@ -77,13 +77,13 @@ table.t .c{text-align:center}
 #S03 .ban .tg{width:96px;height:96px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
 #S03 .ban .tg img{height:70px}
 #S03 .cols{position:absolute;left:104px;right:104px;top:462px;bottom:104px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-#S03 .col{border-top:1.5px solid var(--ink);padding-top:20px}
-#S03 .col .who{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700}
-#S03 .col .who img{height:34px}
-#S03 .col h4{margin-top:16px;font-size:27px;font-weight:700}
-#S03 .col .d{margin-top:6px;font-size:18px;color:var(--mut);line-height:1.4}
-#S03 .rows{margin-top:16px;display:flex;flex-direction:column;gap:10px}
-#S03 .row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:14px 18px;background:var(--card);border-radius:12px;font-size:19.5px;line-height:1.5}
+#S03 .col{border-top:1.5px solid var(--ink);padding-top:20px;display:flex;flex-direction:column;min-height:0}
+#S03 .col .who{display:flex;align-items:center;gap:12px;height:36px;font-size:22px;font-weight:700;line-height:1}
+#S03 .col .who img{display:block;height:34px;width:auto;flex:none}
+#S03 .col h4{margin-top:14px;font-size:27px;font-weight:700;line-height:1.3}
+#S03 .col .d{margin-top:10px;font-size:20px;color:var(--mut);line-height:1.4}
+#S03 .rows{margin-top:18px;flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+#S03 .row{flex:1 1 auto;display:grid;grid-template-columns:150px 1fr;align-content:center;gap:12px;padding:9px 18px;background:var(--card);border-radius:12px;font-size:19.5px;line-height:1.4}
 #S03 .row b{font-weight:700;color:var(--blue);font-size:20px}
 #S03 .row b small{display:block;font-size:14px;color:var(--mut);font-weight:500}
 #S03 .row ul{list-style:none}
@@ -92,19 +92,19 @@ table.t .c{text-align:center}
 
 /* 4 생태계 — 원본 구성(위 시장 · 당국, 아래 상장기업 ↔ 주주 · 투자자, 가운데 IR & SR) */
 #S04 svg.ar{position:absolute;inset:0;width:1920px;height:1080px}
-#S04 .nd{position:absolute;border-radius:22px;background:var(--card);text-align:center;padding:44px 28px 30px}
+#S04 .nd{position:absolute;border-radius:22px;background:var(--card);text-align:center;padding:40px 28px 28px;display:flex;flex-direction:column;justify-content:center}
 #S04 .nd .tg{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:7px 22px;border-radius:20px;background:var(--ink);color:#fff;font-size:21px;font-weight:650;white-space:nowrap}
 #S04 .nd h4{font-size:38px;font-weight:750;letter-spacing:-.02em}
 #S04 .nd .k{font-size:21px;color:var(--mut);margin-top:6px}
-#S04 .nd .tx{margin-top:18px;font-size:20px;color:var(--sub);line-height:1.55}
-#S04 .nd.top{left:690px;top:312px;width:540px;height:168px;background:var(--card2)}
+#S04 .nd .tx{margin-top:20px;font-size:21px;color:var(--sub);line-height:1.55}
+#S04 .nd.top{left:690px;top:304px;width:540px;height:176px;background:var(--card2)}
 #S04 .nd.top h4{color:var(--blue)}
-#S04 .nd.l{left:190px;top:640px;width:524px;height:236px}
-#S04 .nd.r{left:1206px;top:640px;width:524px;height:236px}
-#S04 .ctr{position:absolute;left:760px;width:400px;top:560px;text-align:center;font-size:24px;font-weight:700;color:var(--ink);line-height:1.45}
-#S04 .irsr{position:absolute;left:880px;width:160px;top:704px;text-align:center;font-size:30px;font-weight:800;letter-spacing:.02em;color:var(--blue)}
+#S04 .nd.l{left:104px;top:712px;width:600px;height:264px}
+#S04 .nd.r{left:1216px;top:712px;width:600px;height:264px}
+#S04 .ctr{position:absolute;left:700px;width:520px;top:548px;text-align:center;font-size:30px;font-weight:700;color:var(--ink);line-height:1.45}
+#S04 .irsr{position:absolute;left:870px;width:180px;top:760px;text-align:center;font-size:34px;line-height:1.3;font-weight:800;letter-spacing:.02em;color:var(--blue)}
 #S04 .lb{position:absolute;font-size:20px;color:var(--sub);text-align:center;line-height:1.4;font-weight:600}
-#S04 .cap{position:absolute;top:808px;width:236px;font-size:17.5px;color:var(--sub);text-align:center;line-height:1.45;font-weight:500}
+#S04 .cap{position:absolute;top:866px;width:236px;font-size:17.5px;color:var(--sub);text-align:center;line-height:1.45;font-weight:500}
 
 /* 5 표 */
 #S05 table.t{table-layout:fixed;font-size:20px}
@@ -136,8 +136,8 @@ table.t .c{text-align:center}
 #S06 .bx{z-index:2}
 #S06 .tag{position:absolute;font-size:18px;font-weight:700;color:var(--mut)}
 #S06 .tag.n{color:var(--blue)}
-#S06 .m6 path{fill:none;stroke:#0d1420;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:14 22;opacity:0}
-#S06 .m6 path.bl{stroke:var(--blue);stroke-width:2.6}
+#S06 .m6 path{fill:none;stroke:var(--flow);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:14 22;opacity:0}
+#S06 .m6 path.bl{stroke:var(--flow-b);stroke-width:2.6}
 #S06.on .m6 path{animation:s12F .5s ease .4s both,s6M 1.4s linear .4s infinite}
 @keyframes s6M{to{stroke-dashoffset:-36}}
 @media (prefers-reduced-motion:reduce){#S06 .m6{display:none}}
@@ -172,20 +172,23 @@ table.t .c{text-align:center}
 #S10 .chart .lg i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:0}
 #S10 .chart svg{flex:1;width:100%;min-height:0}
 #S10 .rt{position:absolute;left:750px;right:104px;top:296px;bottom:176px;display:grid;grid-template-rows:auto repeat(3,1fr);row-gap:0}
-#S10 .rt .hh{display:grid;grid-template-columns:250px 1fr 1fr;column-gap:32px;font-size:17px;font-weight:700;color:var(--mut);padding-bottom:10px;border-bottom:2px solid var(--ink)}
-#S10 .rw{display:grid;grid-template-columns:250px 1fr 1fr;column-gap:32px;align-items:center;border-bottom:1px solid var(--line)}
+#S10 .rt .hh{display:grid;grid-template-columns:250px 1fr 1fr;column-gap:40px;align-items:end;font-size:17px;font-weight:700;color:var(--mut);padding-bottom:14px;border-bottom:2px solid var(--ink)}
+#S10 .rw{position:relative;display:grid;grid-template-columns:250px 1fr 1fr;column-gap:40px;align-items:center;border-bottom:1px solid var(--line)}
+#S10 .rw:after{content:"";position:absolute;left:calc(250px + 40px + (100% - 330px)/2 + 20px);top:50%;height:132px;transform:translateY(-50%);width:1px;background:var(--line2)}
 #S10 .rw .mt p{font-size:20px;font-weight:700}
 #S10 .rw .mt b{display:block;margin-top:4px;font-size:54px;font-weight:750;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums}
 #S10 .rw .mt b.up{color:var(--blue)}#S10 .rw .mt b.dn{color:var(--teal)}
 #S10 .rw .mt span{display:block;margin-top:4px;font-size:15px;color:var(--mut)}
 #S10 table.t{font-size:17px}
-#S10 table.t th{font-size:14.5px;padding:4px 6px;border-bottom:1px solid var(--line2);color:var(--mut);font-weight:600}
+#S10 table.t th{font-size:14.5px;padding:0 8px 8px;border-bottom:1px solid var(--line2);color:var(--mut);font-weight:600;text-align:left;white-space:nowrap}
+#S10 table.t th.r{text-align:right}
+#S10 table.t tbody tr:first-child td{padding-top:9px}
 #S10 table.t td{padding:5px 6px;border-bottom:0}
 #S10 table.t td:first-child{color:var(--sub)}
 #S10 table.t td.up{color:var(--blue);font-weight:700}
 #S10 table.t td.dn{color:var(--teal);font-weight:700}
 #S10 .rt .hh span{display:flex;flex-direction:column;gap:10px;justify-content:flex-end}
-#S10 .rt .hh b{font-size:17px;color:var(--ink);font-weight:750}
+#S10 .rt .hh b{font-size:18px;color:var(--ink);font-weight:750;padding:0 8px}
 #S10 .rt .hh i{font-style:normal;display:grid;grid-template-columns:27% 23% 25% 25%;font-size:14.5px;font-weight:600;color:var(--mut)}
 #S10 .rt .hh i em{font-style:normal;padding:0 8px}#S10 .rt .hh i em.r{text-align:right}
 #S10 table.t{table-layout:fixed;width:100%;font-size:17.5px;font-variant-numeric:tabular-nums}
@@ -193,7 +196,6 @@ table.t .c{text-align:center}
 #S10 table.t tr:last-child td{border-bottom:0}
 #S10 table.t:first-of-type tr:last-child td{font-weight:700}
 #S10 table.t:first-of-type tr:last-child td:first-child{color:var(--ink)}
-#S10 .rw table.t + table.t{box-shadow:-16px 0 0 -15px var(--line2)}
 
 #S10 .bot{position:absolute;left:104px;right:104px;bottom:96px;display:flex;align-items:center;justify-content:space-between}
 
@@ -254,11 +256,11 @@ table.t .c{text-align:center}
 #S12 svg.ln path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 #S12 svg.ln .b{stroke:#c9d0d9;stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1}
 #S12 svg.ln .h{fill:#0d1420;stroke:none;opacity:0}
-#S12 svg.ln .m{stroke:#0d1420;stroke-width:2.4;stroke-dasharray:14 22;opacity:0}
+#S12 svg.ln .m{stroke:var(--flow);stroke-width:2.4;stroke-dasharray:14 22;opacity:0}
 #S12 svg.ln .b.k{stroke:#0d1420;stroke-width:2}
-#S12.on svg.ln .b{animation:s12D .7s cubic-bezier(.4,0,.2,1) var(--d) both}
-#S12.on svg.ln .h{animation:s12F .2s ease calc(var(--d) + .6s) both}
-#S12.on svg.ln .m{animation:s12F .4s ease calc(var(--d) + .7s) both,s12M 1.6s linear calc(var(--d) + .7s) infinite}
+#S12.on svg.ln .b{animation:s12D .35s cubic-bezier(.4,0,.2,1) calc(var(--d)*.5) both}
+#S12.on svg.ln .h{animation:s12F .15s ease calc(var(--d)*.5 + .28s) both}
+#S12.on svg.ln .m{animation:s12F .3s ease calc(var(--d)*.5 + .35s) both,s12M 1.6s linear calc(var(--d)*.5 + .35s) infinite}
 @keyframes s12D{to{stroke-dashoffset:0}}
 @keyframes s12F{from{opacity:0}to{opacity:1}}
 @keyframes s12M{to{stroke-dashoffset:-36}}
@@ -275,18 +277,17 @@ table.t .c{text-align:center}
 
 /* 13 위임장 대행 */
 #S13 .lft{position:absolute;left:104px;top:300px;width:1120px;bottom:96px}
-#S13 .def{padding:20px 26px;border-radius:16px;background:var(--card);font-size:19px;color:var(--sub);line-height:1.5}
-#S13 .def b{color:var(--ink);font-size:21px;margin-right:12px}
-#S13 .fl{margin-top:34px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;position:relative}
+#S13 .def{display:grid;grid-template-columns:auto 1fr;column-gap:24px;align-items:baseline;padding:22px 28px;border-radius:16px;background:var(--card);font-size:19px;color:var(--sub);line-height:1.55;text-wrap:balance;word-break:keep-all}
+#S13 .def b{color:var(--ink);font-size:21px;white-space:nowrap}
+#S13 .fl{margin-top:36px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;position:relative}
 #S13 .fl .n{height:60px;border-radius:12px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;background:#fff;position:relative;z-index:1}
 #S13 .fl .n.m{background:var(--ink);color:#fff}
 #S13 .fl:before{content:"";position:absolute;left:12%;right:12%;top:30px;border-top:2px solid var(--ink)}
-#S13 .fl h6{margin-top:20px;font-size:20px;font-weight:700}
-#S13 .fl p{margin-top:6px;font-size:18px;color:var(--sub);line-height:1.5}
-#S13 .fl ol{margin-top:8px;list-style:none;display:flex;flex-direction:column;gap:6px}
+#S13 .fl h6{margin-top:24px;font-size:21px;font-weight:700;line-height:1.35;color:var(--ink)}
+#S13 .fl p{margin-top:8px;font-size:18px;color:var(--sub);line-height:1.5;word-break:keep-all}
+#S13 .fl ol{margin-top:12px;list-style:none;display:flex;flex-direction:column;gap:8px}
 #S13 .fl li{display:flex;align-items:flex-start;gap:8px;font-size:17px;line-height:24px;color:var(--sub)}
 #S13 .fl li i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:13.5px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;padding-top:1px;box-sizing:border-box}
-#S13 .fl .bad h6{color:var(--red)}
 #S13 .stat{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:14px}
 #S13 .stat .s1{height:56px;border-radius:12px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--sub)}
 #S13 .stat .s1 b{color:var(--ink);margin:0 6px}
@@ -296,16 +297,25 @@ table.t .c{text-align:center}
 /* 14 분산 */
 #S14 .st{position:absolute;left:104px;right:104px;top:300px;display:grid;grid-template-columns:1fr 1fr 1fr 2fr;gap:22px}
 #S14 .st>div{background:var(--card);border-radius:20px;padding:22px 22px 26px}
-#S14 .st .tt{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+#S14 .st .tt{display:flex;align-items:center;justify-content:space-between;height:38px;margin-bottom:18px}
 #S14 .st .tt b{font-size:24px;font-weight:750}
-#S14 .st .tt span{font-size:17px;color:var(--mut);font-weight:600}
+#S14 .st .tt span{font-size:20px;font-weight:700;color:var(--ink);background:#fff;padding:4px 14px;border-radius:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #S14 .sv{display:grid;gap:14px}
-#S14 .st .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#S14 .st .two{display:grid;grid-template-columns:1fr 1fr;gap:14px 56px}
 #S14 .it{background:#fff;border-radius:14px;padding:26px 16px;text-align:center}
 #S14 .it b{display:block;font-size:23px;font-weight:700}
 #S14 .it span{display:block;margin-top:8px;font-size:19px;color:var(--sub)}
 #S14 .it em{display:inline-block;margin-top:12px;font-style:normal;font-size:17px;font-weight:700;color:var(--blue);background:var(--card2);padding:3px 12px;border-radius:12px}
 #S14 .it em.many{background:#fdecec;color:var(--red)}
+#S14 svg.ln{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:2}
+#S14 svg.ln path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#S14 svg.ln .b{stroke:#b5bdc9;stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1}
+#S14 svg.ln .m{stroke:#6b7686;stroke-width:2.4;stroke-dasharray:14 22;opacity:0}
+#S14 svg.ln .h{fill:#0d1420;stroke:none;opacity:0}
+#S14.on svg.ln .b{animation:s12D .35s cubic-bezier(.4,0,.2,1) var(--d) both}
+#S14.on svg.ln .h{animation:s12F .15s ease calc(var(--d) + .28s) both}
+#S14.on svg.ln .m{animation:s12F .3s ease calc(var(--d) + .35s) both,s12M 1.6s linear calc(var(--d) + .35s) infinite}
+@media (prefers-reduced-motion:reduce){#S14 svg.ln *{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}#S14 svg.ln .m{display:none}}
 #S14 .pb{position:absolute;left:104px;right:104px;bottom:96px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
 #S14 .pb div{border-left:4px solid var(--red);padding:6px 0 6px 24px}
 #S14 .pb b{font-size:22px;font-weight:750}
@@ -385,7 +395,7 @@ table.t .c{text-align:center}
 #S19 .one svg{position:absolute;left:0;top:0;width:1712px;height:68px;overflow:visible}
 #S19 .one path{fill:none;stroke-linecap:round}
 #S19 .one .b{stroke:var(--line2);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1}
-#S19 .one .m{stroke:var(--blue);stroke-width:4;stroke-dasharray:5 31;opacity:0}
+#S19 .one .m{stroke:var(--flow-b);stroke-width:3;stroke-dasharray:5 31;opacity:0}
 #S19 .one .dt{fill:var(--ink);opacity:0}
 #S19 .one .call{position:absolute;left:50%;top:0;transform:translateX(-50%);height:68px;font-size:26px;padding:0 44px;white-space:nowrap;margin:0}
 #S19.on .one .b{animation:s12D .9s cubic-bezier(.4,0,.2,1) .3s both}
@@ -410,7 +420,7 @@ table.t .c{text-align:center}
 #S21 svg.fl path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 #S21 svg.fl .b{stroke:var(--blue);stroke-width:2.6;stroke-dasharray:1;stroke-dashoffset:1}
 #S21 svg.fl .b.c{stroke-width:2}
-#S21 svg.fl .m{stroke:#5fd0ff;stroke-width:5;stroke-dasharray:6 34;opacity:0}
+#S21 svg.fl .m{stroke:#4fb4ea;stroke-width:4;stroke-dasharray:6 34;opacity:0}
 #S21 svg.fl .h{fill:var(--blue);stroke:none;opacity:0}
 #S21 .fbk{position:absolute;left:50%;top:712px;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;height:44px;padding:0 22px;border-radius:22px;background:#fff;border:2px solid var(--blue);color:var(--blue);font-size:19px;font-weight:750;white-space:nowrap}
 #S21 .fbk svg{width:22px;height:22px}
@@ -518,14 +528,14 @@ body.mv #hint{opacity:1}
   <h2>대전환이 촉발한 생태계의 변화</h2>
   <p class="lead">기업가치 및 주주가치가 <b>‘소통과 신뢰’</b>로 결정되는 시대</p>
   <svg class="ar" viewBox="0 0 1920 1080"><defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#0d1420"/></marker><marker id="m4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#0081cc"/></marker></defs>
-    <path d="M720 482 L600 626" stroke="#0d1420" stroke-width="2.4" fill="none" marker-end="url(#m4)"/>
-    <path d="M1200 482 L1320 626" stroke="#0d1420" stroke-width="2.4" fill="none" marker-end="url(#m4)"/>
-    <path d="M742 724 H872" stroke="#0081cc" stroke-width="2.6" fill="none" marker-start="url(#m4b)"/><path d="M1048 724 H1178" stroke="#0081cc" stroke-width="2.6" fill="none" marker-end="url(#m4b)"/>
-    <path d="M742 790 H944" stroke="#0d1420" stroke-width="2.2" fill="none" marker-end="url(#m4)"/><path d="M1178 790 H976" stroke="#0d1420" stroke-width="2.2" fill="none" marker-end="url(#m4)"/>
+    <path d="M716 484 L590 694" stroke="#0d1420" stroke-width="2.4" fill="none" marker-end="url(#m4)"/>
+    <path d="M1204 484 L1330 694" stroke="#0d1420" stroke-width="2.4" fill="none" marker-end="url(#m4)"/>
+    <path d="M722 782 H862" stroke="#0081cc" stroke-width="2.6" fill="none" marker-start="url(#m4b)"/><path d="M1058 782 H1198" stroke="#0081cc" stroke-width="2.6" fill="none" marker-end="url(#m4b)"/>
+    <path d="M722 848 H944" stroke="#0d1420" stroke-width="2.2" fill="none" marker-end="url(#m4)"/><path d="M1198 848 H976" stroke="#0d1420" stroke-width="2.2" fill="none" marker-end="url(#m4)"/>
   </svg>
   <div class="nd top"><span class="tg">시장 · 당국</span><h4>Korea Premium</h4><p class="k">제도적 기반 마련</p></div>
-  <p class="lb" style="left:540px;top:510px">책임 및<br>의무 강화</p>
-  <p class="lb" style="left:1300px;top:510px">권리보호<br>강화</p>
+  <p class="lb" style="left:512px;top:556px">책임 및<br>의무 강화</p>
+  <p class="lb" style="left:1322px;top:556px">권리보호<br>강화</p>
   <p class="ctr">기업가치와 주주 신뢰를 높이는<br>소통의 중요성 확대</p>
   <div class="nd l"><span class="tg">상장기업</span><h4>New Mandate</h4><p class="k">새로운 의무</p><p class="tx">이사 충실의무 · 주주환원 · 밸류업<br>· 전자주총 · 집중투표제</p></div>
   <div class="nd r"><span class="tg">주주 · 투자자</span><h4>Power of Equity</h4><p class="k">의결권의 힘 부상</p><p class="tx">스튜어드십코드 · 행동주의 · 소액주주연대<br>· 적극적 의결권 행사 · 총 주주 1억 시대</p></div>
@@ -635,8 +645,8 @@ body.mv #hint{opacity:1}
       <svg id="c10" viewBox="0 0 520 250" preserveAspectRatio="none"></svg></div>
   </div>
   <div class="rt">
-    <div class="hh"><span>주주우대 도입 효과</span><span><b>시장 구분별</b><i><em>구분</em><em class="r">미도입</em><em class="r">도입</em><em class="r">차이</em></i></span><span><b>시가총액별</b><i><em>구분</em><em class="r">미도입</em><em class="r">도입</em><em class="r">차이</em></i></span></div>
-    <div class="rw"><div class="mt"><p>1. 주주 수</p><b class="up">+110.2%</b><span>일본 시장 전체 기준</span></div><table class="t"><colgroup><col style="width:27%"><col style="width:23%"><col style="width:25%"><col style="width:25%"></colgroup><tr><td>프라임</td><td class="r">9,890명</td><td class="r">19,430명</td><td class="r up">+96.5%</td></tr><tr><td>스탠다드</td><td class="r">3,040명</td><td class="r">5,937명</td><td class="r up">+95.1%</td></tr><tr><td>시장 전체</td><td class="r">4,913명</td><td class="r">10,327명</td><td class="r up">+110.2%</td></tr></table><table class="t"><colgroup><col style="width:27%"><col style="width:23%"><col style="width:25%"><col style="width:25%"></colgroup><tr><td>1천억 미만</td><td class="r">2,319명</td><td class="r">3,997명</td><td class="r up">+72.3%</td></tr><tr><td>1천억~1조</td><td class="r">5,960명</td><td class="r">11,580명</td><td class="r up">+94.3%</td></tr><tr><td>1조 이상</td><td class="r">16,202명</td><td class="r">31,042명</td><td class="r up">+91.6%</td></tr></table></div><div class="rw"><div class="mt"><p>2. 주가 변동성</p><b class="dn">-22.2%</b><span>일본 시장 전체 기준</span></div><table class="t"><colgroup><col style="width:27%"><col style="width:23%"><col style="width:25%"><col style="width:25%"></colgroup><tr><td>프라임</td><td class="r">43.9%</td><td class="r">36.7%</td><td class="r dn">-16.4%</td></tr><tr><td>스탠다드</td><td class="r">44.3%</td><td class="r">57.0%</td><td class="r dn">-23.7%</td></tr><tr><td>시장 전체</td><td class="r">46.9%</td><td class="r">36.5%</td><td class="r dn">-22.2%</td></tr></table><table class="t"><colgroup><col style="width:27%"><col style="width:23%"><col style="width:25%"><col style="width:25%"></colgroup><tr><td>1천억 미만</td><td class="r">50.0%</td><td class="r">36.5%</td><td class="r dn">-26.9%</td></tr><tr><td>1천억~1조</td><td class="r">46.9%</td><td class="r">36.6%</td><td class="r dn">-22.1%</td></tr><tr><td>1조 이상</td><td class="r">43.0%</td><td class="r">36.0%</td><td class="r dn">-16.3%</td></tr></table></div><div class="rw"><div class="mt"><p>3. 밸류에이션(PER)</p><b class="up">+8.8%</b><span>일본 시장 전체 기준</span></div><table class="t"><colgroup><col style="width:27%"><col style="width:23%"><col style="width:25%"><col style="width:25%"></colgroup><tr><td>프라임</td><td class="r">14.01배</td><td class="r">14.77배</td><td class="r up">+5.4%</td></tr><tr><td>스탠다드</td><td class="r">11.03배</td><td class="r">13.37배</td><td class="r up">+21.2%</td></tr><tr><td>시장 전체</td><td class="r">13.17배</td><td class="r">14.32배</td><td class="r up">+8.8%</td></tr></table><table class="t"><colgroup><col style="width:27%"><col style="width:23%"><col style="width:25%"><col style="width:25%"></colgroup><tr><td>1천억 미만</td><td class="r">12.10배</td><td class="r">13.92배</td><td class="r up">+15.0%</td></tr><tr><td>1천억~1조</td><td class="r">12.90배</td><td class="r">13.78배</td><td class="r up">+6.9%</td></tr><tr><td>1조 이상</td><td class="r">15.32배</td><td class="r">15.83배</td><td class="r up">+3.4%</td></tr></table></div>
+    <div class="hh"><span>주주우대 도입 효과</span><span><b>시장 구분별</b></span><span><b>시가총액별</b></span></div>
+    <div class="rw"><div class="mt"><p>1. 주주 수</p><b class="up">+110.2%</b><span>일본 시장 전체 기준</span></div><table class="t"><colgroup><col style="width:27%"><col style="width:23%"><col style="width:25%"><col style="width:25%"></colgroup><thead><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr></thead><tr><td>프라임</td><td class="r">9,890명</td><td class="r">19,430명</td><td class="r up">+96.5%</td></tr><tr><td>스탠다드</td><td class="r">3,040명</td><td class="r">5,937명</td><td class="r up">+95.1%</td></tr><tr><td>시장 전체</td><td class="r">4,913명</td><td class="r">10,327명</td><td class="r up">+110.2%</td></tr></table><table class="t"><colgroup><col style="width:27%"><col style="width:23%"><col style="width:25%"><col style="width:25%"></colgroup><thead><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr></thead><tr><td>1천억 미만</td><td class="r">2,319명</td><td class="r">3,997명</td><td class="r up">+72.3%</td></tr><tr><td>1천억~1조</td><td class="r">5,960명</td><td class="r">11,580명</td><td class="r up">+94.3%</td></tr><tr><td>1조 이상</td><td class="r">16,202명</td><td class="r">31,042명</td><td class="r up">+91.6%</td></tr></table></div><div class="rw"><div class="mt"><p>2. 주가 변동성</p><b class="dn">-22.2%</b><span>일본 시장 전체 기준</span></div><table class="t"><colgroup><col style="width:27%"><col style="width:23%"><col style="width:25%"><col style="width:25%"></colgroup><thead><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr></thead><tr><td>프라임</td><td class="r">43.9%</td><td class="r">36.7%</td><td class="r dn">-16.4%</td></tr><tr><td>스탠다드</td><td class="r">44.3%</td><td class="r">57.0%</td><td class="r dn">-23.7%</td></tr><tr><td>시장 전체</td><td class="r">46.9%</td><td class="r">36.5%</td><td class="r dn">-22.2%</td></tr></table><table class="t"><colgroup><col style="width:27%"><col style="width:23%"><col style="width:25%"><col style="width:25%"></colgroup><thead><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr></thead><tr><td>1천억 미만</td><td class="r">50.0%</td><td class="r">36.5%</td><td class="r dn">-26.9%</td></tr><tr><td>1천억~1조</td><td class="r">46.9%</td><td class="r">36.6%</td><td class="r dn">-22.1%</td></tr><tr><td>1조 이상</td><td class="r">43.0%</td><td class="r">36.0%</td><td class="r dn">-16.3%</td></tr></table></div><div class="rw"><div class="mt"><p>3. 밸류에이션(PER)</p><b class="up">+8.8%</b><span>일본 시장 전체 기준</span></div><table class="t"><colgroup><col style="width:27%"><col style="width:23%"><col style="width:25%"><col style="width:25%"></colgroup><thead><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr></thead><tr><td>프라임</td><td class="r">14.01배</td><td class="r">14.77배</td><td class="r up">+5.4%</td></tr><tr><td>스탠다드</td><td class="r">11.03배</td><td class="r">13.37배</td><td class="r up">+21.2%</td></tr><tr><td>시장 전체</td><td class="r">13.17배</td><td class="r">14.32배</td><td class="r up">+8.8%</td></tr></table><table class="t"><colgroup><col style="width:27%"><col style="width:23%"><col style="width:25%"><col style="width:25%"></colgroup><thead><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr></thead><tr><td>1천억 미만</td><td class="r">12.10배</td><td class="r">13.92배</td><td class="r up">+15.0%</td></tr><tr><td>1천억~1조</td><td class="r">12.90배</td><td class="r">13.78배</td><td class="r up">+6.9%</td></tr><tr><td>1조 이상</td><td class="r">15.32배</td><td class="r">15.83배</td><td class="r up">+3.4%</td></tr></table></div>
   </div>
   <div class="bot"><div class="call">현금배당 및 자사주 외 <b>&nbsp;주주환원과 우호주주 확보의 수단&nbsp;</b>으로 시도</div><p class="src">자료 : Nezu Asia Capital Management</p></div>
 </section>
@@ -741,6 +751,7 @@ body.mv #hint{opacity:1}
       <div class="it"><b>현장전자표결</b><span>전자표결 솔루션 업체</span><em>2개사</em></div>
       <div class="it"><b>전자주주총회</b><span>전자주주총회관리기관</span><em>2개사</em></div></div></div>
   </div>
+  <svg class="ln" viewBox="0 0 1920 1080" aria-hidden="true"><g style="--d:0.2s"><path class="b" pathLength="1" d="M417 460H465"/><path class="m" d="M417 460H465"/><path class="h" d="M463 454L475 460 463 466z"/><path class="b" pathLength="1" d="M417 638H435Q441 638 441 632V466Q441 460 447 460"/><path class="m" d="M417 638H435Q441 638 441 632V466Q441 460 447 460"/></g><g style="--d:0.45s"><path class="b" pathLength="1" d="M768 460H816"/><path class="m" d="M768 460H816"/><path class="h" d="M814 454L826 460 814 466z"/><path class="b" pathLength="1" d="M786 460Q792 460 792 466V632Q792 638 798 638H816"/><path class="m" d="M786 460Q792 460 792 466V632Q792 638 798 638H816"/><path class="h" d="M814 632L826 638 814 644z"/></g><g style="--d:0.7s"><path class="b" pathLength="1" d="M1120 460H1168"/><path class="m" d="M1120 460H1168"/><path class="h" d="M1166 454L1178 460 1166 466z"/><path class="b" pathLength="1" d="M1120 638H1138Q1144 638 1144 632V466Q1144 460 1150 460"/><path class="m" d="M1120 638H1138Q1144 638 1144 632V466Q1144 460 1150 460"/><path class="b" pathLength="1" d="M1120 638H1168"/><path class="m" d="M1120 638H1168"/><path class="h" d="M1166 632L1178 638 1166 644z"/></g><g style="--d:0.95s"><path class="b" pathLength="1" d="M1465 460H1503"/><path class="m" d="M1465 460H1503"/><path class="h" d="M1501 454L1513 460 1501 466z"/><path class="b" pathLength="1" d="M1465 638H1478Q1484 638 1484 632V466Q1484 460 1490 460"/><path class="m" d="M1465 638H1478Q1484 638 1484 632V466Q1484 460 1490 460"/><path class="b" pathLength="1" d="M1465 638H1503"/><path class="m" d="M1465 638H1503"/><path class="h" d="M1501 632L1513 638 1501 644z"/></g></svg>
   <div class="pb">
     <div><b>주주총회 단계별 구조적 문제</b><p>각 단계마다 고유의 구조적 문제가 산재해 있으며, 단계별 사업자가 파편화되어 있어 데이터 단절, 의결권 계산 오류, 중복 비용, 책임 불명확 발생</p></div>
     <div><b>통합솔루션 사업자 부재 문제</b><p>현재 시장에 전 과정을 통합 제공하는 사업자 부재 — 상장기업은 단계마다 별도 개별 업체와 계약 필요</p></div>
