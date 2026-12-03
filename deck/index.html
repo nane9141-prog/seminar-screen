@@ -218,9 +218,28 @@ table.t .c{text-align:center}
 #S12 .flow{position:absolute;left:104px;top:560px;width:1250px;height:300px}
 #S12 .flow h5{font-size:20px;font-weight:700}
 #S12 .flow h5 span{font-weight:500;color:var(--red);margin-left:10px}
-#S12 .nd{position:absolute;top:70px;width:176px;height:96px;border-radius:14px;background:#fff;border:2px solid var(--line2);display:flex;align-items:center;justify-content:center;text-align:center;font-size:18.5px;font-weight:650;line-height:1.3}
+#S12 .nd{position:absolute;top:70px;width:176px;height:96px;border-radius:14px;background:#fff;border:2px solid var(--line2);display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;text-align:center;font-size:18.5px;font-weight:650;line-height:1.3}
+#S12 .nd small{display:block;font-size:14.5px;font-weight:500;color:var(--mut);line-height:1.2}
+#S12 .nd.last small{color:rgba(255,255,255,.62)}
+#S12 svg.ln path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#S12 svg.ln .b{stroke:#0d1420;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1}
+#S12 svg.ln .b.rt{stroke:#9aa3b0;stroke-width:1.8}
+#S12 svg.ln .h{fill:#0d1420;stroke:none;opacity:0}
+#S12 svg.ln .h.rt{fill:#9aa3b0}
+#S12 svg.ln .m{stroke:var(--blue);stroke-width:4;stroke-dasharray:5 31;opacity:0}
+#S12 svg.ln .m.rt{stroke:#9aa3b0;stroke-width:3;stroke-dasharray:4 14}
+#S12.on svg.ln .b{animation:s12D .6s cubic-bezier(.4,0,.2,1) var(--d) both}
+#S12.on svg.ln .b.rt{animation:s12D 1.2s cubic-bezier(.45,0,.25,1) var(--d) both}
+#S12.on svg.ln .h{animation:s12F .2s ease calc(var(--d) + .55s) both}
+#S12.on svg.ln .h.rt{animation:s12F .2s ease calc(var(--d) + 1.15s) both}
+#S12.on svg.ln .m{animation:s12F .4s ease calc(var(--d) + .6s) both,s12M 1.6s linear calc(var(--d) + .6s) infinite}
+#S12.on svg.ln .m.rt{animation:s12F .4s ease calc(var(--d) + 1.2s) both,s12M 1.6s linear calc(var(--d) + 1.2s) infinite}
+@keyframes s12D{to{stroke-dashoffset:0}}
+@keyframes s12F{from{opacity:0}to{opacity:1}}
+@keyframes s12M{to{stroke-dashoffset:-36}}
+@media (prefers-reduced-motion:reduce){#S12 svg.ln *{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}#S12 svg.ln .m{display:none}}
 #S12 .nd.last{border-color:var(--ink);background:var(--ink);color:#fff}
-#S12 .dd{position:absolute;top:84px;font-size:19px;font-weight:800;color:var(--ink);width:92px;text-align:center}
+#S12 .dd{position:absolute;top:78px;font-size:19px;font-weight:800;color:var(--ink);width:92px;text-align:center}
 #S12 .win{position:absolute;left:0;top:190px;width:310px;height:52px;border-radius:26px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:650}
 #S12 .first{position:absolute;left:360px;top:200px;font-size:17px;color:var(--mut)}
 #S12 .ex{position:absolute;right:104px;top:560px;width:400px}
@@ -583,14 +602,12 @@ body.mv #hint{opacity:1}
     <div class="hl"><b><span class="num">4</span>집중투표 의결권 배수 미반영</b>선임할 이사 수에 따른 의결권 배수가 전달 · 처리 시스템에 반영되지 않아 의결권 전량을 배분 · 행사할 수 없는 문제</div>
   </div>
   <div class="flow"><h5>단계별 병목 소요 기간<span>최대 10일 이상 소요</span></h5>
-    <svg style="position:absolute;left:0;top:0;width:1250px;height:300px" viewBox="0 0 1250 300"><defs><marker id="m12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5 0 10z" fill="#0d1420"/></marker></defs>
-      <g stroke="#0d1420" stroke-width="2" fill="none"><path d="M176 118H268" marker-end="url(#m12)"/><path d="M444 118H536" marker-end="url(#m12)"/><path d="M712 118H804" marker-end="url(#m12)"/><path d="M980 118H1072" marker-end="url(#m12)"/></g>
-      <path d="M1160 166V270H88V246" stroke="#7c8696" stroke-width="1.6" fill="none" stroke-dasharray="6 6" marker-end="url(#m12)"/></svg>
+    <svg class="ln" style="position:absolute;left:0;top:0;width:1250px;height:300px;overflow:visible" viewBox="0 0 1250 300"><g style="--d:0.30s"><path class="b" pathLength="1" d="M182 118H256"/><path class="m" d="M182 118H256"/><path class="h" d="M255 112L266 118 255 124z"/></g><g style="--d:0.65s"><path class="b" pathLength="1" d="M450 118H524"/><path class="m" d="M450 118H524"/><path class="h" d="M523 112L534 118 523 124z"/></g><g style="--d:1.00s"><path class="b" pathLength="1" d="M718 118H792"/><path class="m" d="M718 118H792"/><path class="h" d="M791 112L802 118 791 124z"/></g><g style="--d:1.35s"><path class="b" pathLength="1" d="M986 118H1060"/><path class="m" d="M986 118H1060"/><path class="h" d="M1059 112L1070 118 1059 124z"/></g><g style="--d:1.75s"><path class="b rt" pathLength="1" d="M1160 172V270H88V252"/><path class="m rt" d="M1160 172V270H88V252"/><path class="h rt" d="M82 254L88 243 94 254z"/></g></svg>
     <div class="nd" style="left:0">외국인 주주</div><div class="dd" style="left:176px">D-10</div>
-    <div class="nd" style="left:268px">Voting<br>Agency</div><div class="dd" style="left:444px">D-8</div>
-    <div class="nd" style="left:536px">상임대리인<br><small style="font-weight:500;font-size:15px">Global → Sub</small></div><div class="dd" style="left:712px">D-5</div>
-    <div class="nd" style="left:804px">한국예탁<br>결제원</div><div class="dd" style="left:980px">D-3</div>
-    <div class="nd last" style="left:1072px">발행회사<br><small style="font-weight:500;font-size:15px;opacity:.7">Issuer</small></div>
+    <div class="nd" style="left:268px">Voting Agency</div><div class="dd" style="left:444px">D-8</div>
+    <div class="nd" style="left:536px">상임대리인<small>Global → Sub</small></div><div class="dd" style="left:712px">D-5</div>
+    <div class="nd" style="left:804px">한국예탁결제원</div><div class="dd" style="left:980px">D-3</div>
+    <div class="nd last" style="left:1072px">발행회사<small>Issuer</small></div>
     <div class="win" style="top:192px">의결권 행사 가능기간 약 5일</div>
     <p class="first" style="top:280px;left:110px">최초 의결권행사 안내 기간 D-15</p>
   </div>
