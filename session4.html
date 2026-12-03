@@ -3679,6 +3679,14 @@ html.dk #K29 .plate{height:176px!important;padding:0 34px!important}
 html.dk #K29 .plate img{max-height:150px!important;max-width:330px!important}
 html.dk #K28c .k28t,html.dk #K28d .k28f{left:300px!important;right:auto!important;width:3721px!important;column-gap:0!important}
 html.dk #K28d .k28f p{word-break:keep-all}
+html.dk #K28c .k28t li::after,html.dk #K28d .k28f li::after{content:"";position:absolute;left:0;top:-14px;width:24px;height:24px;border-radius:50%;background:#1a7cff;opacity:0;pointer-events:none}
+html.dk #K28d .k28f li::after{background:var(--warn)}
+html.dk .s.cur#K28c .k28t li::after,html.dk .s.cur#K28d .k28f li::after{animation:k28dot 2.4s ease-out infinite}
+html.dk .s.cur#K28c .k28t li:nth-child(2)::after,html.dk .s.cur#K28d .k28f li:nth-child(2)::after{animation-delay:.6s}
+html.dk .s.cur#K28c .k28t li:nth-child(3)::after,html.dk .s.cur#K28d .k28f li:nth-child(3)::after{animation-delay:1.2s}
+html.dk .s.cur#K28c .k28t li:nth-child(4)::after,html.dk .s.cur#K28d .k28f li:nth-child(4)::after{animation-delay:1.8s}
+@keyframes k28dot{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(3.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){html.dk #K28c .k28t li::after,html.dk #K28d .k28f li::after{animation:none!important}}
 html.dk .sp2 .rp{overflow:visible!important}
 html.dk body #K19k .top{text-align:left!important}
 html.dk body #K19k .top .k19lg{justify-content:flex-start!important}
