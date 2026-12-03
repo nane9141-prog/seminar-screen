@@ -153,24 +153,29 @@ table.t .c{text-align:center}
 #S08 .pair .to b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
 #S08 .pair i{font-style:normal;font-size:84px;color:var(--line2);font-weight:200}
 
-/* 10 주주우대 */
-#S10 .lft{position:absolute;left:104px;top:300px;width:560px;bottom:180px;display:flex;flex-direction:column;gap:18px}
-#S10 .def{padding:22px 26px;border-radius:16px;background:var(--card2)}
-#S10 .def b{font-size:22px;color:var(--blue)}
-#S10 .def p{margin-top:8px;font-size:18.5px;line-height:1.5;color:var(--sub)}
-#S10 .chart{flex:1;border:1.5px solid var(--line);border-radius:16px;padding:18px 20px 10px;position:relative}
-#S10 .chart h5{font-size:19px;font-weight:700}
-#S10 .chart .lg{position:absolute;right:20px;top:20px;display:flex;gap:16px;font-size:14.5px;color:var(--sub)}
+/* 10 주주우대 — 왼쪽 제도 · 도입 추이, 오른쪽 효과 3지표(대표 수치 + 시장별 · 시총별 표) */
+#S10 .lft{position:absolute;left:104px;top:296px;width:600px;bottom:176px;display:flex;flex-direction:column;gap:20px}
+#S10 .def{padding:24px 28px;border-radius:18px;background:var(--card2)}
+#S10 .def b{font-size:23px;color:var(--blue)}
+#S10 .def p{margin-top:8px;font-size:19px;line-height:1.55;color:var(--sub)}
+#S10 .def .bg2{margin-top:14px;padding-top:14px;border-top:1px solid #cfe3f2;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:18.5px;color:var(--sub)}
+#S10 .def .bg2 b{font-size:18.5px;color:var(--ink)}
+#S10 .chart{flex:1;border:1.5px solid var(--line);border-radius:18px;padding:20px 22px 10px;position:relative;display:flex;flex-direction:column}
+#S10 .chart h5{font-size:20px;font-weight:700}
+#S10 .chart .lg{position:absolute;right:22px;top:23px;display:flex;gap:16px;font-size:15px;color:var(--sub)}
 #S10 .chart .lg i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:0}
-#S10 .bg2{display:flex;flex-direction:column;gap:6px;font-size:18px;color:var(--sub)}
-#S10 .bg2 b{color:var(--ink);margin-right:8px}
-#S10 .rt{position:absolute;left:712px;right:104px;top:300px;bottom:180px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(3,1fr);column-gap:30px;row-gap:12px}
-#S10 .rt .h{font-size:20px;font-weight:700;padding-bottom:4px;border-bottom:2px solid var(--ink)}
-#S10 .rt .m{display:flex;flex-direction:column}
-#S10 .rt .m p{font-size:16px;font-weight:700;color:var(--blue);margin-bottom:2px}
-#S10 table.t{font-size:16.5px}
-#S10 table.t th{font-size:14px;padding:5px 8px;border-bottom:1px solid var(--line2)}
-#S10 table.t td{padding:5px 8px}
+#S10 .chart svg{flex:1;width:100%;min-height:0}
+#S10 .rt{position:absolute;left:750px;right:104px;top:296px;bottom:176px;display:grid;grid-template-rows:auto repeat(3,1fr);row-gap:0}
+#S10 .rt .hh{display:grid;grid-template-columns:250px 1fr 1fr;column-gap:32px;font-size:17px;font-weight:700;color:var(--mut);padding-bottom:10px;border-bottom:2px solid var(--ink)}
+#S10 .rw{display:grid;grid-template-columns:250px 1fr 1fr;column-gap:32px;align-items:center;border-bottom:1px solid var(--line)}
+#S10 .rw .mt p{font-size:20px;font-weight:700}
+#S10 .rw .mt b{display:block;margin-top:4px;font-size:54px;font-weight:750;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums}
+#S10 .rw .mt b.up{color:var(--blue)}#S10 .rw .mt b.dn{color:var(--teal)}
+#S10 .rw .mt span{display:block;margin-top:4px;font-size:15px;color:var(--mut)}
+#S10 table.t{font-size:17px}
+#S10 table.t th{font-size:14.5px;padding:4px 6px;border-bottom:1px solid var(--line2);color:var(--mut);font-weight:600}
+#S10 table.t td{padding:5px 6px;border-bottom:0}
+#S10 table.t td:first-child{color:var(--sub)}
 #S10 table.t td.up{color:var(--blue);font-weight:700}
 #S10 table.t td.dn{color:var(--teal);font-weight:700}
 #S10 .bot{position:absolute;left:104px;right:104px;bottom:96px;display:flex;align-items:center;justify-content:space-between}
@@ -513,26 +518,15 @@ body.mv #hint{opacity:1}
   <h2>장기적 · 우호적 주주관계 형성을 위한 문화 및 수단 부족</h2>
   <p class="lead">현금배당, 자사주 매입 및 소각 외 다양한 주주환원 수단 필요 — <b>우호주주 확보라는 오래된 과제, 새로운 답 필요</b></p>
   <div class="lft">
-    <div class="def"><b>일본의 주주우대제도</b><p>일정한 주식수 이상을 보유하고 있는 자사 주주에게 1년에 1~2회, 배당금 이외의 자사 혹은 타사의 제품이나 서비스를 증정 및 할인해주는 주주환원정책</p></div>
+    <div class="def"><b>일본의 주주우대제도</b><p>일정한 주식수 이상을 보유하고 있는 자사 주주에게 1년에 1~2회, 배당금 이외의 자사 혹은 타사의 제품이나 서비스를 증정 및 할인해주는 주주환원정책</p>
+      <div class="bg2"><b>배경</b><span>개인주주 비중 증가에 따른 영향력 확대</span><b>목적</b><span>주가변동성 감소 및 우호적 주주 확보</span></div></div>
     <div class="chart"><h5>일본 상장기업 주주우대 도입 현황</h5>
       <div class="lg"><span><i style="background:#c9d3de"></i>실시기업 수</span><span><i style="background:var(--blue);height:3px"></i>실시기업 비중(%)</span></div>
-      <svg id="c10" viewBox="0 0 520 250" style="width:100%;height:calc(100% - 30px)"></svg></div>
-    <div class="bg2"><p><b>배경</b>개인주주 비중 증가에 따른 영향력 확대</p><p><b>목적</b>주가변동성 감소 및 우호적 주주 확보</p></div>
+      <svg id="c10" viewBox="0 0 520 250" preserveAspectRatio="none"></svg></div>
   </div>
   <div class="rt">
-    <p class="h">시장 구분별 효과</p><p class="h">시가총액별 효과</p>
-    <div class="m"><p>1. 주주 수 평균</p><table class="t"><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr>
-      <tr><td>프라임 시장</td><td class="r">9,890명</td><td class="r">19,430명</td><td class="r up">+96.5%</td></tr><tr><td>스탠다드 시장</td><td class="r">3,040명</td><td class="r">5,937명</td><td class="r up">+95.1%</td></tr><tr><td>일본 시장 전체</td><td class="r">4,913명</td><td class="r">10,327명</td><td class="r up">+110.2%</td></tr></table></div>
-    <div class="m"><p>1. 주주 수</p><table class="t"><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr>
-      <tr><td>1천억원 미만</td><td class="r">2,319명</td><td class="r">3,997명</td><td class="r up">+72.3%</td></tr><tr><td>1천억원~1조원</td><td class="r">5,960명</td><td class="r">11,580명</td><td class="r up">+94.3%</td></tr><tr><td>1조원 이상</td><td class="r">16,202명</td><td class="r">31,042명</td><td class="r up">+91.6%</td></tr></table></div>
-    <div class="m"><p>2. 주가 변동성 평균</p><table class="t"><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr>
-      <tr><td>프라임 시장</td><td class="r">43.9%</td><td class="r">36.7%</td><td class="r dn">-16.4%</td></tr><tr><td>스탠다드 시장</td><td class="r">44.3%</td><td class="r">57.0%</td><td class="r dn">-23.7%</td></tr><tr><td>일본 시장 전체</td><td class="r">46.9%</td><td class="r">36.5%</td><td class="r dn">-22.2%</td></tr></table></div>
-    <div class="m"><p>2. 주가 변동성</p><table class="t"><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr>
-      <tr><td>1천억원 미만</td><td class="r">50.0%</td><td class="r">36.5%</td><td class="r dn">-26.9%</td></tr><tr><td>1천억원~1조원</td><td class="r">46.9%</td><td class="r">36.6%</td><td class="r dn">-22.1%</td></tr><tr><td>1조원 이상</td><td class="r">43.0%</td><td class="r">36.0%</td><td class="r dn">-16.3%</td></tr></table></div>
-    <div class="m"><p>3. 밸류에이션(PER) 평균</p><table class="t"><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr>
-      <tr><td>프라임 시장</td><td class="r">14.01배</td><td class="r">14.77배</td><td class="r up">+5.4%</td></tr><tr><td>스탠다드 시장</td><td class="r">11.03배</td><td class="r">13.37배</td><td class="r up">+21.2%</td></tr><tr><td>일본 시장 전체</td><td class="r">13.17배</td><td class="r">14.32배</td><td class="r up">+8.8%</td></tr></table></div>
-    <div class="m"><p>3. 밸류에이션(PER)</p><table class="t"><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr>
-      <tr><td>1천억원 미만</td><td class="r">12.10배</td><td class="r">13.92배</td><td class="r up">+15.0%</td></tr><tr><td>1천억원~1조원</td><td class="r">12.90배</td><td class="r">13.78배</td><td class="r up">+6.9%</td></tr><tr><td>1조원 이상</td><td class="r">15.32배</td><td class="r">15.83배</td><td class="r up">+3.4%</td></tr></table></div>
+    <div class="hh"><span>주주우대 도입 효과</span><span>시장 구분별</span><span>시가총액별</span></div>
+    <div class="rw"><div class="mt"><p>1. 주주 수</p><b class="up">+110.2%</b><span>일본 시장 전체 기준</span></div><table class="t"><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr><tr><td>프라임</td><td class="r">9,890명</td><td class="r">19,430명</td><td class="r up">+96.5%</td></tr><tr><td>스탠다드</td><td class="r">3,040명</td><td class="r">5,937명</td><td class="r up">+95.1%</td></tr><tr><td>시장 전체</td><td class="r">4,913명</td><td class="r">10,327명</td><td class="r up">+110.2%</td></tr></table><table class="t"><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr><tr><td>1천억 미만</td><td class="r">2,319명</td><td class="r">3,997명</td><td class="r up">+72.3%</td></tr><tr><td>1천억~1조</td><td class="r">5,960명</td><td class="r">11,580명</td><td class="r up">+94.3%</td></tr><tr><td>1조 이상</td><td class="r">16,202명</td><td class="r">31,042명</td><td class="r up">+91.6%</td></tr></table></div><div class="rw"><div class="mt"><p>2. 주가 변동성</p><b class="dn">-22.2%</b><span>일본 시장 전체 기준</span></div><table class="t"><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr><tr><td>프라임</td><td class="r">43.9%</td><td class="r">36.7%</td><td class="r dn">-16.4%</td></tr><tr><td>스탠다드</td><td class="r">44.3%</td><td class="r">57.0%</td><td class="r dn">-23.7%</td></tr><tr><td>시장 전체</td><td class="r">46.9%</td><td class="r">36.5%</td><td class="r dn">-22.2%</td></tr></table><table class="t"><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr><tr><td>1천억 미만</td><td class="r">50.0%</td><td class="r">36.5%</td><td class="r dn">-26.9%</td></tr><tr><td>1천억~1조</td><td class="r">46.9%</td><td class="r">36.6%</td><td class="r dn">-22.1%</td></tr><tr><td>1조 이상</td><td class="r">43.0%</td><td class="r">36.0%</td><td class="r dn">-16.3%</td></tr></table></div><div class="rw"><div class="mt"><p>3. 밸류에이션(PER)</p><b class="up">+8.8%</b><span>일본 시장 전체 기준</span></div><table class="t"><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr><tr><td>프라임</td><td class="r">14.01배</td><td class="r">14.77배</td><td class="r up">+5.4%</td></tr><tr><td>스탠다드</td><td class="r">11.03배</td><td class="r">13.37배</td><td class="r up">+21.2%</td></tr><tr><td>시장 전체</td><td class="r">13.17배</td><td class="r">14.32배</td><td class="r up">+8.8%</td></tr></table><table class="t"><tr><th>구분</th><th class="r">미도입</th><th class="r">도입</th><th class="r">차이</th></tr><tr><td>1천억 미만</td><td class="r">12.10배</td><td class="r">13.92배</td><td class="r up">+15.0%</td></tr><tr><td>1천억~1조</td><td class="r">12.90배</td><td class="r">13.78배</td><td class="r up">+6.9%</td></tr><tr><td>1조 이상</td><td class="r">15.32배</td><td class="r">15.83배</td><td class="r up">+3.4%</td></tr></table></div>
   </div>
   <div class="bot"><div class="call">현금배당 및 자사주 외 <b>&nbsp;주주환원과 우호주주 확보의 수단&nbsp;</b>으로 시도</div><p class="src">자료 : Nezu Asia Capital Management</p></div>
 </section>
