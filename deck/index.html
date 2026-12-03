@@ -26,7 +26,7 @@ body{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;color:var
 
 /* 머리말 */
 .eb{font-size:22px;font-weight:500;color:var(--mut);margin-bottom:14px}
-h2{font-size:54px;font-weight:700;line-height:1.22;letter-spacing:-.025em}
+h2{font-size:54px;font-weight:800;line-height:1.22;letter-spacing:-.025em}
 h2 em{font-style:normal;color:var(--blue)}
 .lead{margin-top:16px;font-size:27px;line-height:1.5;color:var(--sub);font-weight:450}
 .lead b{color:var(--ink);font-weight:650}
@@ -329,16 +329,29 @@ table.t .c{text-align:center}
 #S15 .t.nw{white-space:nowrap}
 #S15 .op{font-size:17px;line-height:1.4;color:var(--sub);width:176px}
 #S15 .tl{position:absolute;left:1420px;right:104px;top:286px}
-#S15 .tl h5{font-size:24px;font-weight:750;margin-bottom:22px}
-#S15 .tl li{list-style:none;height:62px;margin-bottom:19px;border-radius:12px;border:1.5px solid var(--line2);display:flex;align-items:center;padding:0 20px;font-size:18px;line-height:1.3;color:var(--sub)}
-#S15 .tl li b{flex:none;width:66px;color:var(--ink);font-variant-numeric:tabular-nums}
-#S15 .tl li.c{justify-content:center;font-weight:650;color:var(--ink)}
-#S15 .tl li.c em{font-style:normal;color:var(--blue);margin-left:6px}
-#S15 .tl li.c.x em{color:var(--red)}
-#S15 .tl li.me{border-color:var(--blue);color:var(--blue);font-weight:700}
-#S15 .tl li.me b{color:var(--blue)}
-#S15 .tl li.end{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
-#S15 .tl li.end b{color:#fff}
+#S15 .tl h5{font-size:24px;font-weight:750;margin-bottom:20px}
+#S15 .tl .law{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:34px}
+#S15 .tl .law span{height:50px;border-radius:12px;background:var(--card);display:flex;align-items:center;justify-content:center;gap:4px;font-size:16.5px;font-weight:700;white-space:nowrap}
+#S15 .tl .law em{font-style:normal;color:var(--blue)}#S15 .tl .law .x em{color:var(--red)}
+#S15 .tl ul{list-style:none;position:relative}
+#S15 .tl li{position:relative;padding-left:40px;height:96px}
+#S15 .tl li:before{content:"";position:absolute;left:3px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--ink);z-index:1}
+#S15 .tl li:after{content:"";position:absolute;left:9px;top:18px;height:82px;border-left:2px solid var(--ink)}
+#S15 .tl li.f:before{background:#fff;box-shadow:inset 0 0 0 2px var(--line2)}
+#S15 .tl li.f:after,#S15 .tl li.now:after{border-left:2px dashed var(--line2)}
+#S15 .tl li:last-child:after{display:none}
+#S15 .tl li b{display:block;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;line-height:22px}
+#S15 .tl li span{display:block;margin-top:4px;font-size:17px;color:var(--sub);line-height:1.4}
+#S15 .tl li.me b,#S15 .tl li.me span{color:var(--ink);font-weight:700}
+#S15 .tl li.now{height:58px}
+#S15 .tl li.now:before{background:var(--blue);left:1px;top:2px;width:18px;height:18px;box-shadow:0 0 0 4px rgba(0,129,204,.18)}
+#S15 .tl li.now i{position:absolute;left:10px;top:11px;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid var(--blue);opacity:0}
+#S15.on .tl li.now i{animation:s15P 2s cubic-bezier(.2,.6,.3,1) infinite}#S15.on .tl li.now i+i{animation-delay:1s}
+@keyframes s15P{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.4);opacity:0}}
+#S15 .tl li.now b{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:14px;background:var(--blue);color:#fff;font-size:15px;margin-top:-3px}
+#S15 .tl li.end:before{left:0;top:1px;width:20px;height:20px;background:var(--ink);box-shadow:none}
+#S15 .tl li.end b{font-size:19px}#S15 .tl li.end span{color:var(--ink);font-weight:750;font-size:19px}
+@media (prefers-reduced-motion:reduce){#S15 .tl li.now i{display:none}}
 
 /* 17 일본 Top15 */
 #S17 .two{position:absolute;left:104px;right:104px;top:290px;bottom:110px;display:grid;grid-template-columns:1fr 1fr;gap:56px}
@@ -742,10 +755,10 @@ body.mv #hint{opacity:1}
   <div class="need"><h5>전자주주총회 = 고난이도의 시스템 설계 및 서비스 제공 능력 필요</h5>
     <p>사전투표 ~ 온 · 오프라인 주주총회, 관련 법령 및 제도 준수, 보안 및 시스템 안정성, 전 과정 간 인력지원 등<br>주주총회의 모든 것을 아우르는 <b style="color:var(--ink)">High-tech 통합솔루션 서비스</b> 필요</p></div>
   <div class="dg">
-    <div class="lb" style="left:0;top:20px;width:176px;height:430px"><b>시스템</b>주주총회의<br>End-to-End</div>
+    <div class="lb" style="left:0;top:0;width:176px;height:470px"><b>시스템</b>주주총회의<br>End-to-End</div>
     <div class="pnl" style="left:174px;top:0;width:1111px;height:470px"></div>
     <div class="fld" style="left:736px;top:70px;width:540px;height:296px"></div>
-    <div class="lb" style="left:0;top:505px;width:176px;height:100px"><b style="font-size:24px;margin-bottom:2px">운영</b>인력 · 생중계 · 보안</div>
+    <div class="lb" style="left:0;top:497px;width:176px;height:113px"><b style="font-size:24px;margin-bottom:2px">운영</b>인력 · 생중계 · 보안</div>
     <div class="pnl" style="left:174px;top:497px;width:1111px;height:113px"></div>
     <svg viewBox="0 0 1285 610"><defs><marker id="m15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#0d1420"/></marker><marker id="m15b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#0081cc"/></marker></defs>
 <g stroke="#0d1420" stroke-width="2" fill="none">
@@ -755,8 +768,8 @@ body.mv #hint{opacity:1}
 <path d="M819 158V275"/>
 <path d="M1000 123V310H1134"/><path d="M1000 217H1134"/>
 <path d="M1202 345V375"/>
-<path d="M664 30H862V73H990" marker-end="url(#m15)"/>
-<path d="M682 400H868V362H990" marker-end="url(#m15)"/>
+<path d="M664 30H900V62" marker-end="url(#m15)"/>
+<path d="M682 400H900V374" marker-end="url(#m15)"/>
 <path d="M450 470V512" marker-start="url(#m15)"/><path d="M822 470V512" marker-start="url(#m15)"/><path d="M1196 470V512" marker-start="url(#m15)"/>
 </g>
 <g stroke="#0081cc" stroke-width="2" fill="none">
@@ -771,9 +784,15 @@ body.mv #hint{opacity:1}
     <p class="op" style="left:568px;top:528px">전자주주총회의<br>필수 요소 ‘생중계’</p><div class="bx k" style="left:754px;top:512px">생중계<br>현장지원</div>
     <p class="op" style="left:942px;top:528px">시스템 안정성 및<br>신뢰성 있는</p><div class="bx k" style="left:1128px;top:512px">보안 /<br>인프라</div>
   </div>
-  <div class="tl"><h5>촉박한 준비 일정</h5><ul>
-    <li class="c">상법 개정<em>(O)</em></li><li class="c">시행령 개정<em>(O)</em></li><li class="c x">법무부 고시<em>(X)</em></li>
-    <li><b>09/17</b>한국상장회사협의회 전자주주총회 운영실무 매뉴얼</li><li><b>11/25</b>법무부 전자주주총회 가이드라인</li><li class="me"><b>11/30</b>IR큐더스 전자주총 플랫폼 시연 설명회</li><li><b>12/15</b>한국예탁결제원 전자주총 플랫폼 시연 설명회</li><li class="end"><b>01/01</b>전자주주총회 제도 시행</li></ul></div>
+  <div class="tl"><h5>촉박한 준비 일정</h5>
+    <div class="law"><span>상법 개정<em>(O)</em></span><span>시행령 개정<em>(O)</em></span><span class="x">법무부 고시<em>(X)</em></span></div>
+    <ul>
+    <li><b>09/17</b><span>한국상장회사협의회 전자주주총회 운영실무 매뉴얼</span></li>
+    <li><b>11/25</b><span>법무부 전자주주총회 가이드라인</span></li>
+    <li class="me"><b>11/30</b><span>IR큐더스 전자주총 플랫폼 시연 설명회</span></li>
+    <li class="now"><i></i><i></i><b>현재 12/03</b></li>
+    <li class="f"><b>12/15</b><span>한국예탁결제원 전자주총 플랫폼 시연 설명회</span></li>
+    <li class="f end"><b>01/01</b><span>전자주주총회 제도 시행</span></li></ul></div>
 </section>
 
 <!-- 16 간지 -->
