@@ -180,26 +180,34 @@ table.t .c{text-align:center}
 #S10 table.t td.dn{color:var(--teal);font-weight:700}
 #S10 .bot{position:absolute;left:104px;right:104px;bottom:96px;display:flex;align-items:center;justify-content:space-between}
 
-/* 11 실질주주 */
-#S11 .lft{position:absolute;left:104px;top:300px;width:820px;bottom:170px}
-#S11 .rt{position:absolute;left:984px;right:104px;top:300px;bottom:170px}
-#S11 h5{font-size:22px;font-weight:700;margin-bottom:16px}
-#S11 .grp{display:grid;grid-template-columns:240px 1fr;gap:0 16px;margin-bottom:26px}
-#S11 .grp .gl{grid-column:1/-1;font-size:18px;font-weight:700;color:var(--mut);margin-bottom:8px}
-#S11 .cus{display:flex;flex-direction:column;gap:8px}
-#S11 .cus div{height:56px;border-radius:10px;border:1.5px solid var(--line2);display:flex;align-items:center;padding:0 18px;font-size:20px;font-weight:600;position:relative}
-#S11 .cus div:after{content:"";position:absolute;right:-17px;top:50%;width:16px;border-top:1.5px dashed var(--mut)}
-#S11 .own{display:flex;flex-direction:column;gap:8px}
-#S11 .own div{height:56px;border-radius:10px;background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:19px;color:var(--sub)}
-#S11 .own div b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
-#S11 .own.hid div{background:#fff;border:1.5px dashed var(--line2);color:var(--mut)}
-#S11 .hd2{display:grid;grid-template-columns:240px 1fr;gap:16px;font-size:16px;color:var(--mut);margin-bottom:10px;font-weight:600}
-#S11 table.t td:first-child{font-weight:700;width:92px}
-#S11 table.t td{font-size:19.5px;line-height:1.45;padding:17px 14px}
-#S11 tr.kr td{background:#fdf0f0}
-#S11 tr.kr td:last-child{color:var(--red);font-weight:800;font-size:22px}
-#S11 .bot{position:absolute;left:104px;right:104px;bottom:96px;display:grid;grid-template-columns:820px 1fr;gap:60px}
-#S11 .bot .call{font-size:21px;height:56px}
+/* 11 실질주주 — 왼쪽 명부 구조(명의 → 실질주주), 오른쪽 해외 제도 표 + 한국 미존재 */
+#S11 .lft{position:absolute;left:104px;top:296px;width:860px;bottom:180px}
+#S11 .rt{position:absolute;left:1020px;right:104px;top:296px;bottom:180px;display:flex;flex-direction:column}
+#S11 h5{font-size:22px;font-weight:700;margin-bottom:14px}
+#S11 .hd2{display:grid;grid-template-columns:250px 46px 1fr;font-size:16.5px;color:var(--mut);margin-bottom:10px;font-weight:600;line-height:1.35}
+#S11 .grp{position:relative;display:grid;grid-template-columns:250px 46px 1fr;row-gap:10px;margin-bottom:22px}
+#S11 .grp .gl{grid-column:1/-1;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:2px}
+#S11 .cus{height:54px;border-radius:12px;border:2px solid var(--line2);background:#fff;display:flex;align-items:center;padding:0 18px;font-size:20px;font-weight:650}
+#S11 .ar{position:relative;height:54px}
+#S11 .ar:before{content:"";position:absolute;left:6px;right:8px;top:50%;border-top:2px solid var(--mut)}
+#S11 .ar:after{content:"";position:absolute;right:2px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:9px solid var(--mut);border-right:0}
+#S11 .own{height:54px;border-radius:12px;background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:19px;color:var(--sub)}
+#S11 .own b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:650}
+#S11 .grp.fx .ar:before{border-top-style:dashed;border-color:var(--red)}
+#S11 .grp.fx .ar:after{border-left-color:var(--red)}
+#S11 .grp.fx .own{background:#fff;border:2px dashed #f0b4b6;color:var(--mut)}
+#S11 .grp.fx .own b{color:var(--mut)}
+#S11 .blk{position:absolute;left:296px;right:-12px;top:30px;bottom:-12px;border-radius:16px;background:rgba(224,70,75,.05);pointer-events:none}
+#S11 .tgx{position:absolute;right:0;top:-6px;padding:6px 16px;border-radius:16px;background:var(--red);color:#fff;font-size:17px;font-weight:700}
+#S11 table.t td:first-child{font-weight:700;width:96px}
+#S11 table.t td{font-size:19px;line-height:1.45;padding:14px 14px}
+#S11 tr.kr td{background:#fdf0f0;border-bottom:0}
+#S11 tr.kr td:last-child{color:var(--red);font-weight:800;font-size:26px}
+#S11 .no{margin-top:16px;display:flex;align-items:center;gap:14px;padding:18px 22px;border-radius:14px;border:2px solid var(--red);color:var(--red);font-size:21px;font-weight:700;position:relative}
+#S11 .no:before{content:"";position:absolute;left:44px;top:-12px;width:20px;height:20px;background:#fff;border-left:2px solid var(--red);border-top:2px solid var(--red);transform:rotate(45deg)}
+#S11 .no i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+#S11 .bot{position:absolute;left:104px;right:104px;bottom:96px;display:grid;grid-template-columns:860px 1fr;gap:56px}
+#S11 .bot .call{font-size:21px;height:58px;padding:0 24px}
 
 /* 12 외국인 의결권 */
 #S12 .pr{position:absolute;left:104px;right:104px;top:290px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -538,13 +546,15 @@ body.mv #hint{opacity:1}
   <p class="lead">주주명부상 명의(Custodian)만 보이고 <b>실질주주를 파악할 수 없는</b> 국내 주주명부 체계</p>
   <div class="lft">
     <h5>실질주주의 확인이 불가능한 구조와 현실</h5>
-    <div class="hd2"><span>주주명부상의 명의 (Custodian)</span><span>의결권을 행사하는 실질주주로서의 운용기관 (+ 운용 · 의결권 담당자)</span></div>
+    <div class="hd2"><span>주주명부상의 명의<br>(Custodian)</span><span></span><span>의결권을 행사하는 실질주주로서의 운용기관<br>(+ 운용 · 의결권 담당자)</span></div>
     <div class="grp"><p class="gl">국내 신탁계정 명의</p>
-      <div class="cus"><div>XX은행</div><div>△△은행</div><div>□□은행</div></div>
-      <div class="own"><div>국내 자산운용사<b>X,XXX,XXX주</b></div><div>국내 자산운용사<b>X,XXX,XXX주</b></div><div>국내 투자자문사 · 국내 보험(자산운용부)<b>X,XXX,XXX주</b></div></div></div>
-    <div class="grp"><p class="gl">해외 외국인 명의</p>
-      <div class="cus"><div>J.P.MORGAN</div><div>Citi</div><div>BNP PARIBAS</div></div>
-      <div class="own hid"><div>ex) The Vanguard Group<b>X,XXX,XXX주</b></div><div>ex) BlackRock Fund Advisors<b>XX,XXX주</b></div><div>ex) SSgA Funds Management<b>X,XXX주</b></div></div></div>
+      <div class="cus">XX은행</div><div class="ar"></div><div class="own">국내 자산운용사<b>X,XXX,XXX주</b></div>
+      <div class="cus">△△은행</div><div class="ar"></div><div class="own">국내 자산운용사<b>X,XXX,XXX주</b></div>
+      <div class="cus">□□은행</div><div class="ar"></div><div class="own">국내 투자자문사 · 국내 보험(자산운용부)<b>X,XXX,XXX주</b></div></div>
+    <div class="grp fx"><p class="gl">해외 외국인 명의</p><span class="blk"></span><span class="tgx">주주명부로 파악불가</span>
+      <div class="cus">J.P.MORGAN</div><div class="ar"></div><div class="own">ex) The Vanguard Group<b>X,XXX,XXX주</b></div>
+      <div class="cus">Citi</div><div class="ar"></div><div class="own">ex) BlackRock Fund Advisors<b>XX,XXX주</b></div>
+      <div class="cus">BNP PARIBAS</div><div class="ar"></div><div class="own">ex) SSgA Funds Management<b>X,XXX주</b></div></div>
   </div>
   <div class="rt">
     <h5>해외의 실질주주 확인 법규 및 제도</h5>
@@ -554,8 +564,9 @@ body.mv #hint{opacity:1}
       <tr><td>영국</td><td>발행회사의 법정 주주정보 요구권 (Companies Act 2006 제793조, 제820조 등)</td></tr>
       <tr><td>호주</td><td>실질 보유관계 추적조회 제도 (Corporations Act 2001, Part 6C.2)</td></tr>
       <tr><td>일본</td><td>기관투자자의 보유현황 설명 원칙 및 실질주주확인제도 (스튜어드십코드 지침 4-2, 회사법 개정 중)</td></tr>
-      <tr class="kr"><td>한국</td><td>✕ &nbsp;<span style="font-size:17px;color:var(--sub);font-weight:500">발행회사가 실질주주를 확인할 수 있는 권리 및 방법 미존재</span></td></tr>
+      <tr class="kr"><td>한국</td><td>✕</td></tr>
     </tbody></table>
+    <div class="no"><i>!</i>발행회사가 실질주주를 확인할 수 있는 권리 및 방법 미존재</div>
   </div>
   <div class="bot"><div class="call">해외 주주의 <b>&nbsp;90% 이상&nbsp;</b>이 Global Custodian 뒤에 숨겨져 식별 불가능</div><div class="call">해외 주요국은 실질주주 확인체계 보유, 국내도 제도적 기반 강화 필요</div></div>
 </section>
