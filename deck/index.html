@@ -13,7 +13,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#e9edf2;overflow:hidden}
-body{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;color:var(--ink);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all}
+body{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;color:var(--ink);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;word-break:keep-all}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden;box-shadow:0 10px 40px rgba(12,26,46,.12)}
 .s{position:absolute;inset:0;padding:84px 104px 96px;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
 .s.on{opacity:1;visibility:visible;transition:opacity .45s ease}
@@ -952,7 +952,8 @@ tb('t17b',['순위','종목코드','기업명','진행시간(분)','참석자(�
 
 /* 무대 맞춤 */
 const st=document.getElementById('stage');
-const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`;st.style.transformOrigin='50% 50%';st.style.left='50%';st.style.top='50%';st.style.marginLeft='0';};
+/* 12/03 선명도: 무대 위치를 정수 픽셀로(반 픽셀 흐림 방지) */
+const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);const x=Math.round((innerWidth-1920*k)/2),y=Math.round((innerHeight-1080*k)/2);st.style.transformOrigin='0 0';st.style.left='0';st.style.top='0';st.style.marginLeft='0';st.style.transform=`translate(${x}px,${y}px) scale(${k})`;};
 st.style.transformOrigin='50% 50%';addEventListener('resize',fit);fit();
 
 /* 진행 */
