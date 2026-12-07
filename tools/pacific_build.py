@@ -28,13 +28,14 @@ s01 = re.sub(r'<div class="wrap">.*?</div>',
              '<div class="wrap">\n    <p class="sb pre">전자주주총회 관리기관</p>\n    <h1>IR큐더스</h1>\n  </div>', s01, flags=re.S)
 
 # ── Q&A ───────────────────────────────────────────────
-def lab(t):
-    """'라벨 : 내용' → 라벨 굵게"""
+def lab(t, cont=()):
+    """'라벨 : 내용' → 라벨 굵게, 내용은 한 덩어리(이어지는 줄은 내용 시작점에 맞춤). 라벨이 없으면 전체를 굵게"""
     t = t.strip()
     m = re.match(r'^(.+?)\s:\s?(.*)$', t)
     if m and len(m.group(1)) <= 26:
-        return f'<b>{e(m.group(1))}</b><i>:</i> {e(m.group(2))}'
-    return e(t)
+        v = '<br>'.join([e(m.group(2))] + [e(x) for x in cont])
+        return f'<b>{e(m.group(1))}</b><i>:</i><span class="v">{v}</span>', True
+    return f'<b>{e(t)}</b>', False
 
 def details(items):
     out, cur = [], None  # cur: 현재 li 의 [main, subs]
@@ -58,19 +59,18 @@ def details(items):
             out.append(cur)
     h = []
     for c in out:
-        subs = ''
-        if c['s']:
-            ss = []
-            for x in c['s']:
-                deep = len(x) - len(x.lstrip(' '))
-                x = x.strip()
-                cls = 'c' if (not re.match(r'^(\(\d+\)|①|②|③|:)', x) and deep >= 5) else ''
-                ss.append(f'<span class="{cls}">{e(x)}</span>' if cls else f'<span>{e(x)}</span>')
-            subs = '<div class="sub">' + ''.join(ss) + '</div>'
         if c['g']:
-            h.append(f'<li class="gh">{e(c["m"].strip())}{subs}</li>')
-        else:
-            h.append(f'<li><p>{lab(c["m"])}</p>{subs}</li>')
+            ss = ''.join(f'<span class="{"c" if len(x)-len(x.lstrip(" ")) >= 5 and not re.match(r"^\s*(\(\d+\)|①|②|③)", x) else ""}">{e(x.strip())}</span>' for x in c['s'])
+            h.append(f'<li class="gh">{e(c["m"].strip())}' + (f'<div class="sub">{ss}</div>' if ss else '') + '</li>')
+            continue
+        # 라벨 항목: 번호 없는 들여쓴 줄은 내용에 이어 붙임(시작점 맞춤), (1)(2)… 는 아래 목록
+        cont = [x.strip() for x in c['s'] if not re.match(r'^\s*(\(\d+\)|:)', x)]
+        subs = [x.strip() for x in c['s'] if re.match(r'^\s*(\(\d+\)|:)', x)]
+        main, labeled = lab(c['m'], cont if re.match(r'^.+?\s:\s?', c['m'].strip()) else ())
+        if not labeled:
+            subs = [x.strip() for x in c['s']]
+        sub = ('<div class="sub">' + ''.join(f'<span>{e(x)}</span>' for x in subs) + '</div>') if subs else ''
+        h.append(f'<li><p class="{"lb" if labeled else ""}">{main}</p>{sub}</li>')
     # 묶음 제목이 있으면(56p) 그 아래 들여쓴 (1)(2)(3) 을 각각 한 줄씩
     return '<ul class="dl' + (' grp' if any(c['g'] for c in out) else '') + '">' + ''.join(h) + '</ul>'
 
@@ -91,7 +91,7 @@ def qa(d):
     note = f'<p class="nt">{e(d["note"].strip())}</p>' if d.get('note') else ''
     tag = d['eb'].split(':', 1)[1].strip() if ':' in d['eb'] else d['eb']
     return (f'<section class="s qa" data-t="{e(tag)}">\n'
-            f'  <p class="eb"><span>Q&amp;A</span>{e(d["eb"].strip())}</p>\n'
+            f'  <p class="eb"><span>Q&amp;A</span>{e(tag)}</p>\n'
             f'  <h2><i>Q.</i>{e(q1)}</h2>' + (f'<p class="q2">{e(" ".join(q2))}</p>' if q2 else '') + '\n'
             f'  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>{a}</p></div>{lead}{det}{tbl}{note}</div></div>\n'
             '</section>')
@@ -124,7 +124,7 @@ CSS = '''
 .qa .dl li{position:relative;padding-left:1.05em;font-size:1em;line-height:1.5;color:var(--sub)}
 .qa .dl li:before{content:"";position:absolute;left:0;top:.66em;width:.3em;height:.3em;border-radius:50%;background:var(--blue)}
 .qa .dl li b{color:var(--ink);font-weight:650}
-.qa .dl li p i{font-style:normal;color:var(--mut);margin:0 .12em 0 .3em}
+.qa .dl li p i{font-style:normal;color:var(--mut);margin:0 .4em 0 .3em;flex:none}\n.qa .dl li p.lb{display:flex}\n.qa .dl li p.lb b{flex:none}\n.qa .dl li p .v{flex:1;min-width:0}
 .qa .dl .sub{display:flex;flex-direction:column;gap:.18em;margin-top:.28em;font-size:.94em;color:var(--sub)}
 .qa .dl .sub span.c{padding-left:1.9em}
 .qa .dl.grp{gap:1em}
