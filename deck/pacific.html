@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>전자주주총회 관리기관 IR큐더스</title>
+<style>
+@font-face{font-family:"Pretendard Variable";src:url(../assets/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-display:block}
+:root{
+  --bg:#fff;--ink:#0d1420;--sub:#3f4a5a;--mut:#7c8696;--line:#e3e8ef;--line2:#cfd6e0;
+  --flow:#8a94a3;--flow-b:#6fb6e0;--card:#f4f6f9;--card2:#eaf3fa;--blue:#0081cc;--teal:#00ada9;--navy:#0c1a2e;--red:#e0464b;--amber:#e8930c;
+  --grad:linear-gradient(90deg,#0081cc,#00ada9);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#e9edf2;overflow:hidden}
+body{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;color:var(--ink);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;word-break:keep-all}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden;box-shadow:0 10px 40px rgba(12,26,46,.12)}
+.s{position:absolute;inset:0;padding:84px 104px 96px;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.s.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.s.k{padding:0}
+#kn{position:absolute;left:0;top:0;width:3200px;height:1800px;border:0;transform:scale(.6);transform-origin:0 0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .45s;background:transparent}
+#kn.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.pg{position:absolute;right:30px;bottom:24px;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums;z-index:5}
+.pg b{color:var(--ink);font-weight:600}
+.brand{position:absolute;left:104px;bottom:42px;font-size:17px;font-weight:700;letter-spacing:.12em;color:var(--mut);z-index:5}
+
+/* 머리말 */
+.eb{font-size:22px;font-weight:500;color:var(--mut);margin-bottom:14px}
+h2{font-size:54px;font-weight:800;line-height:1.22;letter-spacing:-.025em}
+h2 em{font-style:normal;color:var(--blue)}
+.lead{margin-top:16px;font-size:27px;line-height:1.5;color:var(--sub);font-weight:450}
+.lead b{color:var(--ink);font-weight:650}
+.body{position:absolute;left:104px;right:104px;top:300px;bottom:110px}
+
+/* 간지 */
+.cv{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.cv .no{font-size:24px;font-weight:600;color:var(--blue);letter-spacing:.14em;margin-bottom:26px}
+.cv h1{font-size:104px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.cv .sb{margin-top:30px;font-size:32px;color:var(--mut);font-weight:450}
+.cv .ln{width:72px;height:4px;background:var(--grad);border-radius:2px;margin:40px auto 0}
+
+/* 공통 부품 */
+.chip{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:18px;font-size:19px;font-weight:600;background:var(--card2);color:var(--blue);white-space:nowrap}
+.chip.g{background:var(--card);color:var(--sub)}
+.chip.d{background:var(--navy);color:#fff}
+.call{display:flex;align-items:center;justify-content:center;height:62px;border-radius:31px;background:var(--navy);color:#fff;font-size:25px;font-weight:600;padding:0 36px}
+.call b{color:#5fd0ff;font-weight:700}
+.src{font-size:16px;color:var(--mut)}
+.box{background:var(--card);border-radius:20px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;background:var(--blue);color:#fff;font-size:19px;font-weight:700;flex:none}
+table.t{width:100%;border-collapse:collapse;font-size:19px}
+table.t th{font-weight:600;color:var(--sub);text-align:left;padding:12px 14px;border-bottom:2px solid var(--ink);font-size:18px;white-space:nowrap}
+table.t td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.t .r{text-align:right;font-variant-numeric:tabular-nums}
+table.t .c{text-align:center}
+
+/* 1 표지 */
+#S01{padding:0;background:#061033 url(img/back2.webp) center/cover no-repeat;color:#fff}
+#S01 .wrap{position:absolute;left:104px;top:50%;transform:translateY(-50%);z-index:2}
+#S01 .lg{position:absolute;left:104px;top:104px;height:68px;width:auto;z-index:2}
+#S01 h1{font-size:100px;font-weight:750;letter-spacing:-.035em;line-height:1.1}
+#S01 .sb{margin-top:30px;font-size:40px;color:rgba(255,255,255,.82);font-weight:450}
+#S01 .who{position:absolute;left:104px;bottom:104px;display:flex;align-items:baseline;gap:22px;z-index:2}
+#S01 .who b{font-size:34px;font-weight:700;letter-spacing:.02em}
+#S01 .who span{font-size:30px;color:rgba(255,255,255,.78)}
+#S01 .fs{position:absolute;right:-170px;top:50%;width:1320px;height:1320px;margin-top:-660px;border:0;mix-blend-mode:screen;background:#000;pointer-events:none;z-index:1}
+
+/* 3 대전환 */
+#S03 .ban{position:absolute;left:104px;right:104px;top:262px;height:172px;border-radius:20px;background:var(--navy);color:#fff;display:flex;align-items:center;padding:0 48px;gap:40px}
+#S03 .ban img{height:96px;opacity:.95}
+#S03 .ban .q{flex:1;text-align:center}
+#S03 .ban .q p{font-size:33px;font-weight:700;letter-spacing:-.02em}
+#S03 .ban .q span{display:block;margin-top:8px;font-size:21px;color:#aebbd0}
+#S03 .ban .ps{display:flex;gap:10px;justify-content:center;margin-top:16px;align-items:center}
+#S03 .ban .ps i{font-style:normal;font-size:18px;font-weight:600;padding:5px 14px;border-radius:15px;background:rgba(255,255,255,.12);color:#fff}
+#S03 .ban .ps em{font-style:normal;color:#6b7c95;font-size:18px}
+#S03 .ban .tg{width:96px;height:96px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+#S03 .ban .tg img{height:70px}
+#S03 .cols{position:absolute;left:104px;right:104px;top:462px;bottom:104px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+#S03 .col{border-top:1.5px solid var(--ink);padding-top:20px;display:flex;flex-direction:column;min-height:0}
+#S03 .col .who{display:flex;align-items:center;gap:12px;height:36px;font-size:22px;font-weight:700;line-height:1}
+#S03 .col .who img{display:block;height:34px;width:auto;flex:none}
+#S03 .col h4{margin-top:14px;font-size:27px;font-weight:700;line-height:1.3}
+#S03 .col .d{margin-top:10px;font-size:20px;color:var(--mut);line-height:1.4}
+#S03 .rows{margin-top:18px;flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+#S03 .row{flex:1 1 auto;display:grid;grid-template-columns:128px 1fr;align-content:center;gap:10px;padding:9px 18px;background:var(--card);border-radius:12px;font-size:19.5px;line-height:1.4}
+#S03 .row b{font-weight:700;color:var(--blue);font-size:20px}
+#S03 .row b small{display:block;margin-top:2px;font-size:16px;color:var(--mut);font-weight:500}
+#S03 .row ul{list-style:none}
+#S03 .row li{position:relative;padding-left:12px}
+#S03 .row li:before{content:"";position:absolute;left:0;top:.7em;width:4px;height:4px;border-radius:50%;background:var(--mut)}
+
+/* 4 생태계 — 원본 구성(위 시장 · 당국, 아래 상장기업 ↔ 주주 · 투자자, 가운데 IR & SR) */
+#S04 svg.ar{position:absolute;inset:0;width:1920px;height:1080px}
+#S04 .nd{position:absolute;border-radius:22px;background:var(--card);text-align:center;padding:40px 28px 28px;display:flex;flex-direction:column;justify-content:center}
+#S04 .nd .tg{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:7px 22px;border-radius:20px;background:var(--ink);color:#fff;font-size:21px;font-weight:650;white-space:nowrap}
+#S04 .nd h4{font-size:38px;font-weight:750;letter-spacing:-.02em}
+#S04 .nd .k{font-size:21px;color:var(--mut);margin-top:6px}
+#S04 .nd .tx{margin-top:20px;font-size:21px;color:var(--sub);line-height:1.55}
+#S04 .nd.top{left:690px;top:304px;width:540px;height:176px;background:var(--card2)}
+#S04 .nd.top h4{color:var(--blue)}
+#S04 .nd.l{left:104px;top:712px;width:600px;height:264px}
+#S04 .nd.r{left:1216px;top:712px;width:600px;height:264px}
+#S04 .ctr{position:absolute;left:700px;width:520px;top:548px;text-align:center;font-size:30px;font-weight:700;color:var(--ink);line-height:1.45}
+#S04 .irsr{position:absolute;left:870px;width:180px;top:760px;text-align:center;font-size:34px;line-height:1.3;font-weight:800;letter-spacing:.02em;color:var(--blue)}
+#S04 .lb{position:absolute;font-size:20px;color:var(--sub);text-align:center;line-height:1.4;font-weight:600}
+#S04 .cap{position:absolute;top:866px;width:236px;font-size:17.5px;color:var(--sub);text-align:center;line-height:1.45;font-weight:500}
+
+/* 5 표 */
+#S05 table.t{table-layout:fixed;font-size:20px}
+#S05 table.t th{padding:14px 18px;font-size:19px}
+#S05 table.t td{padding:19px 18px;line-height:1.45}
+#S05 table.t th:nth-child(1){width:88px}#S05 table.t th:nth-child(2){width:430px}#S05 table.t th:nth-child(4),#S05 table.t th:nth-child(5){width:150px}#S05 table.t th:nth-child(6){width:120px}
+#S05 table.t td:nth-child(1){font-weight:700;color:var(--blue);white-space:nowrap}
+#S05 table.t td:nth-child(2){font-weight:650}
+#S05 table.t td:nth-child(3){color:var(--sub);font-size:19px}
+#S05 table.t td:nth-child(4),#S05 table.t td:nth-child(5){white-space:nowrap;font-size:19px;color:var(--sub);text-align:center;font-variant-numeric:tabular-nums}
+#S05 .ox{display:inline-flex;width:36px;height:36px;border-radius:50%;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+#S05 .ox.o{background:var(--blue);color:#fff}#S05 .ox.x{background:var(--card);color:var(--mut)}
+#S05 tr.hl td{background:#eef7fd}
+#S05 tr.hl td:nth-child(2){color:var(--blue)}
+#S05 tr.g td{border-top:2px solid var(--line2)}
+
+/* 6 흐름 — 단계 3칸(사전준비 · 사전투표 · 본주주총회) */
+#S06 .pn{position:absolute;top:300px;bottom:96px;border-radius:24px;background:var(--card)}
+#S06 .pn.p3{background:#eaf4fb}
+#S06 .pn .hd{position:absolute;left:32px;top:28px;display:flex;align-items:center;gap:14px}
+#S06 .pn .hd i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+#S06 .pn.p3 .hd i{background:var(--blue)}
+#S06 .pn .hd b{font-size:30px;font-weight:750}
+#S06 .bx{position:absolute;height:72px;border-radius:14px;border:2px solid var(--line2);background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:650;white-space:nowrap}
+#S06 .bx.v{height:64px;border:0;font-weight:600}
+#S06 .bx.new{border-color:var(--blue);background:var(--blue);color:#fff;font-weight:750}
+#S06 .bx.nw2{border-color:var(--blue);color:var(--blue)}
+#S06 svg{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none}
+#S06 .bx{z-index:2}
+#S06 .tag{position:absolute;font-size:18px;font-weight:700;color:var(--mut)}
+#S06 .tag.n{color:var(--blue)}
+#S06 .m6 path{fill:none;stroke:var(--flow);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:14 22;opacity:0}
+#S06 .m6 path.bl{stroke:var(--flow-b);stroke-width:2.6}
+#S06.on .m6 path{animation:s12F .5s ease .4s both,s6M 1.4s linear .4s infinite}
+@keyframes s6M{to{stroke-dashoffset:-36}}
+@media (prefers-reduced-motion:reduce){#S06 .m6{display:none}}
+
+/* 7 주주 */
+#S07 .cir{position:absolute;left:104px;right:104px;top:286px;display:flex;justify-content:space-between}
+#S07 .cir div{width:210px;height:210px;border-radius:50%;border:0;background:var(--card)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:23px;font-weight:650;line-height:1.35;background:#fff}
+#S07 .cir div small{display:block;font-size:17px;color:var(--mut);font-weight:500}
+
+#S07 img.pp{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:560px}
+#S07 .fade{position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,#fff)}
+
+/* 8 IR→SR */
+#S08 .pv{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:30px;color:var(--mut);font-weight:550}
+#S08 .pair{position:absolute;left:0;right:0;top:420px;display:flex;justify-content:center;align-items:center;gap:110px}
+#S08 .pair div{text-align:center}
+#S08 .pair b{display:block;font-size:180px;font-weight:500;letter-spacing:-.02em;line-height:1}
+#S08 .pair span{display:block;margin-top:18px;font-size:34px;color:var(--sub)}
+#S08 .pair .to b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
+#S08 .pair canvas{width:420px;height:240px;margin-top:-60px}
+
+/* 10 주주우대 — 왼쪽 제도 · 도입 추이, 오른쪽 효과 3지표(대표 수치 + 시장별 · 시총별 표) */
+#S10 .lft{position:absolute;left:104px;top:296px;width:600px;bottom:176px;display:flex;flex-direction:column;gap:20px}
+#S10 .def{padding:24px 28px;border-radius:18px;background:var(--card2)}
+#S10 .def b{font-size:23px;color:var(--blue)}
+#S10 .def p{margin-top:8px;font-size:19px;line-height:1.55;color:var(--sub)}
+#S10 .def .bg2{margin-top:14px;padding-top:14px;border-top:1px solid #cfe3f2;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:18.5px;color:var(--sub)}
+#S10 .def .bg2 b{font-size:18.5px;color:var(--ink)}
+#S10 .chart{flex:1;border:1.5px solid var(--line);border-radius:18px;padding:20px 22px 10px;position:relative;display:flex;flex-direction:column}
+#S10 .chart h5{font-size:20px;font-weight:700}
+#S10 .chart .lg{position:absolute;right:22px;top:23px;display:flex;gap:16px;font-size:15px;color:var(--sub)}
+#S10 .chart .lg i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:0}
+#S10 .chart svg{flex:1;width:100%;min-height:0}
+#S10 .rt{position:absolute;left:750px;right:104px;top:296px;bottom:176px;display:grid;grid-template-rows:auto repeat(3,1fr);row-gap:0}
+#S10 .rt .hh{display:grid;grid-template-columns:250px 1fr 1fr;column-gap:40px;align-items:end;font-size:17px;font-weight:700;color:var(--mut);padding-bottom:14px;border-bottom:2px solid var(--ink)}
+#S10 .rw{position:relative;display:grid;grid-template-columns:250px 1fr 1fr;column-gap:40px;align-items:center;border-bottom:1px solid var(--line)}
+#S10 .rw:after{content:"";position:absolute;left:calc(250px + 40px + (100% - 330px)/2 + 20px);top:50%;height:132px;transform:translateY(-50%);width:1px;background:var(--line2)}
+#S10 .rw .mt p{font-size:20px;font-weight:700}
+#S10 .rw .mt b{display:block;margin-top:4px;font-size:54px;font-weight:750;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums}
+#S10 .rw .mt b.up{color:var(--blue)}#S10 .rw .mt b.dn{color:var(--teal)}
+#S10 .rw .mt span{display:block;margin-top:4px;font-size:15px;color:var(--mut)}
+#S10 table.t{font-size:17px}
+#S10 table.t th{font-size:14.5px;padding:0 8px 8px;border-bottom:1px solid var(--line2);color:var(--mut);font-weight:600;text-align:left;white-space:nowrap}
+#S10 table.t th.r{text-align:right}
+#S10 table.t tbody tr:first-child td{padding-top:9px}
+#S10 table.t td{padding:5px 6px;border-bottom:0}
+#S10 table.t td:first-child{color:var(--sub)}
+#S10 table.t td.up{color:var(--blue);font-weight:700}
+#S10 table.t td.dn{color:var(--teal);font-weight:700}
+#S10 .rt .hh span{display:flex;flex-direction:column;gap:10px;justify-content:flex-end}
+#S10 .rt .hh b{font-size:18px;color:var(--ink);font-weight:750;padding:0 8px}
+#S10 .rt .hh i{font-style:normal;display:grid;grid-template-columns:27% 23% 25% 25%;font-size:14.5px;font-weight:600;color:var(--mut)}
+#S10 .rt .hh i em{font-style:normal;padding:0 8px}#S10 .rt .hh i em.r{text-align:right}
+#S10 table.t{table-layout:fixed;width:100%;font-size:17.5px;font-variant-numeric:tabular-nums}
+#S10 table.t td{padding:6px 8px;border-bottom:1px dashed var(--line);white-space:nowrap}
+#S10 table.t tr:last-child td{border-bottom:0}
+#S10 table.t:first-of-type tr:last-child td{font-weight:700}
+#S10 table.t:first-of-type tr:last-child td:first-child{color:var(--ink)}
+
+#S10 .bot{position:absolute;left:104px;right:104px;bottom:96px;display:flex;align-items:center;justify-content:space-between}
+
+/* 11 실질주주 — 왼쪽 명부 구조(명의 → 실질주주), 오른쪽 해외 제도 표 + 한국 미존재 */
+#S11 .lft{position:absolute;left:104px;top:296px;width:860px;bottom:180px}
+#S11 .rt{position:absolute;left:1020px;right:104px;top:296px;bottom:180px;display:flex;flex-direction:column}
+#S11 h5{font-size:22px;font-weight:700;margin-bottom:14px}
+#S11 .hd2{display:grid;grid-template-columns:250px 46px 1fr;font-size:16.5px;color:var(--mut);margin-bottom:52px;font-weight:600;line-height:1.35}
+#S11 .grp{position:relative;display:grid;grid-template-columns:250px 46px 1fr;row-gap:10px;margin-bottom:18px}
+#S11 .grp .gl{grid-column:1/-1;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:2px}
+#S11 .cus{height:54px;border-radius:12px;border:2px solid var(--line2);background:#fff;display:flex;align-items:center;padding:0 18px;font-size:20px;font-weight:650}
+#S11 .ar{position:relative;height:54px}
+#S11 .ar:before{content:"";position:absolute;left:14px;right:8px;top:calc(50% - 1px);border-top:2px solid var(--mut)}
+#S11 .ar:after{content:"";position:absolute;right:2px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:9px solid var(--mut);border-right:0}
+#S11 .own{height:54px;border-radius:12px;background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:19px;color:var(--sub)}
+#S11 .own b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:650}
+#S11 .grp.fx .ar:before{border-top-style:dashed;border-color:var(--red)}
+#S11 .grp.fx .ar:after{border-left-color:var(--red)}
+#S11 .grp.fx .own{background:#fff;border:2px dashed #f0b4b6;color:var(--mut)}
+#S11 .grp.fx .own b{color:var(--mut)}
+#S11 .blk{position:absolute;left:296px;right:-12px;top:30px;bottom:-12px;border-radius:16px;background:rgba(224,70,75,.05);pointer-events:none}
+#S11 .cbx{position:absolute;left:-10px;width:266px;border:2px dashed var(--red);border-radius:18px;pointer-events:none}
+#S11 .tgx{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:6px 18px;border-radius:16px;background:var(--red);color:#fff;font-size:17px;font-weight:700;white-space:nowrap}
+#S11 table.t td:first-child{font-weight:700;width:96px}
+#S11 table.t td{font-size:19px;line-height:1.45;padding:17.5px 14px}
+#S11 tr.kr td{background:#fdf0f0;border-bottom:0}
+#S11 tr.kr td:last-child{color:var(--red);font-weight:800;font-size:26px}
+#S11 .no{margin-top:16px;display:flex;align-items:center;gap:14px;padding:18px 22px;border-radius:14px;border:2px solid var(--red);color:var(--red);font-size:21px;font-weight:700;position:relative}
+#S11 .no:before{content:"";position:absolute;left:44px;top:-12px;width:20px;height:20px;background:#fff;border-left:2px solid var(--red);border-top:2px solid var(--red);transform:rotate(45deg)}
+#S11 .no i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+#S11 .bot{position:absolute;left:104px;right:104px;bottom:96px;display:grid;grid-template-columns:860px 1fr;gap:56px}
+#S11 .bot .call{font-size:21px;height:58px;padding:0 24px}
+
+/* 12 외국인 의결권 — 원본 구성: 문제점 4박스(같은 폭) · 병목 도식 · 집중투표 예시 */
+#S12 h5.st{position:absolute;left:104px;top:280px;font-size:24px;font-weight:750}
+#S12 .pb{position:absolute;top:326px;width:410px;height:186px;border-radius:16px;border:1.5px solid var(--line2);background:#fff;padding:22px 24px}
+#S12 .pb h6{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:750;line-height:1.3}
+#S12 .pb h6 i{font-style:normal;flex:none;width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center}
+#S12 .pb p{margin-top:12px;font-size:18px;line-height:1.55;color:var(--sub);word-break:keep-all}
+#S12 .pb.q h6 i{background:var(--red)}
+/* 병목 도식 */
+#S12 .ft{position:absolute;left:104px;width:1276px;top:566px;text-align:center;font-size:20px;font-weight:750;z-index:3}
+#S12 .ft span{background:#fff;padding:0 16px}
+#S12 .ft em{font-style:normal;color:var(--red);margin-left:8px}
+#S12 .nd{position:absolute;top:626px;width:188px;height:134px;border-radius:18px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:19px;font-weight:650;line-height:1.3;z-index:1}
+#S12 .nd small{display:block;font-size:15px;font-weight:500;color:var(--mut)}
+#S12 .nd.last{background:var(--ink);color:#fff}
+#S12 .nd.last small{color:rgba(255,255,255,.62)}
+#S12 .dd{position:absolute;top:654px;width:84px;text-align:center;font-size:19px;font-weight:800}
+#S12 .win{position:absolute;left:110px;top:736px;width:176px;height:58px;border-radius:12px;background:var(--blue);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15.5px;line-height:1.3;font-weight:600;z-index:3}
+#S12 .win b{font-size:18px}
+#S12 .d15{position:absolute;left:104px;width:1276px;top:844px;text-align:center;font-size:17px;color:var(--sub);z-index:3}
+#S12 .d15 span{background:#fff;padding:0 14px}
+#S12 .d15 b{color:var(--ink)}
+#S12 .call.c12{position:absolute;left:104px;width:1276px;top:906px;height:56px;font-size:21px;margin:0}
+/* 화살표 */
+#S12 svg.ln{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible;pointer-events:none;z-index:2}
+#S12 svg.ln path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#S12 svg.ln .b{stroke:#c9d0d9;stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1}
+#S12 svg.ln .h{fill:#0d1420;stroke:none;opacity:0}
+#S12 svg.ln .m{stroke:var(--flow);stroke-width:2.4;stroke-dasharray:14 22;opacity:0}
+#S12 svg.ln .b.k{stroke:#0d1420;stroke-width:2}
+#S12.on svg.ln .b{animation:s12D .35s cubic-bezier(.4,0,.2,1) calc(var(--d)*.5) both}
+#S12.on svg.ln .h{animation:s12F .15s ease calc(var(--d)*.5 + .28s) both}
+#S12.on svg.ln .m{animation:s12F .3s ease calc(var(--d)*.5 + .35s) both,s12M 1.6s linear calc(var(--d)*.5 + .35s) infinite}
+@keyframes s12D{to{stroke-dashoffset:0}}
+@keyframes s12F{from{opacity:0}to{opacity:1}}
+@keyframes s12M{to{stroke-dashoffset:-36}}
+@media (prefers-reduced-motion:reduce){#S12 svg.ln *{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}#S12 svg.ln .m{display:none}}
+/* 예시 · 집중투표 */
+#S12 .ex{position:absolute;left:1406px;right:104px;top:566px;text-align:center;font-size:20px;font-weight:750}
+#S12 .hold{position:absolute;left:1406px;right:104px;top:606px;height:72px;border-radius:14px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px;color:var(--sub);line-height:1.35}
+#S12 .hold b{color:var(--ink);font-size:20px}
+#S12 .lb{position:absolute;left:1456px;font-size:18px;font-weight:750}
+#S12 .rs{position:absolute;left:1524px;right:104px;height:68px;border-radius:12px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:18px;font-weight:700;line-height:1.3}
+#S12 .rs small{font-size:15px;font-weight:600;opacity:.9}
+#S12 .rs.ok{background:var(--blue)}#S12 .rs.no{background:var(--red)}
+#S12 .pr{position:absolute;left:1524px;right:104px;top:800px;line-height:20px;text-align:center;font-size:17px;font-weight:700;color:var(--sub)}
+
+/* 13 위임장 대행 */
+#S13 .lft{position:absolute;left:104px;top:300px;width:1120px;bottom:96px}
+#S13 .def{display:grid;grid-template-columns:auto 1fr;column-gap:24px;align-items:baseline;padding:22px 28px;border-radius:16px;background:var(--card);font-size:19px;color:var(--sub);line-height:1.55;text-wrap:balance;word-break:keep-all}
+#S13 .def b{color:var(--ink);font-size:21px;white-space:nowrap}
+#S13 .fl{margin-top:36px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;position:relative}
+#S13 .fl .n{height:60px;border-radius:12px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;background:#fff;position:relative;z-index:1}
+#S13 .fl .n.m{background:var(--ink);color:#fff}
+#S13 .fl:before{content:"";position:absolute;left:12%;right:12%;top:30px;border-top:2px solid var(--ink)}
+#S13 .fl h6{margin-top:24px;font-size:21px;font-weight:700;line-height:1.35;color:var(--ink)}
+#S13 .fl p{margin-top:8px;font-size:18px;color:var(--sub);line-height:1.5;word-break:keep-all}
+#S13 .fl ol{margin-top:12px;list-style:none;display:flex;flex-direction:column;gap:8px}
+#S13 .fl li{display:flex;align-items:flex-start;gap:8px;font-size:17px;line-height:24px;color:var(--sub)}
+#S13 .fl li i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:13.5px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;padding-top:1px;box-sizing:border-box}
+#S13 .stat{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:14px}
+#S13 .stat .s1{height:56px;border-radius:12px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--sub)}
+#S13 .stat .s1 b{color:var(--ink);margin:0 6px}
+#S13 .stat .call{background:var(--red)}
+#S13 img.man{position:absolute;right:110px;bottom:0;height:820px;transform:scaleX(-1)}
+
+/* 14 분산 */
+#S14 .st{position:absolute;left:104px;right:104px;top:300px;display:grid;grid-template-columns:1fr 1fr 1fr 2fr;gap:22px}
+#S14 .st>div{background:var(--card);border-radius:20px;padding:22px 22px 26px}
+#S14 .st .tt{display:flex;align-items:center;justify-content:space-between;height:38px;margin-bottom:18px}
+#S14 .st .tt b{font-size:24px;font-weight:750}
+#S14 .st .tt span{font-size:20px;font-weight:700;color:var(--ink);background:#fff;padding:4px 14px;border-radius:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#S14 .sv{display:grid;gap:14px}
+#S14 .st .two{display:grid;grid-template-columns:1fr 1fr;gap:14px 56px}
+#S14 .it{background:#fff;border-radius:14px;padding:26px 16px;text-align:center}
+#S14 .it b{display:block;font-size:23px;font-weight:700}
+#S14 .it span{display:block;margin-top:8px;font-size:19px;color:var(--sub)}
+#S14 .it em{display:inline-block;margin-top:12px;font-style:normal;font-size:17px;font-weight:700;color:var(--blue);background:var(--card2);padding:3px 12px;border-radius:12px}
+#S14 .it em.many{background:#fdecec;color:var(--red)}
+#S14 svg.ln{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:2}
+#S14 svg.ln path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#S14 svg.ln .b{stroke:#b5bdc9;stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1}
+#S14 svg.ln .m{stroke:#6b7686;stroke-width:2.4;stroke-dasharray:14 22;opacity:0}
+#S14 svg.ln .h{fill:#0d1420;stroke:none;opacity:0}
+#S14.on svg.ln .b{animation:s12D .35s cubic-bezier(.4,0,.2,1) var(--d) both}
+#S14.on svg.ln .h{animation:s12F .15s ease calc(var(--d) + .28s) both}
+#S14.on svg.ln .m{animation:s12F .3s ease calc(var(--d) + .35s) both,s12M 1.6s linear calc(var(--d) + .35s) infinite}
+@media (prefers-reduced-motion:reduce){#S14 svg.ln *{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}#S14 svg.ln .m{display:none}}
+#S14 .pb{position:absolute;left:104px;right:104px;bottom:96px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#S14 .pb div{border-left:4px solid var(--red);padding:6px 0 6px 24px}
+#S14 .pb b{font-size:22px;font-weight:750}
+#S14 .pb p{margin-top:8px;font-size:20px;color:var(--sub);line-height:1.5}
+
+/* 15 의무화 대비 — 원본 구조: 시스템(End-to-End) 흐름도 + 운영 줄 + 오른쪽 일정 박스 */
+#S15 .need{position:absolute;left:104px;top:286px;width:1240px}
+#S15 .need h5{font-size:24px;font-weight:750}
+#S15 .need p{margin-top:8px;font-size:18px;line-height:1.5;color:var(--sub)}
+#S15 .dg{position:absolute;left:104px;top:392px;width:1285px;height:610px;transform:scale(.95);transform-origin:0 0}
+#S15 .dg>*{position:absolute}
+#S15 .dg svg{left:0;top:0;width:1285px;height:610px;overflow:visible}
+#S15 .lb{background:var(--ink);color:#fff;border-radius:18px 0 0 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:19px;line-height:1.35;color:rgba(255,255,255,.75)}
+#S15 .lb b{font-size:26px;color:#fff;margin-bottom:6px}
+#S15 .pnl{background:var(--card);border-radius:0 22px 22px 0}
+#S15 .fld{background:#e3e8ef;border-radius:16px}
+#S15 .bx{width:136px;height:70px;border-radius:12px;background:#fff;border:1.5px solid var(--line2);display:flex;align-items:center;justify-content:center;text-align:center;font-size:18.5px;font-weight:650;line-height:1.3;color:var(--ink)}
+#S15 .bx.k{background:var(--ink);border-color:var(--ink);color:#fff}
+#S15 .t{font-size:16.5px;line-height:1.4;color:var(--sub);display:flex;gap:7px}
+#S15 .t i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+#S15 .t.nw{white-space:nowrap}
+#S15 .op{font-size:17px;line-height:1.4;color:var(--sub);width:176px}
+#S15 .tl{position:absolute;left:1420px;right:104px;top:286px}
+#S15 .tl h5{font-size:24px;font-weight:750;margin-bottom:20px}
+#S15 .tl .law{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:34px}
+#S15 .tl .law span{height:50px;border-radius:12px;background:var(--card);display:flex;align-items:center;justify-content:center;gap:4px;font-size:16.5px;font-weight:700;white-space:nowrap}
+#S15 .tl .law em{font-style:normal;color:var(--blue)}#S15 .tl .law .x em{color:var(--red)}
+#S15 .tl ul{list-style:none;position:relative}
+#S15 .tl li{position:relative;padding-left:40px;height:96px}
+#S15 .tl li:before{content:"";position:absolute;left:3px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--ink);z-index:1}
+#S15 .tl li:after{content:"";position:absolute;left:9px;top:18px;height:82px;border-left:2px solid var(--ink)}
+#S15 .tl li.f:before{background:#fff;box-shadow:inset 0 0 0 2px var(--line2)}
+#S15 .tl li.f:after,#S15 .tl li.now:after{border-left:2px dashed var(--line2)}
+#S15 .tl li:last-child:after{display:none}
+#S15 .tl li b{display:block;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;line-height:22px}
+#S15 .tl li span{display:block;margin-top:4px;font-size:17px;color:var(--sub);line-height:1.4}
+#S15 .tl li.me b,#S15 .tl li.me span{color:var(--ink);font-weight:700}
+#S15 .tl li.now{height:58px}
+#S15 .tl li.now:before{background:var(--blue);left:1px;top:2px;width:18px;height:18px;box-shadow:0 0 0 4px rgba(0,129,204,.18)}
+#S15 .tl li.now i{position:absolute;left:10px;top:11px;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid var(--blue);opacity:0}
+#S15.on .tl li.now i{animation:s15P 2s cubic-bezier(.2,.6,.3,1) infinite}#S15.on .tl li.now i+i{animation-delay:1s}
+@keyframes s15P{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.4);opacity:0}}
+#S15 .tl li.now b{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:14px;background:var(--blue);color:#fff;font-size:15px;margin-top:-3px}
+#S15 .tl li.end:before{left:0;top:1px;width:20px;height:20px;background:var(--ink);box-shadow:none}
+#S15 .tl li.end b{font-size:19px}#S15 .tl li.end span{color:var(--ink);font-weight:750;font-size:19px}
+@media (prefers-reduced-motion:reduce){#S15 .tl li.now i{display:none}}
+
+/* 17 일본 Top15 */
+#S17 .two{position:absolute;left:104px;right:104px;top:290px;bottom:110px;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+#S17 h5{font-size:21px;font-weight:700;margin-bottom:8px}
+#S17 table.t{font-size:18.5px}
+#S17 table.t th{font-size:16px;padding:10px 10px}
+#S17 table.t td{padding:8.7px 10px}
+#S17 table.t td.k{background:#eef7fd;font-weight:700;color:var(--blue)}
+#S17 table.t td.mu{color:var(--mut)}
+#S17 .src{position:absolute;left:104px;bottom:58px}
+
+/* 18 사진 */
+#S18 .grid{position:absolute;left:104px;right:104px;top:290px;bottom:104px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:18px}
+#S18 .grid div{border-radius:16px;background-size:cover;background-position:center}
+
+/* 19 8대 — 그룹 높이 확장, 하단 통합 메시지 좌우 흐름선 */
+#S19 .grp{position:absolute;top:344px;height:396px;background:var(--card);border-radius:20px;padding:26px 22px;display:flex;flex-direction:column}
+#S19 .grp .gt{font-size:16px;font-weight:700;color:var(--mut);letter-spacing:.04em}
+#S19 .grp h5{font-size:24px;font-weight:750;margin:4px 0 22px}
+#S19 .row{display:grid;gap:14px;flex:1}
+#S19 .cd{position:relative;background:#fff;border-radius:16px;padding:26px 14px 22px;text-align:center;display:flex;flex-direction:column;align-items:center}
+#S19 .cd i{flex:none;font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#S19 .cd b{margin-top:18px;font-size:23px;font-weight:750;line-height:1.3;word-break:keep-all}
+#S19 .cd b.n1{white-space:nowrap}
+#S19 .cd .bd{font-style:normal;position:absolute;top:-14px;right:16px;z-index:1;font-size:14px;font-weight:700;line-height:1;padding:6px 10px;border-radius:12px;background:#eef1f5;color:var(--mut)}
+#S19 .cd .bd.on{background:var(--blue);color:#fff}
+#S19 .cd p{margin-top:auto;padding-top:14px;border-top:1.5px solid var(--line);width:100%;font-size:19px;color:var(--sub);line-height:1.45}
+#S19 .cd.e i{background:var(--blue)}
+#S19 .cd.e{box-shadow:inset 0 0 0 2px var(--blue)}
+#S19 .arr{position:absolute;top:541px;width:30px;height:2px;background:var(--ink)}
+#S19 .arr:after{content:"";position:absolute;right:-1px;top:-6px;border:7px solid transparent;border-left:10px solid var(--ink);border-right:0}
+#S19 .one{position:absolute;left:104px;right:104px;top:812px;height:68px}
+#S19 .one svg{position:absolute;left:0;top:0;width:1712px;height:68px;overflow:visible}
+#S19 .one path{fill:none;stroke-linecap:round}
+#S19 .one .b{stroke:#c9d0d9;stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1}
+#S19 .one .m{stroke:var(--flow);stroke-width:2.4;stroke-dasharray:14 22;opacity:0}
+#S19 .one .dt{fill:var(--ink);opacity:0}
+#S19 .one .call{position:absolute;left:50%;top:0;transform:translateX(-50%);height:68px;font-size:26px;padding:0 44px;white-space:nowrap;margin:0}
+#S19.on .one .b{animation:s12D .9s cubic-bezier(.4,0,.2,1) .3s both}
+#S19.on .one .dt{animation:s12F .3s ease .2s both}
+#S19.on .one .m{animation:s12F .4s ease 1.2s both,s12M 1.6s linear 1.2s infinite}
+@media (prefers-reduced-motion:reduce){#S19 .one *{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}#S19 .one .m{display:none}}
+
+/* 21 A to Z */
+#S21 .th{position:absolute;left:104px;right:104px;top:300px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+#S21 .th div{padding-top:14px;border-top:2px solid var(--blue)}
+#S21 .th small{display:block;font-size:16px;font-weight:700;color:var(--blue)}
+#S21 .th span{display:block;font-size:17px;color:var(--mut);margin-top:6px}
+#S21 .th b{display:block;font-size:23px;font-weight:750;margin-top:2px}
+#S21 .band{position:absolute;left:104px;right:104px;top:440px;height:226px;border-radius:24px;background:var(--card2);padding:0 28px}
+#S21 .band .lb{display:flex;justify-content:space-between;font-size:16px;color:#8fa1bb;font-weight:600}
+#S21 .band .sv{margin-top:102px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+#S21 .band .sv div{height:100px;border-radius:14px;background:#fff;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:8px;position:relative}
+#S21 .band .sv div:not(:last-child):after{content:"";position:absolute;right:-15px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:10px solid var(--blue);border-right:0}
+#S21 .band .sv p{color:var(--ink);font-size:18.5px;font-weight:650;display:flex;align-items:center;gap:8px}
+#S21 .band .sv p i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#2e8bff;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+#S21 svg.fl{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible;pointer-events:none}
+#S21 svg.fl path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#S21 svg.fl .b{stroke:#c9d0d9;stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1}
+#S21 svg.fl .b.c{stroke-width:2}
+#S21 svg.fl .m{stroke:var(--flow);stroke-width:2.4;stroke-dasharray:14 22;opacity:0}
+#S21 svg.fl .h{fill:#0d1420;stroke:none;opacity:0}
+#S21 .fbk{position:absolute;left:50%;top:712px;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;height:44px;padding:0 22px;border-radius:22px;background:#fff;border:2px solid var(--blue);color:var(--blue);font-size:19px;font-weight:750;white-space:nowrap}
+#S21 .fbk svg{width:22px;height:22px}
+#S21 .fbk span{color:var(--sub);font-weight:600}
+#S21.on .fbk svg{animation:s21R 2.4s linear infinite}
+#S21.on svg.fl .b{animation:s12D 1.4s cubic-bezier(.45,0,.25,1) .4s both}
+#S21.on svg.fl .b.c{animation:s12D .5s cubic-bezier(.4,0,.2,1) var(--d) both}
+#S21.on svg.fl .h{animation:s12F .2s ease var(--hd) both}
+#S21.on svg.fl .m{animation:s12F .4s ease 1.8s both,s12M 1.6s linear 1.8s infinite}
+@keyframes s21R{to{transform:rotate(-360deg)}}
+@media (prefers-reduced-motion:reduce){#S21 svg.fl *,#S21 .fbk svg{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}#S21 svg.fl .m{display:none}}
+#S21 .pl{position:absolute;left:104px;right:104px;top:772px;bottom:96px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+#S21 .pl div{border-radius:18px;background:var(--card);padding:0 34px;display:flex;flex-direction:column;justify-content:center}
+#S21 .pl h6{font-size:23px;font-weight:750;color:var(--blue)}
+#S21 .pl ul{margin-top:16px;list-style:none;display:flex;flex-direction:column;gap:10px}
+#S21 .pl li{position:relative;padding-left:16px;font-size:20.5px;color:var(--sub);line-height:1.4}
+#S21 .pl li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+#S21 .svl{position:absolute;left:50%;top:506px;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;height:52px;padding:0 30px;border-radius:26px;background:#fff;box-shadow:inset 0 0 0 2px #cfe3f2;white-space:nowrap;z-index:2}
+#S21 .svl b{font-size:24px;font-weight:800;color:var(--ink)}
+#S21 .svl span{font-size:20px;font-weight:700;color:var(--blue)}
+#S21.on svg.fl .b.c.f{animation:s12D .9s cubic-bezier(.45,0,.25,1) var(--d) both}
+#S21.on svg.fl .m.f{animation:s12F .4s ease 1.2s both,s12M 1.6s linear 1.2s infinite}
+#S21 .aio{position:absolute;right:132px;top:486px;font-size:15px;color:#8fa1bb;font-weight:600}
+
+/* 46 감사 */
+#S46 h1{font-size:120px}
+
+/* 컨트롤 */
+#ovb{position:fixed;right:20px;top:18px;z-index:50;display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:20px;border:1px solid #d8dde4;background:rgba(255,255,255,.94);color:#0d1420;font:600 14px/1 Pretendard,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(13,20,32,.08)}
+#ovb:hover{border-color:#0081cc;color:#0081cc}#ovb:focus-visible{outline:2px solid #0081cc;outline-offset:2px}
+#ovb svg{width:16px;height:16px}
+:fullscreen #ovb,body.fs #ovb,body.ovon #ovb{display:none}
+#ov{position:fixed;inset:0;z-index:60;background:rgba(13,20,32,.94);overflow:auto;padding:72px 48px 48px;display:none}
+#ov.on{display:block}
+#ov h3{position:fixed;left:48px;top:22px;color:#fff;font:700 20px/1 Pretendard,system-ui,sans-serif}
+#ov .x{position:fixed;right:20px;top:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
+#ov .x:hover{background:rgba(255,255,255,.22)}
+#ov ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px 18px;max-width:1800px;margin:0 auto}
+#ov li button{all:unset;display:block;width:100%;cursor:pointer}
+#ov li img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#fff;outline:2px solid transparent;outline-offset:3px;transition:outline-color .15s}
+#ov li button:hover img,#ov li button:focus-visible img{outline-color:rgba(255,255,255,.6)}
+#ov li.cur img{outline-color:#0081cc}
+#ov li p{margin-top:8px;display:flex;gap:8px;color:rgba(255,255,255,.72);font:500 13px/1.35 Pretendard,system-ui,sans-serif}
+#ov li p b{color:#fff;font-variant-numeric:tabular-nums}
+#ov li.cur p b{color:#5fd0ff}
+#pg.dk,#pg.dk b{color:rgba(255,255,255,.55)!important}
+#pg.wh,#pg.wh b{color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+#hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);font-size:13px;color:#7c8696;background:rgba(255,255,255,.92);border-radius:16px;padding:6px 14px;opacity:0;transition:opacity .3s;pointer-events:none}
+body.mv #hint{opacity:1}
+@media print{html,body{background:#fff}}
+@media (prefers-reduced-motion:reduce){.s,#kn{transition:none!important}}
+
+/* ── 태평양 세미나 추가 ── */
+#S01 .sb.pre{margin:0 0 22px;font-size:40px}
+#P25 .pre{font-size:34px;color:var(--mut);font-weight:500;margin-bottom:22px}
+#P25 h1{font-size:112px}
+.qa{display:flex;flex-direction:column;padding:80px 104px 92px}
+.qa .eb{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.qa .eb span{display:inline-flex;align-items:center;height:30px;padding:0 13px;border-radius:15px;background:var(--card2);color:var(--blue);font-size:17px;font-weight:700;letter-spacing:.04em}
+.qa h2{display:flex;gap:18px;font-size:48px;line-height:1.25;letter-spacing:-.03em}
+.qa h2 i,.qa .ah i{font-style:normal;color:var(--blue);font-weight:800;flex:none}
+.qa .q2{margin:12px 0 0 66px;font-size:25px;line-height:1.5;color:var(--sub);font-weight:500}
+.qa .ab{flex:1;min-height:0;margin-top:34px;background:var(--card);border-radius:24px;padding:46px 56px;overflow:hidden;display:flex;flex-direction:column}
+.qa .in{--z:1;font-size:calc(27px*var(--z))}
+.qa .ah{display:flex;gap:18px;align-items:flex-start}
+.qa .ah i{font-size:1.5em;line-height:1.1;margin-top:-.04em}
+.qa .ah p{font-size:1.25em;font-weight:700;line-height:1.48;color:var(--ink);letter-spacing:-.02em}
+.qa .al{margin:.7em 0 0 calc(1.5em*1.18 + 18px);font-size:1em;line-height:1.55;color:var(--sub);font-weight:450}
+.qa .dl,.qa .qt,.qa .nt{margin-left:calc(1.5em*1.18 + 18px)}
+.qa .dl{list-style:none;margin-top:1.35em;padding-top:1.25em;border-top:1px solid var(--line2);display:flex;flex-direction:column;gap:.62em}
+.qa .dl li{position:relative;padding-left:1.05em;font-size:1em;line-height:1.5;color:var(--sub)}
+.qa .dl li:before{content:"";position:absolute;left:0;top:.66em;width:.3em;height:.3em;border-radius:50%;background:var(--blue)}
+.qa .dl li b{color:var(--ink);font-weight:650}
+.qa .dl li p i{font-style:normal;color:var(--mut);margin:0 .12em 0 .3em}
+.qa .dl .sub{display:flex;flex-direction:column;gap:.18em;margin-top:.28em;font-size:.94em;color:var(--sub)}
+.qa .dl .sub span.c{padding-left:1.9em}
+.qa .dl.grp{gap:1em}
+.qa .dl li.gh{padding-left:0;color:var(--ink);font-weight:700}
+.qa .dl li.gh:before{display:none}
+.qa .dl li.gh .sub{font-weight:450;color:var(--sub);gap:.3em;margin-top:.4em}
+.qa .qt{margin-top:1.3em;width:auto;font-size:.86em;background:#fff;border-radius:12px;overflow:hidden}
+.qa .qt th{background:#fff;color:var(--ink);font-size:1em;padding:.62em 1em;border-bottom:2px solid var(--ink)}
+.qa .qt td{padding:.58em 1em;line-height:1.45;color:var(--sub);vertical-align:top}
+.qa .qt td:first-child{color:var(--ink);font-weight:650;white-space:nowrap;width:1%}
+.qa .qt tr:last-child td{border-bottom:0}
+.qa .nt{margin-top:1.1em;font-size:.8em;color:var(--mut)}
+.qa .nt:before{content:"※ "}
+</style>
+</head>
+<body>
+<div id="stage">
+<iframe id="kn" src="about:blank" title="KOSMOS 소개 장표" tabindex="-1" aria-hidden="true"></iframe>
+
+<!-- 1 표지 -->
+<section class="s" id="S01" data-t="표지">
+  <iframe class="fs" src="../assets/four-states.html" onload="if(window.DECK&&DECK.i===0)this.contentWindow.postMessage('play','*')" tabindex="-1" title="" aria-hidden="true"></iframe>
+  <img class="lg" src="../assets/irk-white.svg" alt="IR KUDOS">
+  <div class="wrap">
+    <p class="sb pre">전자주주총회 관리기관</p>
+    <h1>IR큐더스</h1>
+  </div>
+  <div class="who"><b>IR큐더스</b><span>박성용 본부장</span></div>
+</section>
+
+<section class="s k" data-k="K17k" data-dark="1" data-t="KOSMOS"></section>
+
+<section class="s k" data-k="K17" data-t="IR큐더스의 통합 서비스 체계"></section>
+
+<section class="s k" data-k="K18a" data-t="KISM"></section>
+
+<section class="s k" data-k="K18c" data-t="KOSMOS admin"></section>
+
+<section class="s k" data-k="K18b" data-t="KOSMOS"></section>
+
+<section class="s k" data-k="K21" data-t="A to Z"></section>
+
+<section class="s k" data-k="K21b" data-t="시스템"></section>
+
+<section class="s k" data-k="K22s" data-t="시스템 구성도"></section>
+
+<section class="s k" data-k="K23" data-t="기업용 관리자 시스템"></section>
+
+<section class="s k" data-k="K23b" data-t="사전 의결권 통합"></section>
+
+<section class="s k" data-k="K24a" data-t="의결권 대리행사 권유"></section>
+
+<section class="s k" data-k="K24a" data-t="의결권 대리행사 권유"></section>
+
+<section class="s k" data-k="K24b" data-t="현장 출석 · 전자표결"></section>
+
+<section class="s k" data-k="K24c" data-t="생중계"></section>
+
+<section class="s k" data-k="K25" data-t="온 · 오프라인 제어"></section>
+
+<section class="s k" data-k="K25b" data-t="사회자 · 의장 화면"></section>
+
+<section class="s k" data-k="K26" data-t="주주용 서비스"></section>
+
+<section class="s k" data-k="K28b" data-t="테스트 모드"></section>
+
+<section class="s k" data-k="K27" data-t="운영지원"></section>
+
+<section class="s k" data-k="K28a" data-t="온보딩"></section>
+
+<section class="s k" data-k="K28c" data-t="사전점검 · 현장지원"></section>
+
+<section class="s k" data-k="K28d" data-t="장애대응"></section>
+
+<section class="s k" data-k="K29" data-t="믿고 맡길 수 있는 기반"></section>
+
+<section class="s cv" id="P25" data-t="주요 Q&amp;A">
+  <p class="pre">그 동안 IR큐더스가 받았던</p><h1>주요 Q&amp;A</h1><div class="ln"></div>
+</section>
+
+<section class="s qa" data-t="운영규정">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 운영규정</p>
+  <h2><i>Q.</i>운영규정은 무엇을 참고하고, 누가 작성하나요?</h2><p class="q2">타사 샘플 받아볼 수 있을까요?</p>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>법령 &gt; 법무부 가이드라인 &gt; 상장협 매뉴얼 순 참고,<br>운영규정은 회사가 직접 수립해야 합니다.</p></div><p class="al">규정과 시스템의 처리 방식이 일치하도록 준비 단계에서 함께 점검합니다</p><ul class="dl"><li><p><b>참고 기준</b><i>:</i> 상법과 시행령, 법무부 가이드라인, 상장협 매뉴얼</p></li><li><p><b>회사</b><i>:</i> 정관과 기존 운영방식을 반영해 규정을 제정하고 확정</p></li><li><p><b>IR큐더스</b><i>:</i> 본인확인, 출석, 질의와 발언, 표결, 장애 대응의 시스템 절차와 관련한 상호 확인</p></li><li><p><b>타사 규정</b><i>:</i> 제공 불가</p></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="통신장애">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 통신장애</p>
+  <h2><i>Q.</i>장애 대응 매뉴얼은 어떻게 준비하나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>회사의 장애 대응 매뉴얼과 관리기관의 장애 대응 매뉴얼은 상이<br>장애유형별 대응 매뉴얼은 회사가 구축 필요</p></div><p class="al">관리기관은 장애 상황과 복구 전망을 공유하고, 의장이 매뉴얼에 따라 중단 또는 계속 진행을 판단합니다.</p><ul class="dl"><li><p><b>IR큐더스</b><i>:</i> 장애 감지와 복구, 영향 범위와 예상 복구시간 보고</p></li><li><p><b>회사와 의장</b><i>:</i> 표결시간 연장, 일시 중단, 연기와 속행 결정</p></li><li><p><b>사전 준비</b><i>:</i> 보고체계와 담당자 역할을 정하고 모의주총과 리허설에서 점검</p></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="관리기관 지정">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 관리기관 지정</p>
+  <h2><i>Q.</i>관리기관 지정은 반드시 이사회에서 결의해야 하나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>법무부 가이드라인에 따르면, 관리기관 선정과 계약체결은 대표이사에게 위임할 수 있습니다.</p></div><p class="al">전자주총 개최 결정, 전자주총 운영규정과 구분해서 살펴봐야 합니다.</p><ul class="dl"><li><p><b>전자주총 개최 및 운영규정</b><i>:</i> 개최 결정과 주요 운영기준은 이사회에서 결정</p></li><li><p><b>관리기관 선정</b><i>:</i> 대표이사에게 위임해 선정과 계약 업무 진행 가능</p></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="관리기관 실사">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 관리기관 실사</p>
+  <h2><i>Q.</i>관리기관을 직접 방문해 실사해야 하나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>방문 실사가 일률적 의무는 아니며, 관리기관의 시스템과 운영 역량은 확인해야 합니다.</p></div><p class="al">자료와 시스템 시연 등을 통해 운영, 보안, 장애 대응능력을 점검할 수 있습니다.</p><ul class="dl"><li><p><b>확인 대상</b><i>:</i> 운영 인력, 시스템, 개인정보 보호체계, 장애 대응능력</p></li><li><p><b>확인 방법</b><i>:</i> 서류 검토, 시스템 시연, 질의응답 및 필요 시 현장 방문(실사)</p></li><li><p><b>검토 기록</b><i>:</i> 관리기관 선정 기준과 검토 결과를 기록으로 보관</p></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="계약">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 계약</p>
+  <h2><i>Q.</i>계약은 어떻게 하나요?</h2><p class="q2">우리회사 계약서로 할 수 있나요? 계약서 수정이 가능한가요? 이사회 결의 전에 계약 가능한가요? 그냥 예약은 안되나요?</p>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>당사의 표준계약서를 기반으로 계약 진행 필요</p></div><ul class="dl"><li><p><b>계약구조</b><i>:</i> 전자주총관리기관 기본 위탁계약서, 개인정보처리 위탁계약서, 부속합의서로 구성</p><div class="sub"><span class="c">(회사의 계약서로 계약 진행 불가)</span></div></li><li><p><b>조항 수정</b><i>:</i> 회사의 검토 의견을 받아 기본 계약의 틀을 훼손하지 않는 범위 내에서 개별 협의 가능</p></li><li><p><b>이사회 결의 전 계약</b><i>:</i> 가능</p></li><li><p><b>계약 없이 예약</b><i>:</i> 불가</p></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="개최일정">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 개최일정</p>
+  <h2><i>Q.</i>3월 24일과 29일에 전자주총 지원받을 수 있나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>현재 3월 24일과 29일은 신규 추가지원이 어렵습니다.</p></div><p class="al">기존 협의를 거쳐 일정을 전달한 회사는 가능하나, 현재 기준으로 신규 추가지원은 어렵습니다.</p><ul class="dl"><li><p><b>가능한 일자</b><i>:</i> 3월 24일(수), 3월 29일(월) 제외</p></li><li><p><b>곧 마감 예정 일자</b><i>:</i> 3월 23일(화), 3월 31일(수)</p></li><li><p><b>그 외 일자</b><i>:</i> 모두 지원 가능</p></li><li><p><b>지원 충분히 가능한 일자</b><i>:</i> 3월 25일(목), 3월 26일(금), 3월 30일(화)</p></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="계약 후 지원">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 계약 후 지원</p>
+  <h2><i>Q.</i>계약이 완료되면 무엇을 지원하나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>회사별 담당자가 배정되고 약 5개월 간<br>온보딩, 교육, 소집지 점검, 모의전자주총, 리허설, 당일현장지원 순으로 진행됩니다.</p></div><p class="al">소집지 점검부터 모의주총과 리허설을 거쳐 총회 당일까지 단계별로 진행됩니다.</p><ul class="dl"><li><p><b>12월</b><i>:</i> 담당자 배정, 시스템 계정 발급</p></li><li><p><b>1월</b><i>:</i> 교육, 소집지 점검, 모의주총(~3월까지), 주주명부 설정</p></li><li><p><b>2월</b><i>:</i> 모의주총(~3월까지), 소집결의, 의안 설정</p></li><li><p><b>3월</b><i>:</i> 모의주총(~3월까지), 사전투표/사전신청, 전날 리허설, 당일 현장지원</p></li><li><p><b>4월</b><i>:</i> 기록 인계</p></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="시스템 교육">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 시스템 교육</p>
+  <h2><i>Q.</i>다들 처음인데 교육을 해주나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>기본 조작부터 실제 주총 운영까지 단체교육과 개별 방문교육을 제공합니다.</p></div><p class="al">추가로, 담당자는 테스트 모드에서 출석과 질의, 표결을 실제처럼 반복해 연습할 수 있습니다.</p><ul class="dl"><li><p><b>전담 지원</b><i>:</i> 초기 설정과 시스템 사용 방법을 담당자가 안내 및 문의 대응</p></li><li><p><b>단체교육</b><i>:</i> 광화문, 강남, 여의도, 판교에서 오프라인 단체 교육 실시 예정</p></li><li><p><b>개별 방문교육</b><i>:</i> 회사와 일자 협의하여 개별 방문교육 실시 예정</p></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="사전 모의주총">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 사전 모의주총</p>
+  <h2><i>Q.</i>모의주총을 실제 주총 직전에 진행해도 되나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>주총일에 가깝게 모의주총을 하는 것이 좋은 것만은 아닙니다.<br>1월 중순부터 순차적으로 진행되며, 회사는 모의주총 간 발견한 보완사항을 반영할 시간을 확보하는 것이 좋습니다.</p></div><p class="al">실제 주주명부와 의안을 기반으로 동일한 소집지에서 연습하고, 발견한 문제를 보완하는 과정을 거치게 됩니다.</p><ul class="dl"><li><p><b>진행 시점</b><i>:</i> 주주명부 수령 + 의안 내부 확정 시점부터 실행 가능</p></li><li><p><b>진행 환경</b><i>:</i> 동일한 주주명부 &amp; 의안 기반 생중계를 포함해 6명 관리기관 지원팀과 함께 진행</p></li><li><p><b>참석자</b><i>:</i> 사회자, 의장(가능 시), 전자주총 책임자, 회사 담당자(1~4명), 주주 역할 직원(약 10명~)</p></li><li><p><b>사전투표</b><i>:</i> 테스트용 사전투표 자료로 전체 절차 점검</p></li><li><p><b>최종 점검</b><i>:</i> 주총 전일과 당일 오전에 별도의 최종 리허설 진행</p></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="리허설">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 리허설</p>
+  <h2><i>Q.</i>리허설은 누가 참석하고, 언제 진행하나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>사회자, 의장 등 실제 진행인력 전체의 참여를 권하며,<br>리허설은 주총 전날 오후에만 진행 가능합니다.<br>소집지 대관 일정에 대한 사전 확인 필요합니다.</p></div><p class="al">장비 설치시간까지 포함해 장소를 확보하고, 실제 진행자 및 모든 구성원이 자신의 역할을 최종 점검합니다.</p><ul class="dl"><li><p><b>진행 시점</b><i>:</i> 주총 전날 오후(15시~)</p></li><li><p><b>진행 환경</b><i>:</i> 실제 주주명부 + 의안 + 외국인 의결권 행사내역 + 서면위임장(자사) 기반</p><div class="sub"><span class="c">생중계를 포함해 6명 관리기관 지원팀과 함께 진행</span></div></li><li><p><b>참석자</b><i>:</i> 사회자, 의장, 전자주총 책임자, 회사 담당자(1~4명), 주주 역할 직원(약 10명~)</p></li><li><p><b>소집지 대관</b><i>:</i> 생중계 장비 설치와 리허설 시간을 충분히 확보 필요(최소 12시부터 대관 필요)</p></li><li><p><b>월요일 주총</b><i>:</i> 금요일 또는 일요일의 리허설 일정을 사전 협의</p></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="현장지원">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 현장지원</p>
+  <h2><i>Q.</i>현장에서는 무엇을 지원하고, 회사는 무엇을 맡나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>IR큐더스는 시스템과 생중계를 지원하고, 회사는 총회 운영 및 의사진행을 결정합니다.</p></div><p class="al">IR큐더스 2명과 스트리밍코리아 4명이 시스템 운영지원과 중계를 담당합니다.</p><ul class="dl"><li><p><b>IR큐더스</b><i>:</i> 시스템 사용 지원, 생중계, 장애 대응 (+주주 고객센터)</p></li><li><p><b>회사</b><i>:</i> 출석, 질의와 발언, 표결 담당자 배정 및 의사진행 판단</p></li><li><p><b>역할 분담</b><i>:</i> 시스템 조작을 포함한 담당자별 업무를 사전에 확정</p></li><li><p><b>IT 협조</b><i>:</i> 회사 또는 대관 장소의 회선, 방화벽, 전력 담당자 확보(개발자 아님)</p></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="운영 역량">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 운영 역량</p>
+  <h2><i>Q.</i>CAPA가 어떻게 되나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>시스템 수용능력과 현장인력 등을 기준으로 구성됩니다.</p></div><p class="al">예상 접속 인원과 주총 시간, 장소에 맞춰 지원 규모를 정합니다</p><ul class="dl"><li><p><b>사전 모의전자주총</b><i>:</i> 일 최대 5개사 동시 진행</p></li><li><p><b>하루에 동시 지원가능한 주주총회</b><i>:</i> 최대 35개사(현장지원 기준)</p></li><li><p>한 기업의 동시 접속 가능한 인원</p><div class="sub"><span>(1) 사전신청인원의 110% 셋팅</span><span>(2) 기본 : 기업 당 1만 명(사전신청인원에 맞춰 필요 시 사전 증설)</span></div></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="회사 담당자">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 회사 담당자</p>
+  <h2><i>Q.</i>회사 담당자는 몇 명 필요하고, 역할은 어떻게 나누나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>인원은 회사 규모에 맞춰 정하되(2명~), 총괄책임자와 사회자는 분리를 권합니다.</p></div><p class="al">출석, 질의, 표결, IT 업무를 나누고 총괄책임자가 현장 상황을 조정합니다.</p><table class="t qt"><thead><tr><th>역할</th><th>담당 업무</th></tr></thead><tbody><tr><td>총괄책임자</td><td>회사, 관리기관, 의장과 사회자 사이의 상황 공유와 업무 조정</td></tr><tr><td>출석관리</td><td>주주와 대리인 확인, 현장 및 전자출석과 중복 여부 관리</td></tr><tr><td>질의와 발언</td><td>질의와 동의 접수, 분류, 의장 전달</td></tr><tr><td>표결과 집계</td><td>의안 상정 및 표결 진행, 집계결과 검토</td></tr><tr><td>IT와 시설</td><td>회선, 방화벽, 음향, 전력 등 소집지 인프라 지원</td></tr></tbody></table><p class="nt">회사 규모와 업무량에 따라 일부 역할은 겸임할 수 있습니다.</p></div></div>
+</section>
+
+<section class="s qa" data-t="사전신청제">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 사전신청제</p>
+  <h2><i>Q.</i>사전신청은 필수인가요? 신청 인원을 제한할 수 있나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>사전신청제는 선택사항이며, 사전신청인원을 임의로 제한할 수는 없습니다.</p></div><p class="al">사전예측가능성 제고를 위해 사전신청제는 적극 권장합니다.</p><ul class="dl"><li><p><b>도입 시</b><i>:</i> 신청방법과 기한을 사전 안내</p></li><li><p><b>출석 인정</b><i>:</i> 사전신청 자체는 실제 출석으로 인정하지 않음</p></li><li><p><b>현장출석</b><i>:</i> 사전신청을 하지 않은 주주도 현장출석 가능</p></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="사전질의">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 사전질의</p>
+  <h2><i>Q.</i>사전질의를 꼭 받아야 하나요? 모두 답변해야 하나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>사전질의는 선택사항이며, 모든 질문에 개별 답변할 의무는 없습니다.</p></div><p class="al">사전질의의 유사 질문은 묶어서 답변할 수 있으며, 총회 당일의 질의와 발언 기회와는 별도입니다.</p><ul class="dl"><li><p><b>답변 방식</b><i>:</i> 유사한 질문은 취지를 유지해 묶어서 답변</p></li><li><p><b>미답변 질의</b><i>:</i> 총회에서 답하지 못한 질의의 처리방식을 사전에 결정</p></li><li><p><b>당일 참여</b><i>:</i> 사전질의로 총회 당일의 질의와 발언 기회를 대체하지 않음</p></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="전자투표와 전자위임장">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 전자투표와 전자위임장</p>
+  <h2><i>Q.</i>전자투표는 다른 기관을 이용해도 되나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>타 전자투표관리기관을 이용하면서 IR큐더스의 전자주총을 이용할 수 있습니다.</p></div><p class="al">타 전자투표관리기관 이용 시에는 최종 사전투표내역(엑셀파일)을 업로드하여 <br>사전, 현장 및 전자출석 표결과 통합 집계합니다.</p><ul class="dl"><li><p>사전투표내역 연동</p><div class="sub"><span>(1) 타 전자투표관기관 이용 시 : 전일 완료된 최종 사전투표내역(엑셀파일)을 IR큐더스 시스템에 업로드</span><span>(2) IR큐더스의 전자투표/전자위임장 이용 시 : 별도 조작 불필요</span></div></li><li><p>전자투표 이용 요금</p><div class="sub"><span>(1) 타 전자투표관리기관 이용 시 : 해당 관리기관의 이용요금 별도</span><span>(2) IR큐더스의 전자투표/전자위임장 이용 시 : 별도 요금 없음</span></div></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="생중계">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 생중계</p>
+  <h2><i>Q.</i>생중계 업체를 별도로 구해야 하나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>생중계 서비스가 포함되어 있기 때문에 회사에서 생중계 업체를 별도로 구할 필요 없습니다.</p></div><p class="al">회사 내 자체 방송팀 연계는 불필요합니다.</p><ul class="dl"><li><p><b>지원 범위</b><i>:</i> 총 4회(소집지 점검, 모의주총, 리허설, 주총 당일)</p></li><li><p><b>자체 방송팀</b><i>:</i> 불필요</p></li><li><p><b>회사가 지정한 별도의 생중계 업체</b><i>:</i> 불가능</p></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="서면위임장">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 서면위임장</p>
+  <h2><i>Q.</i>서면위임장은 어떻게 처리하나요? 상대방의 위임장은 어떻게 처리하나요??</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>서면위임장은 위임내역을 시스템에 입력 or 업로드하는 방식입니다.</p></div><p class="al">서면위임장은 자사가 받는 위임장, 외부 의결권 대리행사 권유를 통해 받는 위임장, <br>상대방이 받아오는 위임장 총 3가지 유형으로 나뉩니다.</p><ul class="dl"><li><p><b>자사 서면위임장(자체)</b><i>:</i> 주총 당일 개최 전까지 회사 자체적으로 위임 받은 위임장 내역을</p><div class="sub"><span class="c">시스템에 입력 or 업로드합니다.</span></div></li><li><p><b>자사 서면위임장(대행)</b><i>:</i> 개인정보보호 기반의 안전하고 실시간 확인 가능한</p><div class="sub"><span class="c">의결권 대리행사 권유 서비스를 제공합니다.</span></div></li><li><p><b>자사 외 서면위임장</b><i>:</i> 주총 당일 개최 전에 상대방으로부터 위임장 원본 등을 전달 받아</p><div class="sub"><span class="c">시스템에 입력 or 업로드합니다.</span></div></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="수정동의">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 수정동의</p>
+  <h2><i>Q.</i>수정동의가 들어오면 모두 표결해야 하나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>회사가 판단합니다.<br>적법한 수정동의는 심의하고, 회사가 선택하여 상정 및 표결을 진행할 수 있습니다.</p></div><p class="al">전자출석 주주에게도 수정동의 제출 기회를 보장해야 하며, 정당한 동의를 임의로 배제하지 않아야 합니다.</p><ul class="dl"><li><p><b>요건 확인</b><i>:</i> 원안과의 관련성, 의제 범위, 절차상 요건 검토</p></li><li><p><b>순서 결정</b><i>:</i> 수정안의 중복과 상충 관계를 정리해 의장이 상정 및 표결 순서 결정</p></li><li><p><b>기회 보장</b><i>:</i> 일반 질의의 횟수 제한을 수정동의에 그대로 적용하지 않음</p></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="대리인">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 대리인</p>
+  <h2><i>Q.</i>대리인의 본인확인과 전자출석은 어떻게 하나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>대리권과 대리인 본인을 각각 확인한 뒤 출석, 질의, 표결 권한을 부여합니다.</p></div><p class="al">위임서류를 접수해 확인하고, 회사의 승인 후 참석자 코드를 발급합니다</p><ul class="dl"><li><p><b>현장출석 주주의 대리인</b><i>:</i> 위임장, 신분증 또는 전자적 확인수단 등을 통해 현장에서 확인 후 출석처리</p></li><li><p><b>전자출석 주주의 대리인</b><i>:</i> </p><div class="sub"><span>(1) 주주가 대리인 지정(대리인정보 + 서류 제출)</span><span>(2) 회사가 서류 검토 후 승인/보완/거절</span><span>(3) 승인 시 대리인의 이메일로 참석자코드 발송</span><span>(4) 대리인이 회원가입 후 참석자코드 입력 후 전자출석</span></div></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="외국인 실질주주">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 외국인 실질주주</p>
+  <h2><i>Q.</i>외국인 실질주주도 출석, 질의, 표결할 수 있나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>외국인 실질주주의 직접 출석은 불가하지만,<br>명부주주(글로벌 커스터디언)의 위임을 받아, 명부주주의 대리인 자격으로 참여할 수 있습니다.</p></div><p class="al">회사가 행사 권한과 주식 수를 승인하면 참석자 코드를 발급해 실질주주가 출석과 표결을 할 수 있습니다.</p><ul class="dl"><li><p><b>참석 요청</b><i>:</i> 실질주주가 수탁기관(명부주주)을 통해 참석을 요청하면,</p><div class="sub"><span class="c">명부주주가 해당 실질주주를 대리인으로 지정 및 의결권 불통일 행사 신청</span></div></li><li><p><b>회사 승인</b><i>:</i> 기업이 명부주주의 대리인 지정 신청내역을 검토 한 뒤 승인/보완/거절</p></li><li><p><b>코드 발급</b><i>:</i> 회사가 승인 시 실질주주에게 참석자(대리인) 코드 자동 발송 및 전자주총 참여 가능</p></li><li><p><b>출석과 표결</b><i>:</i> 기존 행사내역과 대조해 중복을 방지하고 승인된 범위에서 참여</p></li></ul><p class="nt">2027년 3월 전까지는 실질주주의 참관(+질의)만 가능, 2027년 3월 정기주총에서는 실질주주의 모든 참여 가능</p></div></div>
+</section>
+
+<section class="s qa" data-t="소집통지">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 소집통지</p>
+  <h2><i>Q.</i>소집통지서는 누가 작성하나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>소집통지는 회사가 기본 내용을 작성하고,<br>IR큐더스는 접속 및 이용안내 등과 관련한 정보를 제공합니다.</p></div><p class="al">회사는 법정 기재사항을 확인하고, 관리기관으로부터 정보를 제공 받아 <br>실제 시스템 절차에 맞춰 작성하고 발송 및 통지하는 구조입니다.</p><ul class="dl"><li><p><b>IR큐더스</b><i>:</i> 접속 경로, 본인확인, 플랫폼 이용절차 제공</p></li><li><p><b>회사</b><i>:</i> 의안과 법정 기재사항을 포함해 소집통지서 작성 및 최종 확정</p></li><li><p><b>운영 안내</b><i>:</i> 사전신청, 대리인 참여, 질의와 표결, 장애 대응 절차, 면책사항 명시</p></li><li><p><b>실제 절차</b><i>:</i> 운영규정 확정 → 관리기관 공유 → 관리기관이 이상 없음을 확인</p><div class="sub"><span class="c">→ 소집통지 법정 기재사항 작성 → 관리기관이 이용절차 등의 정보 전달 → 소집통지</span></div></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="연기와 속행">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 연기와 속행</p>
+  <h2><i>Q.</i>통신장애로 인한 연기와 속행에 대비하려면 반드시 정관을 바꿔야 하나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>개별 총회에서 결의하는 방안, 정관 개정을 통해 조항 마련 하는 방안 등 존재</p></div><p class="al">매 주총에서 의장에게 위임하는 의안을 상정하는 방안의 경우 회색영역 존재</p><ul class="dl"><li><p><b>개별 총회</b><i>:</i> 개회 직후 보통결의로 정상 진행이 어려운 통신장애 시 의장에게 권한 위임(제1호 의안)</p><div class="sub"><span class="c">단, 주총이 시작하기 전 통신장애가 발생할 경우 표결 불가(해결 방안 X)</span></div></li><li><p><b>정관 변경</b><i>:</i> 특별결의에 대한 부담 존재하나, 한 번의 결의를 통해 정리되는 장점 존재</p></li><li><p><b>사전 안내</b><i>:</i> 연기와 속행의 근거 및 처리방식을 주주에게 상세히 안내 필요</p></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="출석과 사전투표">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 출석과 사전투표</p>
+  <h2><i>Q.</i>사전투표한 주주도 당일 출석할 수 있나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>사전투표한 주주도 당일 현장 및 전자주총에 출석할 수 있습니다.</p></div><p class="al">기존 투표는 사전 안내한 철회와 변경 절차에 따라 처리하고, 중복 출석 및 표결을 방지해야 합니다.</p><ul class="dl"><li><p><b>사전신청</b><i>:</i> 사전신청만으로 기존 사전투표가 자동 철회되지는 않음</p><div class="sub"><span class="c">사전신청 후 현장출석 가능, 사전신청 X 시 전자출석 불가능</span></div></li><li><p><b>의사확인</b><i>:</i> 주주의 철회 또는 변경 의사를 확인해 기존 내역에 반영</p></li><li><p><b>중복방지</b><i>:</i> 그 어떤 주주도 사전투표, 현장출석, 전자출석 중 단 한가지의 채널로만 출석 가능</p><div class="sub"><span class="c">현장과 전자출석, 본인과 대리인, 사전투표 내역을 통합 관리</span></div></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="질의">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 질의</p>
+  <h2><i>Q.</i>주총 당일 모든 질의에 답해야 하나요? 의장에게는 어떻게 전달하나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>모든 질의에 개별 답변할 필요는 없으며,<br>의장에게는 별도의 프롬프트 시스템을 통해 실시간 전달할 수 있습니다.</p></div><p class="al">공정한 처리기준에 따라 질의를 정리하고, 의장용 프롬프트 시스템(화면)으로 전달할 수 있습니다.</p><ul class="dl"><li><p><b>선정</b><i>:</i> 어떤 질문을 선정하고 답변할지, 질의응답을 몇 명 진행할지 등은 회사가 판단해야 합니다.</p></li><li><p><b>답변</b><i>:</i> 질문의 취지가 유사하다면 병합하여 처리가능하며, 비판적이라는 이유만으로 제외하지 않아야 함.</p></li><li><p><b>공개</b><i>:</i> 질의 공개 범위와 미답변 질의의 처리기준을 사전 안내</p></li><li><p><b>전달</b><i>:</i> 의장과 사회자 전용 화면으로 질의 내용 공유</p></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="발언">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 발언</p>
+  <h2><i>Q.</i>발언 기능을 반드시 제공해야 하나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>법령, 매뉴얼, 가이드라인 상 주주의 질의(텍스트)와 발언(음성), 2가지 방식을<br>필수적으로 제공해야 한다는 내용은 없습니다.<br>단, 질의만 운영했을 때의 문제점 등은 회사에서 검토 및 판단해야 합니다.</p></div><p class="al">쌍방향성, 즉시성의 확보 측면에서 문자 및 음성과 영상 연결은 선택할 수 있으며, <br>발언 제한은 사전에 정한 합리적 기준을 따라야 합니다.</p><ul class="dl"><li><p><b>질의(텍스트) + 발언(음성) 운영 방식</b><i>:</i> 문제 소지 없음</p></li><li><p>Only 질의(텍스트) or Only 발언(음성) 운영 방식</p><div class="sub"><span>: 불가능하다는 규정은 없으나 해석 등에 따라 운영 가능 여부가 달라질 수 있으며,</span><span>주주 및 외부인으로부터 항의를 받을 수 있음.</span></div></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="현장투표">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 현장투표</p>
+  <h2><i>Q.</i>현장에서는 박수나 거수로 표결하면 안 되나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>박수와 거수도 가능하지만, 전자주총 시대에는 현장에서도 전자적 방식의 표결을 권장드립니다.</p></div><ul class="dl"><li><p><b>통합집계</b><i>:</i> 현장과 전자출석의 표결 결과를 같은 기준으로 합산하기 위함 등</p></li><li><p>운영방안</p><div class="sub"><span>(1) 현장출석 주주 입장 시 전자표결 앱 다운로드</span><span>(2) 주주 신분증 기반 본인확인</span><span>(3) 시스템에서 해당 주주명 검색 후 중복출석 시 출석방안 선택</span><span>(4) NFC 카드를 기반으로 해당 주주의 스마트폰에 태깅</span><span>(5) 해당 주주의 의결권을 주주의 스마트폰으로 부여</span><span>(6) 주총 장 내에서 전자표결 진행</span></div></li><li><p><b>대체수단</b><i>:</i> 기기 사용이 어렵거나 장애가 발생할 때의 표결 및 집계방법 마련</p><div class="sub"><span class="c">(투표용지 준비 및 서면표결 주주의 좌석 별도 마련 등)</span></div></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="표결집계">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 표결집계</p>
+  <h2><i>Q.</i>표결 결과는 자동으로 집계되나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>사전투표와 현장 및 전자출석 표결을 자동으로 실시간 통합 집계합니다.</p></div><p class="al">회사가 별도의 시스템으로 집계할 필요는 없으나, <br>시스템에서 자동으로 집계된 내역을 회사가 직접 확인 및 검토하는 것이 좋습니다.</p><ul class="dl"><li><p><b>표결집계</b><i>:</i> 사전투표, 현장출석주주, 전자출석주주의 표결내역을 실시간으로 자동 집계</p></li><li><p><b>의장전달</b><i>:</i> 의장용 시스템을 통해 표결집계내역을 전송하여 실시간으로 진행 가능</p></li><li><p><b>주주 대상</b><i>:</i> 표결상세내역을 알 수 없고, 가/부결 결과만 조회 및 확인 가능</p></li><li><p><b>기록보관</b><i>:</i> 사전투표, 현장출석주주, 전자출석주주의 모든 표결내역은</p><div class="sub"><span class="c">실시간 확인 가능 및 기록으로 보관</span></div></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="집중투표">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 집중투표</p>
+  <h2><i>Q.</i>집중투표는 어떻게 진행하나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>집중투표는 보유 주식 수에 선임할 이사 수를 곱해 의결권을 부여합니다.</p></div><p class="al">부여받은 표를 특정 후보에게 집중하거나 나누어 행사하고, 후보별로 실시간 결과를 집계합니다.</p><ul class="dl"><li><p><b>계산 예시</b><i>:</i> 100주를 보유하고 이사 3명을 선임하면 총 300표 배분</p></li><li><p><b>배수 기준</b><i>:</i> 후보자 수가 아니라 선임할 이사 수를 적용</p></li><li><p><b>표결</b><i>:</i> 찬성, 반대, 기권이 아닌 후보자별 의결권 수를 입력(기재)</p></li><li><p><b>집계</b><i>:</i> 사전, 현장, 전자출석 주주 간 중복투표 없이 정확한 집계</p></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="손해배상">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 손해배상</p>
+  <h2><i>Q.</i>손해배상이 발생하면 손해배상하나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>IR큐더스의 귀책으로 발생한 손해는 계약에 따라 배상합니다.</p></div><p class="al">손해배상책임은 한도는 계약금액의 최대 3배까지 배상합니다.</p><ul class="dl"><li><p><b>책임범위 및 배상체계</b><i>:</i> 전자주주총회에 기반한 손해배상에 한정(세부사항은 계약 내용에 따름)</p></li><li><p><b>배상한도</b><i>:</i> 계약금액의 최대 3배(고의, 중과실은 한도 없음)</p></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="결의취소의 소">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 결의취소의 소</p>
+  <h2><i>Q.</i>통신장애 등으로 인해 결의취소의 소가 제기되면 어떻게 되나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>사전 및 사후 대응 조치를 충실히 이행한 경우,<br>결의취소 사유가 인정되지 않거나 법원이 청구를 재량기각할 수 있습니다.</p></div><p class="al">장애 예방·사전 안내와 신속한 복구·주주권 보호 조치를 이행하고, 그 내용을 객관적인 기록으로 남기는 것이 중요합니다.</p><ul class="dl grp"><li class="gh">① 사전 대응<div class="sub"><span>(1) 시스템 점검 및 대비 : 서버, 회선 이중화, 충분한 접속 용량 확보, 사전 점검 및 장애 상황을 가정한 리허설 실시</span><span>(2) 대응기준과 담당체계 마련 : 장애 유형별 조치, 보고체계, 총회의 연기, 속행에 관한 기준과 적법한 결정 절차 마련</span><span>(3) 주주에 대한 사전 안내 : 통신장애 발생 가능성, 접속환경, 재접속 방법 및 장애 발생 시 처리방침 미리 안내</span></div></li><li class="gh">② 사후 대응<div class="sub"><span>(1) 신속한 복구와 상황 안내 : 장애 원인과 영향범위를 파악하고, 복구조치를 시행하면서 주주에게 진행 상황을 안내</span><span>(2) 참여 · 표결 기회 확보 : 재접속 지원과 표결시간 연장 등 필요한 조치를 취하고,</span><span class="c">정상적인 진행이 어려우면 총회를 일시정지하거나 적법한 절차에 따라 연기·속행합니다.</span><span>(3) 대응기록 보존 및 영향 확인 : 장애 발생 및 복구 시각, 조치내역, 접속 · 출석 · 표결 기록을 확보하여</span><span class="c">회사의 대응과 장애가 주주의 참여 및 결의에 미친 영향을 확인할 수 있도록 기록 보존</span></div></li></ul></div></div>
+</section>
+
+<section class="s qa" data-t="기록보관">
+  <p class="eb"><span>Q&amp;A</span>주요질문 : 기록보관</p>
+  <h2><i>Q.</i>어떤 기록을 얼마나 보관하나요?</h2>
+  <div class="ab"><div class="in"><div class="ah"><i>A.</i><p>회사는 전자주총 교부서류 및 사전 투표 기록은 5년 간 보관<br>전자주총 기록과 개인정보는 관리기관과의 위탁계약에 따라 보관 및 처리</p></div><table class="t qt"><thead><tr><th>기록 구분</th><th>보존·관리 기준</th></tr></thead><tbody><tr><td>전자주총 교부서류</td><td>소집통지서 · 의결권 행사 참고자료 등은 총회 종료일부터 5년간 보존하고, 3개월간 본점에 비치하여 주주의 열람에 제공</td></tr><tr><td>사전 전자투표 기록</td><td>의결권 행사에 관한 전자적 기록은 총회 종료일부터 5년간 보존하고, 3개월간 본점에 비치하여 열람에 제공</td></tr><tr><td>전자주총 상세 운영기록</td><td>출석 · 질의 · 당일 표결 · 장애 기록 등은 일률적인 보존기간이 별도로 제시되어 있지 않음. <br>관계 법령 · 개인정보 처리기준 · 분쟁 대비 필요성을 고려하여 기간을 정하고, 인계 · 보관 · 파기 절차를 위탁계약에 명시</td></tr><tr><td>주주총회 의사록</td><td>별도 작성하여 본점에 비치하고, 주주 · 회사채권자의 열람 · 등사에 제공. 교부서류의 5년 보존 · 3개월 비치 기준과 구분하여 관리</td></tr><tr><td>개인정보</td><td>보유기간 경과 · 목적 달성 등으로 불필요해지면 지체 없이 파기. <br>다른 법령에 따라 계속 보존해야 하는 경우에는 분리하여 저장 · 관리</td></tr></tbody></table></div></div>
+</section>
+<div class="pg" id="pg"></div>
+</div>
+<button id="ovb" type="button" aria-label="페이지 모아보기 (G)"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>모아보기</button>
+<div id="ov" role="dialog" aria-modal="true" aria-label="페이지 모아보기"><h3>페이지 모아보기</h3><button class="x" type="button" aria-label="닫기">✕</button><ul></ul></div>
+<div id="hint">← → · Space 넘기기 &nbsp;·&nbsp; F 전체화면 &nbsp;·&nbsp; G 모아보기 &nbsp;·&nbsp; 번호 + Enter 이동</div>
+
+<script>
+(()=>{
+/* 17p 표 · 10p 차트 데이터 */
+const A=[[1,'2914','일본담배산업','6,020','1:59'],[2,'6752','파나소닉','5,672','1:58'],[3,'7203','도요타자동차','5,258','1:58'],[4,'9437','NTT도코모','4,209','1:53'],[5,'7201','닛산자동차','4,188','1:53'],[6,'8002','마루베니','3,794','2:06'],[7,'4921','팬클','3,609','1:52'],[8,'4912','라이온','3,540','2:01'],[9,'7829','사만사타바사재팬','3,356','1:58'],[10,'8601','다이와증권그룹','3,192','1:58'],[11,'3099','미쓰코시이세탄홀딩스','3,187','2:09'],[12,'2502','아사히그룹홀딩스','3,167','1:55'],[13,'4502','다케다약품공업','3,091','2:41'],[14,'2802','아지노모토','2,942','1:49'],[15,'8001','이토추상사','2,549','1:57']];
+const B=[[1,'9503','간사이전력','3:23','714'],[2,'8358','스루가은행','3:15','406'],[3,'8848','레오팔레스21','3:13','181'],[4,'9506','도호쿠전력','2:58','735'],[5,'9508','규슈전력','2:46','549'],[6,'9507','시코쿠전력','2:44','238'],[7,'7832','반다이남코홀딩스','2:42','2,476'],[8,'9501','도쿄전력홀딩스','2:42','1,496'],[9,'9504','주고쿠전력','2:42','389'],[10,'3001','가타쿠라공업','2:32','301'],[11,'9041','긴테쓰그룹홀딩스','2:31','1,492'],[12,'8306','미쓰비시UFJ파이낸셜그룹','2:30','1,315'],[13,'6702','후지쓰','2:29','2,133'],[14,'4583','카이오무바이오사이언스','2:28','81'],[15,'9513','J-POWER','2:28','639']];
+const tb=(id,h,rows,k)=>{const el=document.getElementById(id);if(!el)return;el.innerHTML='<thead><tr>'+h.map((x,i)=>`<th class="${i>2?'r':''}">${x}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((x,i)=>`<td class="${i>2?'r':''} ${i===k?'k':''} ${i<2?'mu':''}">${x}</td>`).join('')+'</tr>').join('')+'</tbody>';};
+tb('t17a',['순위','종목코드','기업명','참석자(명)','진행시간(분)'],A,3);
+tb('t17b',['순위','종목코드','기업명','진행시간(분)','참석자(명)'],B,3);
+{const n=[570,632,748,807,868,952,1008,1081,1089,1038,1018,1038,1060,1094,1150,1227,1307,1368,1450,1521],p=[16.9,18,20.7,22.3,23.6,25.3,26.1,27.1,28.2,27.3,27.3,28.5,29.7,30.6,31.9,33.5,35.5,36.7,38.5,39.9];
+ const W=520,H=250,L=44,R=40,T=14,Bt=34,cw=(W-L-R)/n.length,y1=v=>T+(H-T-Bt)*(1-v/2000),y2=v=>T+(H-T-Bt)*(1-v/45);let s='';
+ [0,500,1000,1500,2000].forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${y1(v)}" y2="${y1(v)}" stroke="#e3e8ef"/><text x="${L-8}" y="${y1(v)+4}" font-size="11" fill="#7c8696" text-anchor="end">${v.toLocaleString()}</text>`);
+ [0,15,30,45].forEach(v=>s+=`<text x="${W-R+8}" y="${y2(v)+4}" font-size="11" fill="#0081cc">${v}</text>`);
+ n.forEach((v,i)=>{const x=L+i*cw+cw*.18;s+=`<rect x="${x}" y="${y1(v)}" width="${cw*.64}" height="${H-Bt-y1(v)}" rx="2" fill="#c9d3de"/>`;if(i%3===0||i===19)s+=`<text x="${x+cw*.32}" y="${H-Bt+18}" font-size="11" fill="#7c8696" text-anchor="middle">'${String(i).padStart(2,'0')}</text>`;});
+ s+=`<polyline fill="none" stroke="#0081cc" stroke-width="2.5" points="${p.map((v,i)=>`${L+i*cw+cw/2},${y2(v)}`).join(' ')}"/>`;
+ s+=`<circle cx="${L+19*cw+cw/2}" cy="${y2(39.9)}" r="4.5" fill="#0081cc"/><text x="${L+19*cw+cw/2-6}" y="${y2(39.9)-10}" font-size="13" font-weight="700" fill="#0081cc" text-anchor="end">39.9%</text>`;
+ {const el=document.getElementById('c10');if(el)el.innerHTML=s;}}
+
+/* 무대 맞춤 */
+const st=document.getElementById('stage');
+/* 12/03 선명도: 무대 위치를 정수 픽셀로(반 픽셀 흐림 방지) */
+const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);const x=Math.round((innerWidth-1920*k)/2),y=Math.round((innerHeight-1080*k)/2);st.style.transformOrigin='0 0';st.style.left='0';st.style.top='0';st.style.marginLeft='0';st.style.transform=`translate(${x}px,${y}px) scale(${k})`;};
+st.style.transformOrigin='50% 50%';addEventListener('resize',fit);fit();
+
+/* 진행 */
+const S=[...document.querySelectorAll('.s')],kn=document.getElementById('kn'),pg=document.getElementById('pg');
+let i=-1,K=null,kReady=null,showTok=0;
+const s4=()=>{try{return kn.contentWindow.S4||null;}catch(e){return null;}};
+const loadK=()=>kReady||(kReady=new Promise(r=>{kn.onload=()=>{const t=setInterval(()=>{if(s4()){clearInterval(t);r();}},50);};kn.src='../session4.html?embed=1&a=16x9&lt=1&dk=1';}));
+/* 12/03 모바일 속도: 이미지는 지금 장 앞뒤만, 세션4 장은 가까워졌을 때 불러옴 */
+function wake(n){for(let d=-1;d<=2;d++){const x=S[n+d];if(!x)continue;x.querySelectorAll('img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src');});if(x.dataset.k)loadK();}}
+async function show(n,back){n=Math.max(0,Math.min(S.length-1,n));const s=S[n];wake(n);
+  S.forEach(x=>x.classList.toggle('on',x===s));i=n;
+  {const f=document.querySelector('#S01 .fs');if(f&&f.contentWindow)f.contentWindow.postMessage(n===0?'play':'pause','*');}
+  pg.innerHTML=n===0?'':`<b>${n+1}</b> / ${S.length}`;
+  history.replaceState(null,'','#'+(n+1));
+  if(s.dataset.k){const tk=++showTok,wasK=kn.classList.contains('on'),dark=!!s.dataset.dark,wasDark=kn.dataset.dark==='1';await loadK();const a=s4();if(!a||tk!==showTok)return;
+    /* 12/03 전환: 세션4 장끼리는 안에서 자연스럽게 넘기고(잘림 없이), 다크↔화이트가 바뀔 때만 잠깐 사라졌다 나타남 */
+    if(wasK&&dark!==wasDark){kn.classList.remove('on');await new Promise(r=>setTimeout(r,320));if(tk!==showTok)return;}
+    try{kn.contentWindow.S4LT&&kn.contentWindow.S4LT(!dark);}catch(e){}kn.style.background=dark?'#000':'transparent';pg.classList.toggle('dk',dark);kn.dataset.dark=dark?'1':'';
+    const j=a.find(s.dataset.k);if(wasK&&dark===wasDark)a.go(j,0);else a.enter(j,0);if(back){const m=a.steps;if(m)a.go(j,m);}kn.classList.add('on');}
+  else{++showTok;kn.classList.remove('on');pg.classList.remove('dk');const a=s4();if(a)try{kn.contentWindow.document.querySelectorAll('video').forEach(v=>v.pause());}catch(e){}}}
+/* 12/03 41p(K27): 사진 단계에서 페이지 번호 흰색 */
+setInterval(()=>{const s=S[i];if(!s||s.dataset.k!=='K27'){pg.classList.remove('wh');return;}const a=s4();pg.classList.toggle('wh',!!(a&&a.step>=1));},250);
+function next(){const s=S[i];if(s&&s.dataset.k){const a=s4();if(a&&a.step<a.steps){a.next();return;}}if(i<S.length-1)show(i+1);}
+function prev(){const s=S[i];if(s&&s.dataset.k){const a=s4();if(a&&a.step>0){a.prev();return;}}if(i>0)show(i-1,true);}
+let buf='',bt;
+/* 페이지 모아보기 — 썸네일은 deck/thumb/NN.webp (deck/thumbs.py로 다시 생성) */
+const OV=document.getElementById('ov'),OVL=OV.querySelector('ul');
+function ovOpen(){if(!OVL.children.length){OVL.innerHTML=S.map((s,n)=>`<li><button type="button" data-n="${n}"><img loading="lazy" src="thumb_p/${String(n+1).padStart(2,'0')}.webp" alt=""><p><b>${n+1}</b>${(s.dataset.t||'').replace(/</g,'&lt;')}</p></button></li>`).join('');}
+ [...OVL.children].forEach((li,n)=>li.classList.toggle('cur',n===i));OV.classList.add('on');document.body.classList.add('ovon');const c=OVL.children[i];c&&c.scrollIntoView({block:'center'});c&&c.querySelector('button').focus({preventScroll:true});}
+function ovClose(){OV.classList.remove('on');document.body.classList.remove('ovon');}
+document.getElementById('ovb').addEventListener('click',e=>{e.stopPropagation();ovOpen();});
+OV.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button[data-n]');if(b){ovClose();show(+b.dataset.n);}else if(e.target.closest('.x')||e.target===OV)ovClose();});
+addEventListener('fullscreenchange',()=>document.body.classList.toggle('fs',!!document.fullscreenElement));
+addEventListener('keydown',e=>{if(OV.classList.contains('on')){if(e.key==='Escape'||e.key==='g'||e.key==='G'){e.preventDefault();ovClose();}return;}if((e.key==='g'||e.key==='G')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){ovOpen();return;}},true);
+addEventListener('keydown',e=>{if(OV.classList.contains('on'))return;if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)&&!(k==='Enter'&&buf)){e.preventDefault();next();}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev();}
+  else if(k==='Home')show(0);else if(k==='End')show(S.length-1);
+  else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}
+  else if(/^[0-9]$/.test(k)){buf+=k;clearTimeout(bt);bt=setTimeout(()=>buf='',1500);}
+  if(k==='Enter'&&buf){show(+buf-1);buf='';}});
+addEventListener('click',e=>{if(e.target.closest('a,button,#ov'))return;(e.clientX>innerWidth/3)?next():prev();});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||OV.classList.contains('on'))return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)(d<0?next:prev)();tx=null;},{passive:true});
+let mt;addEventListener('mousemove',()=>{document.body.classList.add('mv');clearTimeout(mt);mt=setTimeout(()=>document.body.classList.remove('mv'),1800);});
+show(Math.max(0,(+location.hash.slice(1)||1)-1));
+/* 8p IR → SR 원 흐름 (세션4 K06 stream) */
+(()=>{const cv=document.getElementById('s8f');if(!cv)return;const g=cv.getContext('2d'),sec=document.getElementById('S08'),W=cv.width,H=cv.height;
+ const P=[...Array(150)].map(()=>({p:Math.random(),y:Math.random()-.5,s:.0018+Math.random()*.0026}));
+ const A=[154,163,176],B=[0,129,204],col=t=>`rgb(${A.map((a,k)=>Math.round(a+(B[k]-a)*t)).join(',')})`;
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function f(){if(sec.classList.contains('on')){g.clearRect(0,0,W,H);for(const q of P){if(!rm){q.p+=q.s;if(q.p>1)q.p=0;}const w=1-q.p*.55,x=q.p*W,y=H/2+q.y*H*.8*w;if(q.p>.88&&Math.abs(q.y)>.42)continue;g.fillStyle=col(q.p);g.globalAlpha=Math.sin(q.p*Math.PI)*.9;g.beginPath();g.arc(x,y,6,0,7);g.fill();}g.globalAlpha=1;}requestAnimationFrame(f);}
+ requestAnimationFrame(f);})();
+window.DECK={show,next,prev,get i(){return i},get n(){return S.length}};
+})();
+</script>
+<script>(()=>{const f=()=>{const l=document.querySelector('#S11 .lft'),b=l&&l.querySelector('.cbx');if(!b)return;const g=l.querySelectorAll('.grp'),L=l.getBoundingClientRect(),k=L.width/l.offsetWidth||1;
+ const t=(g[0].getBoundingClientRect().top-L.top)/k-24,bt=(g[1].getBoundingClientRect().bottom-L.top)/k+12;b.style.top=t+'px';b.style.height=(bt-t)+'px';};
+ if(document.fonts)document.fonts.ready.then(f);addEventListener('load',f);addEventListener('resize',f);})();</script>
+<script>/* 12/03 흐르는 선(.m)이 화살표 머리(.h) 위로 지나가지 않게: 머리를 각 svg 맨 위로 */
+document.querySelectorAll('#S12 svg.ln,#S14 svg.ln,#S21 svg.fl').forEach(sv=>{sv.querySelectorAll('.h').forEach(h=>{const c=getComputedStyle(h);['--d','--hd'].forEach(v=>{const x=c.getPropertyValue(v).trim();if(x)h.style.setProperty(v,x);});sv.appendChild(h);});});</script>
+<script>/* Q&A 답변 상자: 넘치면 글자 크기를 조금씩 줄여 맞춤 */
+(()=>{const f=()=>document.querySelectorAll('.qa .ab').forEach(b=>{const n=b.querySelector('.in');let z=1;n.style.setProperty('--z',z);
+ while(n.scrollHeight>b.clientHeight-92&&z>.62){z-=.02;n.style.setProperty('--z',z.toFixed(2));}});
+ if(document.fonts)document.fonts.ready.then(f);addEventListener('load',f);})();</script>
+</body>
+</html>
