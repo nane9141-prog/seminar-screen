@@ -29,8 +29,8 @@ PLAIN_EXT = {'.mp4', '.webm', '.mov', '.m4v', '.mp3', '.wav', '.m4a', '.ogg'}
 # 목록에 보일 자료: (분류, 소분류, [(경로, 제목, 설명, 썸네일[, PDF])])  — PDF는 tools/pdf_build.py 로 만듦
 LIST = [
     ('제안서 · 설명자료', '', [
-        ('deck/index.html', '전자주총 실무 관리', '현장에서의 의결권 취합 및 의결권 대리행사 권유 전략 · 16:9', 'deck/thumb/01.webp', 'pdf/deck.pdf'),
-        ('deck/pacific.html', '전자주주총회 관리기관 IR큐더스', '태평양 세미나 발표자료 · 주요 Q&A 포함 · 16:9', 'deck/thumb_p/01.webp', 'pdf/pacific.pdf'),
+        ('deck/index.html', '전자주총 실무 관리', '현장에서의 의결권 취합 및 의결권 대리행사 권유 전략 · 16:9', '', 'pdf/deck.pdf'),
+        ('deck/pacific.html', '전자주주총회 관리기관 IR큐더스', '태평양 세미나 발표자료 · 주요 Q&A 포함 · 16:9', '', 'pdf/pacific.pdf'),
     ]),
     ('세미나 자료', '세션별 발표자료', [
         ('session1.html', '세션 1', '전자주주총회 제도 도입 및 진행 관련 주요 실무 쟁점', '', 'pdf/session1.pdf'),
