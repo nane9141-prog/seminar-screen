@@ -26,19 +26,19 @@ SKIP_FILES = {'sw.js', 'CNAME', '.gitignore', '.nojekyll'}
 SKIP_EXT = {'.py', '.bat', '.md', '.zip', '.psd', '.ai', '.pptx', '.xlsx'}
 PLAIN_EXT = {'.mp4', '.webm', '.mov', '.m4v', '.mp3', '.wav', '.m4a', '.ogg'}
 
-# 목록에 보일 자료: (분류, 소분류, [(경로, 제목, 설명, 썸네일)])
+# 목록에 보일 자료: (분류, 소분류, [(경로, 제목, 설명, 썸네일[, PDF])])  — PDF는 tools/pdf_build.py 로 만듦
 LIST = [
     ('제안서 · 설명자료', '', [
-        ('deck/index.html', '전자주총 실무 관리', '현장에서의 의결권 취합 및 의결권 대리행사 권유 전략 · 16:9', 'deck/thumb/01.webp'),
-        ('deck/pacific.html', '전자주주총회 관리기관 IR큐더스', '태평양 세미나 발표자료 · 주요 Q&A 포함 · 16:9', 'deck/thumb_p/01.webp'),
+        ('deck/index.html', '전자주총 실무 관리', '현장에서의 의결권 취합 및 의결권 대리행사 권유 전략 · 16:9', 'deck/thumb/01.webp', 'pdf/deck.pdf'),
+        ('deck/pacific.html', '전자주주총회 관리기관 IR큐더스', '태평양 세미나 발표자료 · 주요 Q&A 포함 · 16:9', 'deck/thumb_p/01.webp', 'pdf/pacific.pdf'),
     ]),
     ('세미나 자료', '세션별 발표자료', [
-        ('session1.html', '세션 1', '전자주주총회 제도 도입 및 진행 관련 주요 실무 쟁점', ''),
-        ('session2.html', '세션 2', '상법 개정과 전자주총이 몰고 올 기업 경영의 지각변동', ''),
-        ('pdf/session3.pdf', '세션 3', 'Proxymity, 글로벌 의결권 행사 인프라의 혁신과 미래 · PDF', ''),
-        ('session4.html', '세션 4', '전자주주총회 도입 · 운영 방안 및 통합 솔루션 소개', ''),
-        ('session4.html?a=16x9', '세션 4 · 16:9', '빔프로젝터 비율', ''),
-        ('session0.html', '한국주주총회연구소 소개', '연구소장 소개 + 소개 발표', ''),
+        ('session1.html', '세션 1', '전자주주총회 제도 도입 및 진행 관련 주요 실무 쟁점', '', 'pdf/session1.pdf'),
+        ('session2.html', '세션 2', '상법 개정과 전자주총이 몰고 올 기업 경영의 지각변동', '', 'pdf/session2.pdf'),
+        ('pdf/session3.pdf', '세션 3', 'Proxymity, 글로벌 의결권 행사 인프라의 혁신과 미래 · PDF', '', 'pdf/session3.pdf'),
+        ('session4.html', '세션 4', '전자주주총회 도입 · 운영 방안 및 통합 솔루션 소개', '', 'pdf/session4.pdf'),
+        ('session4.html?a=16x9', '세션 4 · 16:9', '빔프로젝터 비율', '', 'pdf/session4-16x9.pdf'),
+        ('session0.html', '한국주주총회연구소 소개', '연구소장 소개 + 소개 발표', '', 'pdf/session0.pdf'),
     ]),
     ('세미나 자료', '현장 스크린', [
         ('index.html', '메인 스크린', '21:8 · 시나리오 송출', ''),
@@ -48,6 +48,18 @@ LIST = [
         ('led.html?a=16x9', '빔프로젝터', '16:9 · 메인 연동', ''),
     ]),
 ]
+
+# PDF 내려받을 때 파일 이름
+PDF_NAME = {
+    'pdf/deck.pdf': '전자주총 실무 관리.pdf',
+    'pdf/pacific.pdf': '전자주주총회 관리기관 IR큐더스.pdf',
+    'pdf/session1.pdf': '세션1_전자주주총회 제도 도입 및 진행 관련 주요 실무 쟁점.pdf',
+    'pdf/session2.pdf': '세션2_상법 개정과 전자주총이 몰고 올 기업 경영의 지각변동.pdf',
+    'pdf/session3.pdf': '세션3_Proxymity, 글로벌 의결권 행사 인프라의 혁신과 미래.pdf',
+    'pdf/session4.pdf': '세션4_전자주주총회 도입·운영 방안 및 통합 솔루션 소개.pdf',
+    'pdf/session4-16x9.pdf': '세션4_전자주주총회 도입·운영 방안 및 통합 솔루션 소개(16x9).pdf',
+    'pdf/session0.pdf': '한국주주총회연구소 소개.pdf',
+}
 
 MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
         '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml',
@@ -120,7 +132,13 @@ def main():
                     sz += len(data)
                 files[rel] = {'e': fid, 't': mime(rel), 'h': h}
 
-    lst = [{'g': g, 'sg': sg, 'items': [{'u': u, 'h': h, 's': s, 'th': th if th in files else ''} for (u, h, s, th) in it if u.split('?')[0] in files]} for g, sg, it in LIST]
+    def item(u, h, s, th, pdf=''):
+        d = {'u': u, 'h': h, 's': s, 'th': th if th in files else ''}
+        if pdf in files:
+            d['pdf'] = pdf
+            d['dn'] = PDF_NAME.get(pdf, h + '.pdf')
+        return d
+    lst = [{'g': g, 'sg': sg, 'items': [item(*t) for t in it if t[0].split('?')[0] in files]} for g, sg, it in LIST]
     man = {'v': 1, 'files': files, 'list': lst}
     used = {v['e'] + '.bin' for v in files.values() if 'e' in v}
     for n in os.listdir(os.path.join(OUT, 'enc')):
